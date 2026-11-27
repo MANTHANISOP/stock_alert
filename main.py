@@ -166,14 +166,23 @@ def format_message(a):
 
 
 def send_telegram(token, chat_id, text):
-    r = requests.post(
-        "https://api.telegram.org/bot%s/sendMessage" % token,
-        json={"chat_id": chat_id, "text": text, "parse_mode": "HTML",
-              "disable_web_page_preview": True},
-        timeout=20,
-    )
-    if not r.ok:
-        raise RuntimeError("Telegram %s: %s" % (r.status_code, r.text[:200]))
+    for attempt in range(2):
+        r = requests.post(
+            "https://api.telegram.org/bot%s/sendMessage" % token,
+            json={"chat_id": chat_id, "text": text, "parse_mode": "HTML",
+                  "disable_web_page_preview": True},
+            timeout=20,
+        )
+        if r.status_code == 429 and attempt == 0:  # rate limited: wait as Telegram asks, retry once
+            try:
+                wait = int(r.json().get("parameters", {}).get("retry_after", 20))
+            except Exception:
+                wait = 20
+            time.sleep(min(wait, 45) + 1)
+            continue
+        if not r.ok:
+            raise RuntimeError("Telegram %s: %s" % (r.status_code, r.text[:200]))
+        return
 
 
 # ---------- main ----------
@@ -236,7 +245,7 @@ def main():
                 print("  [WARN] send failed, will retry next run: %s" % e)
                 continue
             state[a["key"]] = int(time.time())
-            time.sleep(1)  # stay under Telegram rate limits
+            time.sleep(3.5)  # groups allow ~20 messages/minute
         sent += 1
 
     if not dry:
