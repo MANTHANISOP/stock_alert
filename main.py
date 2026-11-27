@@ -1,0 +1,248 @@
+"""Indian stock brokerage news alert bot.
+
+Reads RSS feeds + Google News searches, classifies headlines as
+URGENT / MEDIUM / LOW, and sends new ones to Telegram.
+
+Usage:
+    python main.py            # real run (needs Telegram env vars)
+    python main.py --dry-run  # print alerts, send nothing, save nothing
+"""
+import calendar
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+import time
+from urllib.parse import quote_plus
+
+import feedparser
+import requests
+import yaml
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UA = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+    "Accept": "application/rss+xml,application/xml,text/xml,*/*",
+}
+EMOJI = {"URGENT": "🚨", "MEDIUM": "🛡️", "LOW": "📌"}
+
+
+def load_config():
+    with open(os.path.join(HERE, "config.yaml"), encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+# ---------- matching helpers ----------
+
+def word_regex(term, case_sensitive=False):
+    return re.compile(r"(?<![A-Za-z0-9])" + re.escape(term) + r"(?![A-Za-z0-9])",
+                      0 if case_sensitive else re.IGNORECASE)
+
+
+def build_matchers(cfg):
+    stocks = []
+    for s in cfg["priority_stocks"]:
+        cs = s.get("case_sensitive", False)
+        stocks.append((s["name"], [word_regex(a, cs) for a in s.get("aliases", [s["name"]])],
+                       [word_regex(x) for x in s.get("exclude", [])]))
+    # all-caps defence terms (BEL, DRDO) are matched case-sensitively to avoid "bel" in words
+    defence = [word_regex(k, k.isupper()) for k in cfg["defence_keywords"]]
+    brokers = [(b, word_regex(b)) for b in cfg["brokerages"]]
+    recs = [word_regex(k) for k in cfg["recommendation_keywords"]]
+    return stocks, defence, brokers, recs
+
+
+def split_source(title):
+    """Google News titles look like 'Headline - Publisher'."""
+    if " - " in title:
+        head, src = title.rsplit(" - ", 1)
+        if len(src) < 40:
+            return head.strip(), src.strip()
+    return title.strip(), None
+
+
+def classify(title, matchers):
+    """Return (priority, brokerage, company) or None if the headline is not relevant."""
+    stocks, defence, brokers, recs = matchers
+    company = next((n for n, pats, ex in stocks
+                    if any(p.search(title) for p in pats) and not any(x.search(title) for x in ex)),
+                   None)
+    broker = next((b for b, p in brokers if p.search(title)), None)
+    is_rec = broker and any(r.search(title) for r in recs)
+
+    if company:
+        return "URGENT", broker, company
+    if any(p.search(title) for p in defence):
+        return "MEDIUM", broker, None
+    if is_rec:
+        return "LOW", broker, None
+    return None
+
+
+# ---------- fetching ----------
+
+def google_news_url(query, cfg):
+    q = quote_plus(query + " when:1d")
+    return "https://news.google.com/rss/search?q=" + q + cfg["settings"]["google_news_suffix"]
+
+
+def build_sources(cfg):
+    sources = [(f["name"], f["url"], f.get("fallback_search")) for f in cfg["feeds"]]
+    kw = " OR ".join('"%s"' % k if " " in k else k for k in cfg["recommendation_keywords"])
+    for b in cfg["brokerages"]:
+        sources.append(("Google News: " + b, google_news_url('"%s" (%s)' % (b, kw), cfg), None))
+    for s in cfg["priority_stocks"]:
+        sources.append(("Google News: " + s["name"],
+                        google_news_url(s.get("search") or '"%s"' % s["name"], cfg), None))
+    sources.append(("Google News: Defence", google_news_url("India defence stocks", cfg), None))
+    for q in cfg.get("extra_google_searches", []):
+        sources.append(("Google News: " + q, google_news_url(q, cfg), None))
+    return sources
+
+
+def fetch(name, url, fallback_search=None, cfg=None):
+    try:
+        r = requests.get(url, headers=UA, timeout=20)
+        if r.status_code == 429:  # Google News rate limit: wait once and retry
+            time.sleep(5)
+            r = requests.get(url, headers=UA, timeout=20)
+        r.raise_for_status()
+        if "news.google.com" in url:
+            time.sleep(0.7)  # be polite to Google News
+        return feedparser.parse(r.content).entries
+    except Exception as e:  # one broken feed must not stop the run
+        print("  [WARN] %s failed: %s" % (name, e))
+        if fallback_search:  # some sites block cloud IPs; Google News mirrors them
+            print("         using Google News fallback")
+            return fetch(name + " (fallback)", google_news_url(fallback_search, cfg))
+        return []
+
+
+def entry_age_hours(e):
+    t = e.get("published_parsed") or e.get("updated_parsed")
+    if not t:
+        return 0  # no date: keep it, dedupe will handle repeats
+    return (time.time() - calendar.timegm(t)) / 3600
+
+
+def dedupe_key(title):
+    head, _ = split_source(title)
+    norm = re.sub(r"[^a-z0-9]+", " ", head.lower()).strip()
+    return hashlib.sha1(norm.encode("utf-8")).hexdigest()[:16]
+
+
+# ---------- state ----------
+
+def load_state(path):
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+def save_state(path, state, keep=5000):
+    if len(state) > keep:  # drop oldest
+        state = dict(sorted(state.items(), key=lambda kv: kv[1])[-keep:])
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=0, sort_keys=True)
+
+
+# ---------- telegram ----------
+
+def format_message(a):
+    lines = [
+        "%s <b>%s</b>" % (EMOJI[a["priority"]], a["priority"]),
+        "<b>%s</b>" % html.escape(a["headline"]),
+        "Brokerage: %s" % html.escape(a["brokerage"] or "n/a"),
+        "Company: %s" % html.escape(a["company"] or "not identified"),
+        "Source: %s" % html.escape(a["source"]),
+        '<a href="%s">Read article</a>' % html.escape(a["link"], quote=True),
+    ]
+    return "\n".join(lines)
+
+
+def send_telegram(token, chat_id, text):
+    r = requests.post(
+        "https://api.telegram.org/bot%s/sendMessage" % token,
+        json={"chat_id": chat_id, "text": text, "parse_mode": "HTML",
+              "disable_web_page_preview": True},
+        timeout=20,
+    )
+    if not r.ok:
+        raise RuntimeError("Telegram %s: %s" % (r.status_code, r.text[:200]))
+
+
+# ---------- main ----------
+
+def main():
+    dry = "--dry-run" in sys.argv
+    cfg = load_config()
+    st = cfg["settings"]
+    matchers = build_matchers(cfg)
+    state_path = os.path.join(HERE, st["state_file"])
+    state = load_state(state_path)
+
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chats = {"URGENT": os.environ.get("TELEGRAM_CHAT_ID_URGENT"),
+             "MEDIUM": os.environ.get("TELEGRAM_CHAT_ID_OTHER"),
+             "LOW": os.environ.get("TELEGRAM_CHAT_ID_OTHER")}
+    if not dry and not (token and all(chats.values())):
+        sys.exit("Missing TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID_URGENT / TELEGRAM_CHAT_ID_OTHER")
+
+    found, seen_now = [], set()
+    sources = build_sources(cfg)
+    print("Checking %d sources..." % len(sources))
+    for name, url, fb in sources:
+        entries = fetch(name, url, fb, cfg)
+        print("  %-45s %3d entries" % (name, len(entries)))
+        for e in entries:
+            title = html.unescape(e.get("title", "")).strip()
+            link = e.get("link", "")
+            if not title or not link or entry_age_hours(e) > st["max_age_hours"]:
+                continue
+            key = dedupe_key(title)
+            if key in state or key in seen_now:
+                continue
+            res = classify(title, matchers)
+            if not res:
+                continue
+            seen_now.add(key)
+            head, src = split_source(title)
+            priority, broker, company = res
+            found.append({"key": key, "priority": priority, "headline": head, "brokerage": broker,
+                          "company": company, "source": src or name.replace("Google News: ", "Google News ("),
+                          "link": link})
+
+    order = {"URGENT": 0, "MEDIUM": 1, "LOW": 2}
+    found.sort(key=lambda a: order[a["priority"]])
+    print("New relevant headlines: %d" % len(found))
+
+    sent = 0
+    for a in found:
+        if sent >= st["max_alerts_per_run"]:
+            print("Alert cap reached; the rest will be sent next run.")
+            break
+        if dry:
+            print("\n[%s] %s\n   broker=%s company=%s source=%s\n   %s" % (
+                a["priority"], a["headline"], a["brokerage"], a["company"], a["source"], a["link"]))
+        else:
+            try:
+                send_telegram(token, chats[a["priority"]], format_message(a))
+            except Exception as e:
+                print("  [WARN] send failed, will retry next run: %s" % e)
+                continue
+            state[a["key"]] = int(time.time())
+            time.sleep(1)  # stay under Telegram rate limits
+        sent += 1
+
+    if not dry:
+        save_state(state_path, state)
+    print("Done. %s %d alert(s)." % ("Would send" if dry else "Sent", sent))
+
+
+if __name__ == "__main__":
+    main()

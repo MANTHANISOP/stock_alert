@@ -1,0 +1,109 @@
+# ---- Edit this file to change what the bot watches. No code changes needed. ----
+
+settings:
+  max_age_hours: 12          # ignore headlines older than this
+  max_alerts_per_run: 25     # safety cap so a first run can't flood Telegram
+  state_file: sent_headlines.json
+  google_news_suffix: "&hl=en-IN&gl=IN&ceid=IN:en"
+
+# General market RSS feeds (scanned for priority stocks, defence news, brokerage calls)
+feeds:
+  - name: Economic Times Markets
+    url: https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms
+  - name: ET Stocks
+    url: https://economictimes.indiatimes.com/markets/stocks/rssfeeds/2146842.cms
+  - name: Moneycontrol Top News
+    url: https://www.moneycontrol.com/rss/MCtopnews.xml
+    fallback_search: "site:moneycontrol.com"
+  - name: Moneycontrol Markets
+    url: https://www.moneycontrol.com/rss/marketreports.xml
+    fallback_search: "site:moneycontrol.com stocks"
+  - name: Business Standard Markets
+    url: https://www.business-standard.com/rss/markets-106.rss
+    fallback_search: "site:business-standard.com markets"
+  - name: LiveMint Markets
+    url: https://www.livemint.com/rss/markets
+
+# Brokerages. Each one gets its own Google News search. Add a name to add a brokerage.
+brokerages:
+  - Motilal Oswal
+  - ICICI Securities
+  - Kotak Institutional Equities
+  - Nuvama
+  - Axis Securities
+  - HDFC Securities
+  - Goldman Sachs
+  - Morgan Stanley
+  - JPMorgan
+  - Jefferies
+  - UBS
+  - Nomura
+  - CLSA
+  - Macquarie
+  - HSBC
+  # - Citi
+  # - BofA Securities
+  # - Emkay
+  # - Sharekhan
+  # - Prabhudas Lilladher
+
+# Headline must contain one of these (plus a brokerage name) to count as a brokerage call
+recommendation_keywords:
+  - Buy
+  - Sell
+  - Hold
+  - Target Price
+  - Target
+  - Upgrade
+  - Downgrade
+  - Overweight
+  - Underweight
+  - Initiates Coverage
+  - Initiate Coverage
+
+# URGENT: any news mentioning these. "aliases" are other ways the name appears.
+# case_sensitive: true is for short names like HAL that would otherwise match normal words.
+# exclude: skip headlines containing these words (removes look-alikes like Halliburton).
+# search: optional custom Google News query for that stock.
+priority_stocks:
+  - name: HAL
+    aliases: ["HAL", "Hindustan Aeronautics"]
+    case_sensitive: true
+    search: '"Hindustan Aeronautics" OR "HAL share" OR "HAL shares"'
+    exclude: ["Halliburton", "Holland America", "NYSE", "ASX", "HALO", "Dec 2026", "put", "call option", "Cruise"]
+  - name: MobiKwik
+    aliases: ["MobiKwik", "One MobiKwik"]
+  - name: Moneyview
+    aliases: ["Moneyview", "Money View"]
+  - name: PB Fintech
+    aliases: ["PB Fintech", "PolicyBazaar", "Policy Bazaar"]
+  - name: SWREL
+    aliases: ["SWREL", "Sterling and Wilson", "Sterling & Wilson"]
+  - name: Lord's Mark Industries
+    aliases: ["Lord's Mark", "Lords Mark"]
+  - name: Foodlink F&B
+    aliases: ["Foodlink"]
+
+# MEDIUM: defence-sector news (any headline containing one of these)
+defence_keywords:
+  - defence
+  - defense
+  - Bharat Electronics
+  - BEL
+  - Mazagon Dock
+  - Cochin Shipyard
+  - BEML
+  - Bharat Dynamics
+  - Data Patterns
+  - Solar Industries
+  - Garden Reach
+  - Mishra Dhatu
+  - Astra Microwave
+  - Zen Technologies
+  - Paras Defence
+  - DRDO
+  - Ministry of Defence
+
+# Extra Google News searches (free text). Defence and priority stocks are searched automatically.
+extra_google_searches:
+  - Indian defence stocks order win
