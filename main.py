@@ -202,7 +202,21 @@ def send_telegram(token, chat_id, text):
 
 # ---------- main ----------
 
+def merge_state_file(other_path):
+    """Merge another sent-headlines file into ours (union). Used by the workflow to avoid git conflicts."""
+    cfg = load_config()
+    path = os.path.join(HERE, cfg["settings"]["state_file"])
+    merged = load_state(path)
+    for k, v in load_state(other_path).items():
+        merged[k] = max(v, merged.get(k, 0))
+    save_state(path, merged)
+    print("Merged state: %d headlines remembered." % len(merged))
+
+
 def main():
+    if "--merge" in sys.argv:
+        merge_state_file(sys.argv[sys.argv.index("--merge") + 1])
+        return
     dry = "--dry-run" in sys.argv
     cfg = load_config()
     st = cfg["settings"]
