@@ -107,3 +107,58 @@ defence_keywords:
 # Extra Google News searches (free text). Defence and priority stocks are searched automatically.
 extra_google_searches:
   - Indian defence stocks order win
+
+# ---- India-only filter (applies to MEDIUM and LOW alerts) ----
+# Alerts from the Indian news feeds above always pass. Google News results pass only if the
+# brokerage is Indian, or the headline contains one of the india_keywords below.
+# Your priority stocks (URGENT) are never filtered.
+indian_brokerages:
+  - Motilal Oswal
+  - ICICI Securities
+  - Kotak Institutional Equities
+  - Nuvama
+  - Axis Securities
+  - HDFC Securities
+
+india_keywords:
+  - India
+  - Indian
+  - NSE
+  - BSE
+  - Sensex
+  - Nifty
+  - SEBI
+  - RBI
+  - Rs
+  - ₹
+  - crore
+  - Dalal Street
+  - Mumbai
+  - Reliance
+  - TCS
+  - Infosys
+  - Wipro
+  - HCL Tech
+  - HDFC Bank
+  - ICICI Bank
+  - SBI
+  - Axis Bank
+  - Kotak Mahindra
+  - Bajaj
+  - Tata
+  - Adani
+  - Mahindra
+  - Maruti
+  - Bharti Airtel
+  - Larsen
+  - L&T
+  - ITC
+  - Zomato
+  - Paytm
+  - Hindustan
+  - Bharat
+  - Sun Pharma
+  - Titan
+  - Vedanta
+  - Hindalco
+  - Cipla

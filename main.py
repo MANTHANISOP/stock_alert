@@ -52,7 +52,9 @@ def build_matchers(cfg):
     defence = [word_regex(k, k.isupper()) for k in cfg["defence_keywords"]]
     brokers = [(b, word_regex(b)) for b in cfg["brokerages"]]
     recs = [word_regex(k) for k in cfg["recommendation_keywords"]]
-    return stocks, defence, brokers, recs
+    india = [word_regex(k, k.isupper()) for k in cfg.get("india_keywords", [])]
+    india_brokers = {b.lower() for b in cfg.get("indian_brokerages", [])}
+    return stocks, defence, brokers, recs, india, india_brokers
 
 
 def split_source(title):
@@ -64,9 +66,12 @@ def split_source(title):
     return title.strip(), None
 
 
-def classify(title, matchers):
-    """Return (priority, brokerage, company) or None if the headline is not relevant."""
-    stocks, defence, brokers, recs = matchers
+def classify(title, matchers, trusted=False):
+    """Return (priority, brokerage, company) or None if the headline is not relevant.
+
+    trusted=True means the headline came from an Indian news feed, so the India check is skipped.
+    """
+    stocks, defence, brokers, recs, india, india_brokers = matchers
     company = next((n for n, pats, ex in stocks
                     if any(p.search(title) for p in pats) and not any(x.search(title) for x in ex)),
                    None)
@@ -75,11 +80,21 @@ def classify(title, matchers):
 
     if company:
         return "URGENT", broker, company
+
+    priority = None
     if any(p.search(title) for p in defence):
-        return "MEDIUM", broker, None
-    if is_rec:
-        return "LOW", broker, None
-    return None
+        priority = "MEDIUM"
+    elif is_rec:
+        priority = "LOW"
+    if not priority:
+        return None
+
+    # India-only filter for MEDIUM / LOW
+    if india and not trusted:
+        indian_broker = broker and broker.lower() in india_brokers
+        if not indian_broker and not any(p.search(title) for p in india):
+            return None
+    return priority, broker, None
 
 
 # ---------- fetching ----------
@@ -90,16 +105,16 @@ def google_news_url(query, cfg):
 
 
 def build_sources(cfg):
-    sources = [(f["name"], f["url"], f.get("fallback_search")) for f in cfg["feeds"]]
+    sources = [(f["name"], f["url"], f.get("fallback_search"), True) for f in cfg["feeds"]]
     kw = " OR ".join('"%s"' % k if " " in k else k for k in cfg["recommendation_keywords"])
     for b in cfg["brokerages"]:
-        sources.append(("Google News: " + b, google_news_url('"%s" (%s)' % (b, kw), cfg), None))
+        sources.append(("Google News: " + b, google_news_url('"%s" (%s)' % (b, kw), cfg), None, False))
     for s in cfg["priority_stocks"]:
         sources.append(("Google News: " + s["name"],
-                        google_news_url(s.get("search") or '"%s"' % s["name"], cfg), None))
-    sources.append(("Google News: Defence", google_news_url("India defence stocks", cfg), None))
+                        google_news_url(s.get("search") or '"%s"' % s["name"], cfg), None, False))
+    sources.append(("Google News: Defence", google_news_url("India defence stocks", cfg), None, False))
     for q in cfg.get("extra_google_searches", []):
-        sources.append(("Google News: " + q, google_news_url(q, cfg), None))
+        sources.append(("Google News: " + q, google_news_url(q, cfg), None, False))
     return sources
 
 
@@ -205,7 +220,7 @@ def main():
     found, seen_now = [], set()
     sources = build_sources(cfg)
     print("Checking %d sources..." % len(sources))
-    for name, url, fb in sources:
+    for name, url, fb, trusted in sources:
         entries = fetch(name, url, fb, cfg)
         print("  %-45s %3d entries" % (name, len(entries)))
         for e in entries:
@@ -216,7 +231,7 @@ def main():
             key = dedupe_key(title)
             if key in state or key in seen_now:
                 continue
-            res = classify(title, matchers)
+            res = classify(title, matchers, trusted)
             if not res:
                 continue
             seen_now.add(key)
