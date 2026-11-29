@@ -149,6 +149,65 @@ def dedupe_key(title):
     return hashlib.sha1(norm.encode("utf-8")).hexdigest()[:16]
 
 
+def link_key(link):
+    """Stable key for an article URL (ignores ?query and #fragment, so edited headlines still match)."""
+    base = re.split(r"[?#]", link.strip().lower())[0].rstrip("/")
+    return "u" + hashlib.sha1(base.encode("utf-8")).hexdigest()[:16]
+
+
+# ---------- real article date check (Google News dates can be wrong) ----------
+
+DATE_PATTERNS = [
+    r'"datePublished"\s*:\s*"([^"]+)"',
+    r'"dateModified"\s*:\s*"([^"]+)"',
+    r'article:published_time"[^>]*content="([^"]+)"',
+    r'content="([^"]+)"[^>]*property="article:published_time"',
+    r'article:modified_time"[^>]*content="([^"]+)"',
+    r'og:updated_time"[^>]*content="([^"]+)"',
+]
+
+
+def parse_date(text):
+    """Best-effort ISO date -> epoch seconds (UTC). Returns None if unreadable."""
+    import datetime
+    t = text.strip().replace("Z", "+00:00")
+    try:
+        dt = datetime.datetime.fromisoformat(t)
+    except ValueError:
+        m = re.match(r"(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?", t)
+        if not m:
+            return None
+        y, mo, d, h, mi = m.groups()
+        dt = datetime.datetime(int(y), int(mo), int(d), int(h or 0), int(mi or 0))
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    return dt.timestamp()
+
+
+def real_article_info(link):
+    """For a Google News link: returns (direct_article_url, newest_date_epoch).
+    Either may be None. Never raises: if anything fails we simply don't filter."""
+    try:
+        from googlenewsdecoder import gnewsdecoder
+        d = gnewsdecoder(link, interval=0.3)
+        if not d.get("status"):
+            return None, None
+        url = d["decoded_url"]
+    except Exception:
+        return None, None
+    try:
+        page = requests.get(url, headers=UA, timeout=10).text[:400000]
+    except Exception:
+        return url, None
+    best = None
+    for pat in DATE_PATTERNS:
+        for m in re.finditer(pat, page):
+            ts = parse_date(m.group(1))
+            if ts and ts < time.time() + 86400 and (best is None or ts > best):
+                best = ts  # newest of published/modified: live pages updated today still count
+    return url, best
+
+
 # ---------- state ----------
 
 def load_state(path):
@@ -159,7 +218,7 @@ def load_state(path):
         return {}
 
 
-def save_state(path, state, keep=5000):
+def save_state(path, state, keep=10000):
     if len(state) > keep:  # drop oldest
         state = dict(sorted(state.items(), key=lambda kv: kv[1])[-keep:])
     with open(path, "w", encoding="utf-8") as f:
@@ -243,15 +302,17 @@ def main():
             if not title or not link or entry_age_hours(e) > st["max_age_hours"]:
                 continue
             key = dedupe_key(title)
-            if key in state or key in seen_now:
+            lkey = link_key(link)
+            if key in state or key in seen_now or lkey in state or lkey in seen_now:
                 continue
             res = classify(title, matchers, trusted)
             if not res:
                 continue
             seen_now.add(key)
+            seen_now.add(lkey)
             head, src = split_source(title)
             priority, broker, company = res
-            found.append({"key": key, "priority": priority, "headline": head, "brokerage": broker,
+            found.append({"google": not trusted, "key": key, "lkey": lkey, "priority": priority, "headline": head, "brokerage": broker,
                           "company": company, "source": src or name.replace("Google News: ", "Google News ("),
                           "link": link})
 
@@ -260,10 +321,21 @@ def main():
     print("New relevant headlines: %d" % len(found))
 
     sent = 0
+    lookups = 0
     for a in found:
         if sent >= st["max_alerts_per_run"]:
             print("Alert cap reached; the rest will be sent next run.")
             break
+        if a.get("google") and lookups < 40:
+            lookups += 1
+            url, ts = real_article_info(a["link"])
+            if url:
+                a["link"] = url  # send the direct article link instead of the Google redirect
+            if ts and (time.time() - ts) / 3600 > st["max_age_hours"]:
+                print("  [SKIP old article, %.0f days] %s" % ((time.time() - ts) / 86400, a["headline"][:80]))
+                if not dry:
+                    state[a["key"]] = state[a["lkey"]] = int(time.time())
+                continue
         if dry:
             print("\n[%s] %s\n   broker=%s company=%s source=%s\n   %s" % (
                 a["priority"], a["headline"], a["brokerage"], a["company"], a["source"], a["link"]))
@@ -273,7 +345,7 @@ def main():
             except Exception as e:
                 print("  [WARN] send failed, will retry next run: %s" % e)
                 continue
-            state[a["key"]] = int(time.time())
+            state[a["key"]] = state[a["lkey"]] = int(time.time())
             time.sleep(3.5)  # groups allow ~20 messages/minute
         sent += 1
 
