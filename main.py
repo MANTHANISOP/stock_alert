@@ -306,7 +306,7 @@ def main():
             if key in state or key in seen_now or lkey in state or lkey in seen_now:
                 continue
             res = classify(title, matchers, trusted)
-            if not res:
+            if not res or res[0] not in st.get("send_priorities", ["URGENT", "MEDIUM", "LOW"]):
                 continue
             seen_now.add(key)
             seen_now.add(lkey)

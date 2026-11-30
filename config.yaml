@@ -2,6 +2,8 @@
 
 settings:
   max_age_hours: 12          # ignore headlines older than this
+  # Which priorities to send. Remove "LOW" to stop brokerage-call alerts; add it back to get them again.
+  send_priorities: [URGENT, MEDIUM]
   max_alerts_per_run: 25     # safety cap so a first run can't flood Telegram
   state_file: sent_headlines.json
   google_news_suffix: "&hl=en-IN&gl=IN&ceid=IN:en"
