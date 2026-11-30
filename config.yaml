@@ -3,7 +3,7 @@
 settings:
   max_age_hours: 12          # ignore headlines older than this
   # Which priorities to send. Remove "LOW" to stop brokerage-call alerts; add it back to get them again.
-  send_priorities: [URGENT, MEDIUM]
+  send_priorities: [URGENT, HIGH, MEDIUM]
   max_alerts_per_run: 25     # safety cap so a first run can't flood Telegram
   state_file: sent_headlines.json
   google_news_suffix: "&hl=en-IN&gl=IN&ceid=IN:en"
@@ -164,3 +164,83 @@ india_keywords:
   - Vedanta
   - Hindalco
   - Cipla
+
+# ---- HIGH priority: major news on these stocks, from trusted publishers only ----
+# Sent to the URGENT chat with a star. A headline must name the stock AND contain a
+# major_keyword AND come from an Indian news feed above or a trusted_source below.
+watch_stocks:
+  - name: Tata Steel
+    aliases: ["Tata Steel"]
+    exclude: ["Tata Steel Mining", "Tata Steel Long", "Tata Steel Chess", "Tata Steel Marathon"]
+  - name: APL Apollo
+    aliases: ["APL Apollo", "APL Apollo Tubes"]
+
+major_keywords:
+  - results
+  - profit
+  - loss
+  - revenue
+  - earnings
+  - order
+  - orders
+  - acquisition
+  - acquires
+  - acquire
+  - merger
+  - stake
+  - dividend
+  - buyback
+  - bonus
+  - split
+  - upgrade
+  - downgrade
+  - target
+  - rating
+  - guidance
+  - outlook
+  - capacity
+  - expansion
+  - plant
+  - capex
+  - fundraise
+  - QIP
+  - raid
+  - probe
+  - penalty
+  - SEBI
+  - CEO
+  - resigns
+  - appoints
+  - deal
+  - price hike
+  - production
+  - volume
+  - shutdown
+  - strike
+  - Q1
+  - Q2
+  - Q3
+  - Q4
+
+trusted_sources:
+  - Economic Times
+  - Moneycontrol
+  - Business Standard
+  - Mint
+  - Livemint
+  - Financial Express
+  - BusinessLine
+  - Business Today
+  - CNBC-TV18
+  - CNBC TV18
+  - NDTV Profit
+  - Reuters
+  - Bloomberg
+  - Press Trust of India
+  - PTI
+  - The Hindu
+  - Hindustan Times
+  - Times of India
+  - Zee Business
+  - India Today
+  - Outlook Business

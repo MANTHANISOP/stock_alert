@@ -27,7 +27,7 @@ UA = {
                   "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
     "Accept": "application/rss+xml,application/xml,text/xml,*/*",
 }
-EMOJI = {"URGENT": "🚨", "MEDIUM": "🛡️", "LOW": "📌"}
+EMOJI = {"URGENT": "🚨", "HIGH": "⭐", "MEDIUM": "🛡️", "LOW": "📌"}
 
 
 def load_config():
@@ -54,7 +54,11 @@ def build_matchers(cfg):
     recs = [word_regex(k) for k in cfg["recommendation_keywords"]]
     india = [word_regex(k, k.isupper()) for k in cfg.get("india_keywords", [])]
     india_brokers = {b.lower() for b in cfg.get("indian_brokerages", [])}
-    return stocks, defence, brokers, recs, india, india_brokers
+    watch = [(w["name"], [word_regex(a, w.get("case_sensitive", False)) for a in w.get("aliases", [w["name"]])],
+              [word_regex(x) for x in w.get("exclude", [])]) for w in cfg.get("watch_stocks", [])]
+    major = [word_regex(k) for k in cfg.get("major_keywords", [])]
+    trusted_sources = [t.lower() for t in cfg.get("trusted_sources", [])]
+    return stocks, defence, brokers, recs, india, india_brokers, watch, major, trusted_sources
 
 
 def split_source(title):
@@ -66,12 +70,12 @@ def split_source(title):
     return title.strip(), None
 
 
-def classify(title, matchers, trusted=False):
+def classify(title, matchers, trusted=False, source=None):
     """Return (priority, brokerage, company) or None if the headline is not relevant.
 
     trusted=True means the headline came from an Indian news feed, so the India check is skipped.
     """
-    stocks, defence, brokers, recs, india, india_brokers = matchers
+    stocks, defence, brokers, recs, india, india_brokers, watch, major, trusted_sources = matchers
     company = next((n for n, pats, ex in stocks
                     if any(p.search(title) for p in pats) and not any(x.search(title) for x in ex)),
                    None)
@@ -80,6 +84,15 @@ def classify(title, matchers, trusted=False):
 
     if company:
         return "URGENT", broker, company
+
+    # HIGH: major news about watch stocks (Tata Steel, APL Apollo...) from trusted publishers only
+    wcompany = next((n for n, pats, ex in watch
+                     if any(p.search(title) for p in pats) and not any(x.search(title) for x in ex)), None)
+    if wcompany:
+        source_ok = trusted or (source and any(t in source.lower() for t in trusted_sources))
+        if source_ok and any(m.search(title) for m in major):
+            return "HIGH", broker, wcompany
+        return None
 
     priority = None
     if any(p.search(title) for p in defence):
@@ -109,6 +122,8 @@ def build_sources(cfg):
     kw = " OR ".join('"%s"' % k if " " in k else k for k in cfg["recommendation_keywords"])
     for b in cfg["brokerages"]:
         sources.append(("Google News: " + b, google_news_url('"%s" (%s)' % (b, kw), cfg), None, False))
+    for w in cfg.get("watch_stocks", []):
+        sources.append(("Google News: " + w["name"], google_news_url(w.get("search") or '"%s"' % w["name"], cfg), None, False))
     for s in cfg["priority_stocks"]:
         sources.append(("Google News: " + s["name"],
                         google_news_url(s.get("search") or '"%s"' % s["name"], cfg), None, False))
@@ -285,6 +300,7 @@ def main():
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     chats = {"URGENT": os.environ.get("TELEGRAM_CHAT_ID_URGENT"),
+             "HIGH": os.environ.get("TELEGRAM_CHAT_ID_URGENT"),
              "MEDIUM": os.environ.get("TELEGRAM_CHAT_ID_OTHER"),
              "LOW": os.environ.get("TELEGRAM_CHAT_ID_OTHER")}
     if not dry and not (token and all(chats.values())):
@@ -305,8 +321,8 @@ def main():
             lkey = link_key(link)
             if key in state or key in seen_now or lkey in state or lkey in seen_now:
                 continue
-            res = classify(title, matchers, trusted)
-            if not res or res[0] not in st.get("send_priorities", ["URGENT", "MEDIUM", "LOW"]):
+            res = classify(title, matchers, trusted, split_source(title)[1])
+            if not res or res[0] not in st.get("send_priorities", ["URGENT", "HIGH", "MEDIUM", "LOW"]):
                 continue
             seen_now.add(key)
             seen_now.add(lkey)
@@ -316,7 +332,7 @@ def main():
                           "company": company, "source": src or name.replace("Google News: ", "Google News ("),
                           "link": link})
 
-    order = {"URGENT": 0, "MEDIUM": 1, "LOW": 2}
+    order = {"URGENT": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3}
     found.sort(key=lambda a: order[a["priority"]])
     print("New relevant headlines: %d" % len(found))
 
