@@ -73,41 +73,42 @@ def split_source(title):
 def classify(title, matchers, trusted=False, source=None):
     """Return (priority, brokerage, company) or None if the headline is not relevant.
 
+    URGENT -> a call (Buy/Sell/Target...) from a verified big brokerage. Goes to the URGENT chat.
+    HIGH   -> news on your priority stocks, or major news on watch stocks (Tata Steel...). OTHER chat.
+    MEDIUM -> defence-sector news. OTHER chat.
     trusted=True means the headline came from an Indian news feed, so the India check is skipped.
     """
     stocks, defence, brokers, recs, india, india_brokers, watch, major, trusted_sources = matchers
-    company = next((n for n, pats, ex in stocks
-                    if any(p.search(title) for p in pats) and not any(x.search(title) for x in ex)),
-                   None)
+
+    def find(group):
+        return next((n for n, pats, ex in group
+                     if any(p.search(title) for p in pats) and not any(x.search(title) for x in ex)), None)
+
+    company = find(stocks)
+    wcompany = find(watch)
     broker = next((b for b, p in brokers if p.search(title)), None)
     is_rec = broker and any(r.search(title) for r in recs)
 
-    if company:
-        return "URGENT", broker, company
+    # URGENT: verified brokerage call (foreign brokers need an India link unless a known stock)
+    if is_rec:
+        indian_broker = broker.lower() in india_brokers
+        if trusted or company or wcompany or indian_broker or not india or any(p.search(title) for p in india):
+            return "URGENT", broker, company or wcompany
 
-    # HIGH: major news about watch stocks (Tata Steel, APL Apollo...) from trusted publishers only
-    wcompany = next((n for n, pats, ex in watch
-                     if any(p.search(title) for p in pats) and not any(x.search(title) for x in ex)), None)
+    if company:
+        return "HIGH", broker, company
+
+    # HIGH: major news on watch stocks, trusted publishers only
     if wcompany:
         source_ok = trusted or (source and any(t in source.lower() for t in trusted_sources))
         if source_ok and any(m.search(title) for m in major):
             return "HIGH", broker, wcompany
         return None
 
-    priority = None
     if any(p.search(title) for p in defence):
-        priority = "MEDIUM"
-    elif is_rec:
-        priority = "LOW"
-    if not priority:
-        return None
-
-    # India-only filter for MEDIUM / LOW
-    if india and not trusted:
-        indian_broker = broker and broker.lower() in india_brokers
-        if not indian_broker and not any(p.search(title) for p in india):
-            return None
-    return priority, broker, None
+        if trusted or not india or any(p.search(title) for p in india) or (broker and broker.lower() in india_brokers):
+            return "MEDIUM", broker, None
+    return None
 
 
 # ---------- fetching ----------
@@ -300,7 +301,7 @@ def main():
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     chats = {"URGENT": os.environ.get("TELEGRAM_CHAT_ID_URGENT"),
-             "HIGH": os.environ.get("TELEGRAM_CHAT_ID_URGENT"),
+             "HIGH": os.environ.get("TELEGRAM_CHAT_ID_OTHER"),
              "MEDIUM": os.environ.get("TELEGRAM_CHAT_ID_OTHER"),
              "LOW": os.environ.get("TELEGRAM_CHAT_ID_OTHER")}
     if not dry and not (token and all(chats.values())):
