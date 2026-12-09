@@ -83,6 +83,11 @@ recommendation_keywords:
 # exclude: skip headlines containing these words (removes look-alikes like Halliburton).
 # search: optional custom Google News query for that stock.
 priority_stocks:
+  - name: Unimech Aerospace
+    aliases: ["Unimech Aerospace", "Unimech"]
+  - name: Fortis Healthcare
+    aliases: ["Fortis Healthcare", "Fortis Health", "Fortis"]
+    exclude: ["Fortis Inc", "Fortis Bank", "TSX", "Fortis Brasil"]
   - name: HAL
     aliases: ["HAL", "Hindustan Aeronautics"]
     case_sensitive: true
