@@ -42,6 +42,36 @@ def word_regex(term, case_sensitive=False):
                       0 if case_sensitive else re.IGNORECASE)
 
 
+def load_indian_stocks(extra_names=()):
+    """Compile regexes for NSE/BSE listed company names and ticker symbols (from indian_stocks.txt)."""
+    names, syms = list(extra_names), []
+    try:
+        with open(os.path.join(HERE, "indian_stocks.txt"), encoding="utf-8") as f:
+            for line in f:
+                line = line.strip()
+                if line.startswith("N:"):
+                    names.append(line[2:])
+                elif line.startswith("S:"):
+                    syms.append(line[2:])
+    except FileNotFoundError:
+        return None, None
+
+    def alt(items, flags):
+        items = sorted(set(items), key=len, reverse=True)
+        return re.compile(r"(?<![A-Za-z0-9])(?:" + "|".join(re.escape(i) for i in items) + r")(?![A-Za-z0-9])", flags)
+
+    return (alt(names, re.IGNORECASE) if names else None), (alt(syms, 0) if syms else None)
+
+
+# Clear signs a headline is about an Indian-listed stock, and signs it is about a foreign one.
+INDIA_CUES = re.compile(r"₹|\bRs\.?\s?\d|\bNSE\b|\bBSE\b|\bNifty\b|\bSensex\b|\bcrore\b|Dalal Street", re.IGNORECASE)
+FOREIGN_CUES = re.compile(r"\$|\bNYSE\b|\bNasdaq\b|S&P 500|\bFTSE\b|\bNikkei\b|Hang Seng|Wall Street|\bDow\b", re.IGNORECASE)
+
+
+# Prices quoted in these currencies mean a foreign stock (the "$" sign alone is not used: some Indian stocks are quoted in $).
+HARD_FOREIGN = re.compile(r"\b(EUR|GBP|CHF|JPY|AUD|CAD|HKD|SEK|NOK|DKK)\b|[€£¥]|\bHK\$|\bA\$|\bC\$", re.IGNORECASE)
+
+
 def build_matchers(cfg):
     stocks = []
     for s in cfg["priority_stocks"]:
@@ -58,7 +88,9 @@ def build_matchers(cfg):
               [word_regex(x) for x in w.get("exclude", [])]) for w in cfg.get("watch_stocks", [])]
     major = [word_regex(k) for k in cfg.get("major_keywords", [])]
     trusted_sources = [t.lower() for t in cfg.get("trusted_sources", [])]
-    return stocks, defence, brokers, recs, india, india_brokers, watch, major, trusted_sources
+    in_names, in_syms = load_indian_stocks(cfg.get("indian_stock_aliases", []))
+    broker_names = re.compile("|".join(re.escape(b) for b in cfg["brokerages"]), re.IGNORECASE)
+    return stocks, defence, brokers, recs, india, india_brokers, watch, major, trusted_sources, in_names, in_syms, broker_names
 
 
 def split_source(title):
@@ -78,7 +110,8 @@ def classify(title, matchers, trusted=False, source=None):
     MEDIUM -> defence-sector news. OTHER chat.
     trusted=True means the headline came from an Indian news feed, so the India check is skipped.
     """
-    stocks, defence, brokers, recs, india, india_brokers, watch, major, trusted_sources = matchers
+    stocks, defence, brokers, recs, india, india_brokers, watch, major, trusted_sources, in_names, in_syms, broker_names = matchers
+    body = split_source(title)[0]  # headline without the " - Publisher" suffix (so "Investing.com India" doesn't count)
 
     def find(group):
         return next((n for n, pats, ex in group
@@ -89,10 +122,18 @@ def classify(title, matchers, trusted=False, source=None):
     broker = next((b for b, p in brokers if p.search(title)), None)
     is_rec = broker and any(r.search(title) for r in recs)
 
-    # URGENT: verified brokerage call (foreign brokers need an India link unless a known stock)
+    # URGENT: verified brokerage call, but ONLY on a stock listed on NSE/BSE
     if is_rec:
-        indian_broker = broker.lower() in india_brokers
-        if trusted or company or wcompany or indian_broker or not india or any(p.search(title) for p in india):
+        stock_text = broker_names.sub(" ", body)  # the brokerage's own name must not count as the stock
+        listed = bool(company or wcompany
+                      or (in_names and in_names.search(stock_text)) or (in_syms and in_syms.search(stock_text)))
+        if not listed and INDIA_CUES.search(body) and not FOREIGN_CUES.search(body):
+            listed = True
+        if listed and HARD_FOREIGN.search(body) and not INDIA_CUES.search(body):
+            listed = False
+        if not in_names and not in_syms:  # list file missing: fall back to the older, looser check
+            listed = trusted or broker.lower() in india_brokers or any(p.search(body) for p in india)
+        if listed:
             return "URGENT", broker, company or wcompany
 
     if company:
@@ -106,7 +147,7 @@ def classify(title, matchers, trusted=False, source=None):
         return None
 
     if any(p.search(title) for p in defence):
-        if trusted or not india or any(p.search(title) for p in india) or (broker and broker.lower() in india_brokers):
+        if trusted or not india or any(p.search(body) for p in india) or (broker and broker.lower() in india_brokers):
             return "MEDIUM", broker, None
     return None
 

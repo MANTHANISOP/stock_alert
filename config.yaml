@@ -271,3 +271,51 @@ trusted_sources:
   - Zee Business
   - India Today
   - Outlook Business
+
+# ---- Indian-listed stocks only (URGENT broker calls) ----
+# A broker call counts only if the headline names a company from indian_stocks.txt (NSE list),
+# one of your stocks, a name below, or has clear India cues (₹, Rs 500, NSE, BSE, Nifty, Sensex, crore).
+# Add popular short names / new names here (e.g. Zomato, now listed as Eternal).
+indian_stock_aliases:
+  - Zomato
+  - Eternal
+  - Swiggy
+  - Paytm
+  - Nykaa
+  - Reliance
+  - Jio
+  - TCS
+  - Infosys
+  - Wipro
+  - HCL Tech
+  - HDFC Bank
+  - ICICI Bank
+  - Axis Bank
+  - Kotak Mahindra
+  - SBI
+  - State Bank of India
+  - Bajaj Finance
+  - Bajaj Auto
+  - Tata Motors
+  - Tata Steel
+  - Tata Power
+  - Adani
+  - Mahindra
+  - Maruti
+  - Bharti Airtel
+  - Airtel
+  - Larsen
+  - L&T
+  - ITC
+  - Hindustan Unilever
+  - HUL
+  - Titan
+  - Sun Pharma
+  - Vedanta
+  - Hindalco
+  - Cipla
+  - Ola Electric
+  - Hindustan Aeronautics
+  - PolicyBazaar
+  - Macrotech
+  - Lodha
