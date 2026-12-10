@@ -207,13 +207,29 @@ def dedupe_key(title):
 
 
 def story_key(head, company, broker):
-    """Fingerprint of a story: company/broker + the numbers in the headline. Catches the same news worded
-    differently by different publishers (e.g. 'jump over 4% ... Rs 650 crore' vs 'surge 4% ... Rs 650 crore')."""
+    """Fingerprint of a story, so the same news worded differently by different publishers is sent once.
+    Works for any stock: subject (known company / broker, else the first capitalised words) + the numbers."""
     nums = sorted(set(re.findall(r"\d+(?:\.\d+)?", head.replace(",", ""))))
-    if len(nums) < 2 or not (company or broker):
+    if broker and company:
+        need = 1          # a broker call on a stock: same broker + stock + target number = same story
+    else:
+        need = 2
+    if len(nums) < need:
         return None
-    raw = "%s|%s|%s" % ((company or "").lower(), (broker or "").lower(), ",".join(nums))
+    subject = (company or "").lower()
+    if not subject:
+        caps = [w for w in re.findall(r"\b[A-Z][A-Za-z&]{2,}\b", head) if w.lower() not in HEAD_WORDS]
+        subject = " ".join(w.lower() for w in caps[:2])
+    if not subject and not broker:
+        return None
+    raw = "%s|%s|%s" % (subject, (broker or "").lower(), ",".join(nums))
     return "f" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+
+
+HEAD_WORDS = {"buy", "sell", "hold", "stock", "stocks", "share", "shares", "price", "target", "check", "here", "why",
+              "how", "what", "today", "news", "the", "and", "for", "top", "best", "new", "upgrades", "downgrades",
+              "neutral", "overweight", "underweight", "rating", "defence", "order", "orders", "rises", "falls",
+              "surge", "jump", "gain", "gains", "drop", "update", "live", "india", "indian", "sensex", "nifty"}
 
 
 def link_key(link):
