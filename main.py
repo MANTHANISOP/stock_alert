@@ -342,7 +342,7 @@ def main():
 
     token = os.environ.get("TELEGRAM_BOT_TOKEN")
     chats = {"URGENT": os.environ.get("TELEGRAM_CHAT_ID_URGENT"),
-             "HIGH": os.environ.get("TELEGRAM_CHAT_ID_OTHER"),
+             "HIGH": os.environ.get("TELEGRAM_CHAT_ID_HIGH") or os.environ.get("TELEGRAM_CHAT_ID_OTHER"),
              "MEDIUM": os.environ.get("TELEGRAM_CHAT_ID_OTHER"),
              "LOW": os.environ.get("TELEGRAM_CHAT_ID_OTHER")}
     if not dry and not (token and all(chats.values())):
