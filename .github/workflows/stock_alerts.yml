@@ -31,6 +31,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID_URGENT: ${{ secrets.TELEGRAM_CHAT_ID_URGENT }}
           TELEGRAM_CHAT_ID_OTHER: ${{ secrets.TELEGRAM_CHAT_ID_OTHER }}
+          TELEGRAM_CHAT_ID_HIGH: ${{ secrets.TELEGRAM_CHAT_ID_HIGH }}
         run: python main.py
 
       - name: Save sent-headlines memory
