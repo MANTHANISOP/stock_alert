@@ -206,6 +206,16 @@ def dedupe_key(title):
     return hashlib.sha1(norm.encode("utf-8")).hexdigest()[:16]
 
 
+def story_key(head, company, broker):
+    """Fingerprint of a story: company/broker + the numbers in the headline. Catches the same news worded
+    differently by different publishers (e.g. 'jump over 4% ... Rs 650 crore' vs 'surge 4% ... Rs 650 crore')."""
+    nums = sorted(set(re.findall(r"\d+(?:\.\d+)?", head.replace(",", ""))))
+    if len(nums) < 2 or not (company or broker):
+        return None
+    raw = "%s|%s|%s" % ((company or "").lower(), (broker or "").lower(), ",".join(nums))
+    return "f" + hashlib.sha1(raw.encode("utf-8")).hexdigest()[:16]
+
+
 def link_key(link):
     """Stable key for an article URL (ignores ?query and #fragment, so edited headlines still match)."""
     base = re.split(r"[?#]", link.strip().lower())[0].rstrip("/")
@@ -366,11 +376,16 @@ def main():
             res = classify(title, matchers, trusted, split_source(title)[1])
             if not res or res[0] not in st.get("send_priorities", ["URGENT", "HIGH", "MEDIUM", "LOW"]):
                 continue
-            seen_now.add(key)
-            seen_now.add(lkey)
             head, src = split_source(title)
             priority, broker, company = res
-            found.append({"google": not trusted, "key": key, "lkey": lkey, "priority": priority, "headline": head, "brokerage": broker,
+            fkey = story_key(head, company, broker)
+            if fkey and (fkey in state or fkey in seen_now):
+                continue
+            seen_now.add(key)
+            seen_now.add(lkey)
+            if fkey:
+                seen_now.add(fkey)
+            found.append({"google": not trusted, "key": key, "lkey": lkey, "fkey": fkey, "priority": priority, "headline": head, "brokerage": broker,
                           "company": company, "source": src or name.replace("Google News: ", "Google News ("),
                           "link": link})
 
@@ -393,6 +408,8 @@ def main():
                 print("  [SKIP old article, %.0f days] %s" % ((time.time() - ts) / 86400, a["headline"][:80]))
                 if not dry:
                     state[a["key"]] = state[a["lkey"]] = int(time.time())
+                    if a.get("fkey"):
+                        state[a["fkey"]] = int(time.time())
                 continue
         if dry:
             print("\n[%s] %s\n   broker=%s company=%s source=%s\n   %s" % (
@@ -404,6 +421,8 @@ def main():
                 print("  [WARN] send failed, will retry next run: %s" % e)
                 continue
             state[a["key"]] = state[a["lkey"]] = int(time.time())
+            if a.get("fkey"):
+                state[a["fkey"]] = int(time.time())
             time.sleep(3.5)  # groups allow ~20 messages/minute
         sent += 1
 
