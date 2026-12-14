@@ -160,8 +160,8 @@ def classify(title, matchers, trusted=False, source=None):
 
 # ---------- fetching ----------
 
-def google_news_url(query, cfg):
-    q = quote_plus(query + " when:1d")
+def google_news_url(query, cfg, window="1d"):
+    q = quote_plus(query + " when:" + window)
     return "https://news.google.com/rss/search?q=" + q + cfg["settings"]["google_news_suffix"]
 
 
@@ -177,7 +177,7 @@ def build_sources(cfg):
                         google_news_url(s.get("search") or '"%s"' % s["name"], cfg), None, False))
     sources.append(("Google News: Defence", google_news_url("India defence stocks", cfg), None, False))
     for q in cfg.get("orders", {}).get("searches", []):
-        sources.append(("Google News: " + q, google_news_url(q, cfg), None, False))
+        sources.append(("Google News: " + q, google_news_url(q, cfg, cfg["orders"].get("search_window", "4d")), None, False))
     for q in cfg.get("extra_google_searches", []):
         sources.append(("Google News: " + q, google_news_url(q, cfg), None, False))
     return sources
@@ -208,6 +208,39 @@ def entry_age_hours(e):
     return (time.time() - calendar.timegm(t)) / 3600
 
 
+def trading_hours(age_hours):
+    """Age in hours, not counting Saturdays and Sundays (IST), so Friday-evening news is still fresh on Monday."""
+    now = time.time()
+    start = now - age_hours * 3600
+    n = 0.0
+    t = start
+    while t < now:
+        step = min(3600.0, now - t)
+        if time.gmtime(t + 19800).tm_wday < 5:  # Mon-Fri in IST
+            n += step
+        t += step
+    return n / 3600.0
+
+
+def first_seen_age_hours(company, headline, amount, cfg):
+    """Hours since the EARLIEST report of this order that Google News knows about (None if unknown).
+    Catches old stories that sites re-publish with a fresh date."""
+    try:
+        pre = re.split(r"\b(?:bags?|wins?|secures?|receives?|emerges?|declared|lands?|gets?|awarded|in talks|likely|set to|L1)\b|[₹$]|\bRs\b|\bINR\b", headline, 1, flags=re.I)[0]
+        subject = company or " ".join(re.findall(r"[A-Za-z&]+", pre)[:4]) or " ".join(re.findall(r"[A-Za-z&]+", headline)[:3])
+        q = '"%s" (order OR bidder OR L1 OR contract OR awarded OR tender)' % subject
+        entries = feedparser.parse(requests.get(google_news_url(q, cfg, "10d"), headers=UA, timeout=20).content).entries
+        ages = []
+        for e in entries:
+            t = e.get("published_parsed")
+            amt = amount_crore(html.unescape(e.get("title", "")))
+            if t and amt and abs(amt - amount) / amount < 0.2:
+                ages.append((time.time() - calendar.timegm(t)) / 3600)
+        return max(ages) if ages else None
+    except Exception:
+        return None
+
+
 def dedupe_key(title):
     head, _ = split_source(title)
     norm = re.sub(r"[^a-z0-9]+", " ", head.lower()).strip()
@@ -225,8 +258,8 @@ GOV_WORDS = re.compile(r"\b(budget|outlay|allocat\w+|sanction\w*|approves?|appro
 GOV_BODY = re.compile(r"\b(Centre|Union|Cabinet|government|govt|ministry|Modi|Sitharaman|Railways|NHAI|"
                       r"state government|Lok Sabha|Finance Minister)\b", re.IGNORECASE)
 ORDER_EXCL = re.compile(r"funding|fund ?raise|preferential|\bNCDs?\b|\bQIP\b|\bIPO\b|borrow|debt|loan|upheld|weekly recap|"
-                        r"market cap|dividend|stake sale|rights issue|\bFPO\b|\bpledge|land parcel|arbitration|court", re.IGNORECASE)
-BUDGET_EXCL = re.compile(r"market cap|mcap|wealth|Sensex|Nifty|investors? (?:lose|gain|richer|poorer)", re.IGNORECASE)
+                        r"market cap|dividend|stake sale|rights issue|\bFPO\b|\bpledge|land parcel|arbitration|court|\bIPL\b|cricket|franchise|player", re.IGNORECASE)
+BUDGET_EXCL = re.compile(r"urges|seeks|demands?|expects?|wishlist|wish list|pitch(?:es)? for|\bIPL\b|market cap|mcap|wealth|Sensex|Nifty|investors? (?:lose|gain|richer|poorer)", re.IGNORECASE)
 _UNIT = {"lakh crore": 100000.0, "crore": 1.0, "cr": 1.0, "billion": 100.0, "bn": 100.0, "million": 0.1, "mn": 0.1, "lakh": 0.01}
 _RS = re.compile(r"(?:Rs\.?|INR|₹)\s?(\d[\d,]*(?:\.\d+)?)\s*(lakh crore|crore|cr|billion|bn|million|mn|lakh)\b", re.IGNORECASE)
 _CR = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(lakh crore|crore|cr)\b", re.IGNORECASE)
@@ -506,7 +539,10 @@ def main():
         for e in entries:
             title = html.unescape(e.get("title", "")).strip()
             link = e.get("link", "")
-            if not title or not link or entry_age_hours(e) > st["max_age_hours"]:
+            if not title or not link:
+                continue
+            age_h = entry_age_hours(e)
+            if trading_hours(age_h) > max(st["max_age_hours"], cfg.get("orders", {}).get("max_age_trading_hours", 24)):
                 continue
             key = dedupe_key(title)
             lkey = link_key(link)
@@ -514,9 +550,13 @@ def main():
                 continue
             head, src = split_source(title)
             oc = order_check(head, matchers, cfg)
+            if oc and trading_hours(age_h) > cfg.get("orders", {}).get("max_age_trading_hours", 24):
+                continue
             if oc:
                 res = (oc["priority"], None, oc["company"])
             else:
+                if trading_hours(age_h) > st["max_age_hours"]:
+                    continue
                 res = classify(title, matchers, trusted, src)
                 if not res or res[0] not in st.get("send_priorities", ["URGENT", "HIGH", "MEDIUM", "LOW"]):
                     continue
@@ -556,7 +596,8 @@ def main():
             url, ts = real_article_info(a["link"])
             if url:
                 a["link"] = url  # send the direct article link instead of the Google redirect
-            if ts and (time.time() - ts) / 3600 > st["max_age_hours"]:
+            if ts and (trading_hours((time.time() - ts) / 3600) > cfg.get("orders", {}).get("max_age_trading_hours", 24)
+                       if a.get("order") else (time.time() - ts) / 3600 > st["max_age_hours"]):
                 print("  [SKIP old article, %.0f days] %s" % ((time.time() - ts) / 86400, a["headline"][:80]))
                 if not dry:
                     state[a["key"]] = state[a["lkey"]] = int(time.time())
@@ -566,6 +607,15 @@ def main():
         if a.get("order"):
             o = a["order"]
             extra = []
+            fs = first_seen_age_hours(o["company"], a["headline"], o["amount"], cfg)
+            limit = cfg.get("orders", {}).get("max_age_trading_hours", 24)
+            if fs is not None and trading_hours(fs) > limit:
+                print("  [SKIP old order story, first reported %.0f h ago] %s" % (fs, a["headline"][:80]))
+                if not dry:
+                    state[a["key"]] = state[a["lkey"]] = int(time.time())
+                    if a.get("fkey"):
+                        state[a["fkey"]] = int(time.time())
+                continue
             if a["priority"] == "BUDGET":
                 extra.append("Budget size: Rs %s crore" % format(int(o["amount"]), ","))
             else:

@@ -306,6 +306,8 @@ indian_stock_aliases:
 # An order goes to the ORDERS group when it is above 5% of the company's last financial-year revenue
 # (revenue looked up from screener.in). If revenue can't be found, it needs to be at least fallback_min_crore.
 orders:
+  max_age_trading_hours: 24   # order news older than this (weekdays only; Sat/Sun don't count) is dropped
+  search_window: 4d           # how far back the order searches look (covers a Friday-evening-to-Monday gap)
   min_candidate_crore: 20     # ignore anything smaller before even checking revenue
   fallback_min_crore: 500     # minimum order size when revenue is unknown
   min_budget_crore: 1000      # government budgets / schemes smaller than this are ignored
