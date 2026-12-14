@@ -301,3 +301,24 @@ indian_stock_aliases:
   - PolicyBazaar
   - Macrotech
   - Lodha
+
+# ---- Orders group: big orders / tenders / government budgets (Indian companies only) ----
+# An order goes to the ORDERS group when it is above 5% of the company's last financial-year revenue
+# (revenue looked up from screener.in). If revenue can't be found, it needs to be at least fallback_min_crore.
+orders:
+  min_candidate_crore: 20     # ignore anything smaller before even checking revenue
+  fallback_min_crore: 500     # minimum order size when revenue is unknown
+  min_budget_crore: 1000      # government budgets / schemes smaller than this are ignored
+  searches:
+    - India company bags order worth crore
+    - India company wins contract worth crore
+    - India lowest bidder L1 order crore
+    - India letter of award order crore
+    - India company in talks for big order crore
+    - India likely to win order crore bidding
+    - India tender bids invited worth crore
+    - Cabinet approves crore outlay scheme
+    - government sanctions crore allocation project India
+    - Union Budget allocation crore sector
+    - Indian Railways order crore tender
+    - defence ministry contract crore order

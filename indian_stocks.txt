@@ -1,2605 +1,2604 @@
-# NSE-listed companies (from NSE's EQUITY_L.csv). N: = name, S: = ticker symbol.
-# Used to keep only Indian-listed stocks in brokerage alerts. Refresh occasionally.
-N:20 Microns
-N:21st Century Management Services
-N:360 ONE WAM
-N:3B Blackbio Dx
-N:3i Infotech
-N:3M India
-N:3P Land Holdings
-N:5Paisa Capital
-N:63 moons technologies
-N:A B Infrabuild
-N:A-One Steels India
-N:A2Z Infra Engineering
-N:AAA Technologies
-N:Aadhar Housing Finance
-N:Aakash Exploration Services
-N:Aarey Drugs & Pharmaceuticals
-N:Aarnav Fashions
-N:Aaron Industries
-N:Aartech Solonics
-N:Aarti Drugs
-N:Aarti Industries
-N:Aarti Pharmalabs
-N:Aarti Surfactants
-N:Aarvi Encon
-N:Aastha Spintex
-N:Aavas Financiers
-N:Aban Offshore
-N:Abans Enterprises
-N:Abans Financial Services
-N:ABB India
-N:Abbott India
-N:ABC Industries India
-N:ABM International
-N:ABM Knowledgeware
-N:Accelya Solutions India
-N:Accuracy Shipping
-N:Ace Integrated Solutions
-N:AceVector
-N:ACME Solar Holdings
-N:Acme Solar Holdings
-N:ACS Technologies
-N:Action Construction Equipment
-N:Acutaas Chemicals
-N:Adani Energy Solutions
-N:Adani Enterprises
-N:Adani Green Energy
-N:Adani Ports and Special Economic Zone
-N:Adani Power
-N:Adani Total Gas
-N:Addi Industries
-N:ADF Foods
-N:Aditya Birla Capital
-N:Aditya Birla Fashion and Retail
-N:Aditya Birla Lifestyle Brands
-N:Aditya Birla Money
-N:Aditya Birla Real Estate
-N:Aditya Birla Sun Life AMC
-N:Aditya Infotech
-N:Aditya Vision
-N:Ador Welding
-N:Adroit Industries
-N:Adroit Infotech
-N:Advait Energy Transitions
-N:Advance Agrolife
-N:Advanced Enzyme Technologies
-N:Advani Hotels & Resorts
-N:Advent Hotels International
-N:Advik Capital
-N:Advit Jewels
-N:Aegis Logistics
-N:Aegis Vopak Terminals
-N:Aequs
-N:Aeroflex Enterprises
-N:Aeroflex Industries
-N:Aeroflex Neu
-N:Aether Industries
-N:Afcons Infrastructure
-N:Affle 3i
-N:Affordable Robotic & Automation
-N:Agarwal Industrial Corporation
-N:Agastya Energy and Infrastructure
-N:AGI Greenpac
-N:Agi Infra
-N:Agri-Tech
-N:Agro Phos India
-N:AGS Transact Technologies
-N:Ahlada Engineers
-N:Ahluwalia Contracts
-N:AIA Engineering
-N:AION-TECH SOLUTIONS
-N:Airan
-N:Airo Lam
-N:Ajanta Pharma
-N:Ajanta Pharmaceuticals
-N:Ajax Engineering
-N:Ajmera Realty & Infra India
-N:Ajooni Biotech
-N:AK Capital Services
-N:Akash Infra-Projects
-N:Akg Exim
-N:AKI India
-N:Akme Fintrade
-N:Aksh Optifibre
-N:Akshar Spintex
-N:AksharChem India
-N:Akums Drugs and Pharmaceuticals
-N:Alankit
-N:Albert David
-N:Alembic
-N:Alembic Pharmaceuticals
-N:Alfred Herbert India
-N:Algoquant Fintech
-N:Alicon Castalloy
-N:Alivus Life Sciences
-N:Alkali Metals
-N:Alkem Laboratories
-N:Alkyl Amines Chemicals
-N:All Time Plastics
-N:Allcargo Global
-N:Allcargo Logistics
-N:Allcargo Terminals
-N:Alldigi Tech
-N:Allied Blenders and Distillers
-N:Allied Digital Services
-N:Almondz Global Securities
-N:Alok Industries
-N:Alpa Laboratories
-N:Alphageo
-N:Alpine Texworld
-N:Alufluoride
-N:Amagi Media Labs
-N:Amanta Healthcare
-N:Amara Raja Energy & Mobility
-N:Amarjothi Spinning Mills
-N:Ambalal Sarabhai Enterprises
-N:Amber Enterprises India
-N:Ambica Agarbathies & Aroma industries
-N:Ambika Cotton Mills
-N:Ambuja Cements
-N:AMD Industries
-N:Amines & Plasticizers
-N:Amir Chand Jagdish Kumar
-N:Amj Land Holdings
-N:Amrutanjan Health Care
-N:Anand Rathi Share and Stock Brokers
-N:Anand Rathi Wealth
-N:Anant Raj
-N:Andhra Cements
-N:ANDHRA PAPER
-N:Andrew Yule & Company
-N:Angel One
-N:Anik Industries
-N:Anjani Portland Cement
-N:Ankit Metal & Power
-N:Anlon Healthcare
-N:Anmol India
-N:Annapurna Swadisht
-N:Annu Projects
-N:Ansal Buildwell
-N:Ansal Properties & Infrastructure
-N:Antarctica
-N:Antelopus Selan Energy
-N:Anthem Biosciences
-N:Antony Waste Handling Cell
-N:Anuh Pharma
-N:Anupam Rasayan India
-N:Apar Industries
-N:Apcotex Industries
-N:Apeejay Surrendra Park Hotels
-N:Apex Frozen Foods
-N:APL Apollo Tubes
-N:Apollo Hospitals Enterprise
-N:Apollo Micro Systems
-N:Apollo Pipes
-N:Apollo Sindoori Hotels
-N:Apollo Tyres
-N:Apoorva Leasing Finance and Investment Company
-N:Aptech
-N:Aptus Value Housing Finance India
-N:Aqylon Nexus
-N:Archean Chemical Industries
-N:Archidply Decor
-N:Archidply Industries
-N:Archies
-N:ARCL Organics
-N:Ardee Industries
-N:Arfin India
-N:Arham Technologies
-N:Aries Agro
-N:Arihant Capital Markets
-N:Arihant Foundations & Housing
-N:Arihant Superstructures
-N:Arisinfra Solutions
-N:Arkade Developers
-N:Arman Financial Services
-N:ArMee Infotech
-N:Aro Granite Industries
-N:Arrow Greentech
-N:Arshiya
-N:Art Nirman
-N:Artemis Electricals and Projects
-N:Artemis Medicare Services
-N:Arvee Laboratories
-N:Arvind
-N:Arvind Fashions
-N:Arvind SmartSpaces
-N:Aryaman Financial Services
-N:Asahi India Glass
-N:Asahi Songwon Colors
-N:Ashapura Minechem
-N:Ashapuri Gold Ornament
-N:Ashiana Housing
-N:Ashika Global Securities
-N:Ashima
-N:Ashok Leyland
-N:Ashoka Buildcon
-N:Ashoka Metcast
-N:Asian Energy Services
-N:Asian Granito India
-N:Asian Hotels
-N:Asian Paints
-N:Asian Star Company
-N:Asian Tea & Exports
-N:ASK Automotive
-N:Aspinwall and Company
-N:Assam Entrade
-N:Asset Reconstruction Company
-N:Associated Alcohols & Breweries
-N:Astec LifeSciences
-N:Aster DM Quality Care
-N:Astra Microwave Products
-N:Astral
-N:AstraZeneca Pharma India
-N:Astron Paper & Board Mill
-N:Atal Realtech
-N:Atam Valves
-N:Ather Energy
-N:Atlanta Electricals
-N:ATLANTAA
-N:Atlas Cycles
-N:Atul Auto
-N:AU Small Finance Bank
-N:Augmont Enterprises
-N:Aurionpro Solutions
-N:Aurobindo Pharma
-N:Aurum PropTech
-N:AURUS GEM CORPORATION
-N:Ausom Enterprise
-N:Austin Engineering Company
-N:Authum Investment & Infrastructure
-N:Autoline Industries
-N:Automobile Corporation of Goa
-N:Automotive Axles
-N:Automotive Stampings and Assemblies
-N:Avadh Sugar & Energy
-N:Avalon Technologies
-N:Avance Technologies
-N:Avantel
-N:Avanti Feeds
-N:Avenue Supermarts
-N:AvenuesAI
-N:AVG Logistics
-N:Avio Smart Market Stack
-N:Avonmore Capital & Management Services
-N:AVRO INDIA
-N:AVT Natural Products
-N:Awfis Space Solutions
-N:AWL Agri Business
-N:Axis Bank
-N:AXISCADES Technologies
-N:Axita Cotton
-N:Axtel Industries
-N:Aye Finance
-N:AYM Syntex
-N:Azad Engineering
-N:Azad India Mobility
-N:B & A
-N:B&B Triplewall Containers
-N:B. L. Kashyap and Sons
-N:B.A.G Films and Media
-N:Baazar Style Retail
-N:Bafna Pharmaceuticals
-N:Bagmane Prime Office REIT
-N:Baheti Recycling Industries
-N:Baid Finserv
-N:Bajaj Auto
-N:Bajaj Consumer Care
-N:Bajaj Electricals
-N:Bajaj Finance
-N:Bajaj Finserv
-N:Bajaj Healthcare
-N:Bajaj Hindusthan Sugar
-N:Bajaj Holdings & Investment
-N:Bajaj Housing Finance
-N:Bajaj Nivesh
-N:Bajaj Steel Industries
-N:Bajel Projects
-N:Bal Pharma
-N:Balaji Amines
-N:Balaji Telefilms
-N:BALAXI PHARMACEUTICALS
-N:Balkrishna Industries
-N:Balkrishna Paper Mills
-N:Balmer Lawrie & Company
-N:Balmer Lawrie Investments
-N:Balrampur Chini Mills
-N:Balu Forge Industries
-N:Banaras Beads
-N:Banco Products
-N:Bandhan Bank
-N:Bang Overseas
-N:Bank of Baroda
-N:Bank of India
-N:Bank of Maharashtra
-N:Banka BioLoo
-N:Bannari Amman Spinning Mills
-N:Bannari Amman Sugars
-N:Bansal Wire Industries
-N:Banswara Syntex
-N:Barak Valley Cements
-N:BASF India
-N:Bata India
-N:Batliboi
-N:Bayer Cropscience
-N:Bcl Industries
-N:BCPL Railway Infrastructure
-N:Beardsell
-N:Bedmutha Industries
-N:Beekay Steel Industries
-N:Behari Lal Engineering
-N:Belding India
-N:Bella Casa Fashion & Retail
-N:Belrise Industries
-N:BEML Land Assets
-N:Benares Hotels
-N:Bengal & Assam Company
-N:Berger Paints
-N:Berger Paints India
-N:Best Agrolife
-N:Beta Drugs
-N:BF Investment
-N:BF Utilities
-N:BGR Energy Systems
-N:Bhageria Industries
-N:Bhagiradha Chemicals & Industries
-N:Bhagyanagar India
-N:Bhandari Hosiery Exports
-N:Bhansali Engineering Polymers
-N:Bharat Bijlee
-N:Bharat Coking Coal
-N:Bharat Dynamics
-N:Bharat Electronics
-N:Bharat Forge
-N:Bharat Gears
-N:Bharat Heavy Electricals
-N:Bharat Parenterals
-N:Bharat Petroleum Corporation
-N:Bharat Rasayan
-N:Bharat Road Network
-N:Bharat Seats
-N:Bharat Wire Ropes
-N:Bharti Airtel
-N:Bharti Hexacom
-N:Bhartiya International
-N:Bhilwara Technical Textiles
-N:Bigbloc Construction
-N:Bikaji Foods International
-N:BIL VYAPAR
-N:Bilcare
-N:Billionbrains Garage Ventures
-N:Bimetal Bearings
-N:Biocon
-N:Biofil Chemicals & Pharmaceuticals
-N:Birla Cable
-N:Birla Corporation
-N:Birla Precision Technologies
-N:BirlaNu
-N:BIRLASOFT
-N:Birlasoft
-N:Black Box
-N:Black Rose Inds
-N:BLACKBUCK
-N:Bliss GVS Pharma
-N:BLS E-Services
-N:BLS International Services
-N:BLS Polymers
-N:Blue Chip India
-N:Blue Cloud Softech Solutions
-N:Blue Coast Hotels
-N:Blue Dart Express
-N:Blue Jet Healthcare
-N:Blue Star
-N:BlueStone Jewellery and Lifestyle
-N:Bluspring Enterprises
-N:BMW Ventures
-N:BN Agrochem
-N:Bodal Chemicals
-N:Bodhi Tree Multimedia
-N:Bohra Industries
-N:Bombay Coated and Special Steels
-N:Bombay Dyeing & Mfg Company
-N:Bombay Super Hybrid Seeds
-N:Bondada Engineering
-N:Bonfiglioli Transmissions
-N:Bonlon Industries
-N:Bonlon Industries Limited-RE
-N:Borana Weaves
-N:Borosil
-N:BOROSIL RENEWABLES
-N:Borosil Scientific
-N:Bosch
-N:BOSCH HOME COMFORT INDIA
-N:BRAHM VIRAT INDUSTRIES CORPORATION
-N:Brahmaputra Infrastructure
-N:Brainbees Solutions
-N:Brand Concepts
-N:Brigade Enterprises
-N:Brigade Hotel Ventures
-N:Bright Brothers
-N:Bright Outdoor Media
-N:Brightcom Group
-N:Britannia Industries
-N:Brookfield India Real Estate Trust
-N:Brooks Laboratories
-N:Burnpur Cement
-N:Butterfly Gandhimathi Appliances
-N:C.E. Info Systems
-N:Caliber Mining and Logistics
-N:California Software Company
-N:Cambridge Technology Enterprises
-N:Camlin Fine Sciences
-N:Campus Activewear
-N:Can Fin Homes
-N:Canara Bank
-N:Canara HSBC Life Insurance Company
-N:Canara Robeco Asset Management Company
-N:Cantabil Retail India
-N:Capacit'e Infraprojects
-N:Capillary Technologies India
-N:Capital India Finance
-N:Capital Small Finance Bank
-N:Capital Trust
-N:Caplin Point Laboratories
-N:Capri Global Capital
-N:Captain Polyplast
-N:Carborundum Universal
-N:CARE Ratings
-N:Career Point Edutech
-N:Carraro India
-N:Cartrade Tech
-N:CARYSIL
-N:Castrol India
-N:CCL Products
-N:Ceigall India
-N:Ceinsys Tech
-N:Celebrity Fashions
-N:Cello World
-N:Cemindia Projects
-N:Central Bank of India
-N:Central Depository Services
-N:Central Mine Planning & Design Institute
-N:Centrum Capital
-N:Centum Electronics
-N:Century Enka
-N:Century Extrusions
-N:Century Plyboards
-N:Cera Sanitaryware
-N:CG Power and Industrial Solutions
-N:CG Vak Software & Exports
-N:Chalet Hotels
-N:Chaman Lal Setia Exports
-N:Chambal Fertilizers & Chemicals
-N:Chembond Chemicals
-N:Chembond Material Technologies
-N:Chemcon Speciality Chemicals
-N:Chemcrux Enterprises
-N:Chemfab Alkalis
-N:Chemplast Sanmar
-N:Chennai Petroleum Corporation
-N:Cheviot Company
-N:Choice International
-N:Cholamandalam Financial Holdings
-N:Cholamandalam Investment and Finance Company
-N:CIE Automotive India
-N:Cineline India
-N:Cinevista
-N:Cipla
-N:City Union Bank
-N:CL Educate
-N:CLC Industries
-N:Clean Max Enviro Energy Solutions
-N:Clean Science and Technology
-N:CMR Green Technologies
-N:CMS Info Systems
-N:Coal India
-N:Coastal Corporation
-N:Cochin Shipyard
-N:Coffee Day Enterprises
-N:Coforge
-N:Cohance Lifesciences
-N:Colgate Palmolive
-N:Comfort Intech
-N:Commercial Syn Bags
-N:Competent Automobiles Company
-N:Compucom Software
-N:Computer Age Management Services
-N:Concord Biotech
-N:Concord Enviro Systems
-N:Confidence Futuristic Energetech
-N:Confidence Petroleum India
-N:Consolidated Construction Consortium
-N:Consolidated Finvest & Holdings
-N:Container Corporation of India
-N:Control Print
-N:Coral India Finance & Housing
-N:Cords Cable Industries
-N:Coromandel International
-N:CORONA Remedies
-N:COSMO FIRST
-N:Country Club Hospitality & Holidays
-N:Country Condo's
-N:CP Capital
-N:Craftsman Automation
-N:Cravatex
-N:Creative Eye
-N:Creative Newtech
-N:CREDITACCESS GRAMEEN
-N:CreditAccess Grameen
-N:Credo Brands Marketing
-N:Cressanda Railway Solutions
-N:Crest Ventures
-N:CRESTO TECHNO
-N:CRISIL
-N:Crisil
-N:Crizac
-N:Crompton Greaves Consumer Electricals
-N:Crown Lifters
-N:Crystal Crop Protection
-N:CSB Bank
-N:CSL Finance
-N:CSM Technologies
-N:Cubex Tubings
-N:Cummins India
-N:Cupid
-N:Cura Technologies
-N:Cyber Media
-N:Cybertech Systems And Software
-N:Cyient
-N:Cyient DLM
-N:D P Wires
-N:D-Link
-N:D. P. Abhushan
-N:D.B.Corp
-N:Dabur India
-N:Dai-Ichi Karkaria
-N:Dalmia Bharat
-N:Dalmia Bharat Sugar and Industries
-N:Dam Capital Advisors
-N:Damodar Industries
-N:Dangee Dums
-N:Data Patterns
-N:Datamatics Global Services
-N:Davangere Sugar Company
-N:DB  Stock Brokers
-N:Dc Infotech And Communication
-N:DCB Bank
-N:DCM Financial Services
-N:DCM Nouvelle
-N:DCM Shriram
-N:DCM Shriram Fine Chemicals
-N:DCM Shriram Industries
-N:DCM Shriram International
-N:DCX Systems
-N:Ddev Plastiks Industries
-N:De Nora India
-N:Deccan Cements
-N:Deccan Gold Mines
-N:DEE Development Engineers
-N:Deep Industries
-N:Deep Polymers
-N:Deepa Jewellers
-N:Deepak Builders & Engineers India
-N:Deepak Fertilisers & Petrochemicals Corp
-N:Deepak Fertilizers and Petrochemicals Corporation
-N:Deepak Nitrite
-N:Delhivery
-N:DELPHI WORLD MONEY
-N:Delta Corp
-N:Delta Manufacturing
-N:Den Networks
-N:Denta Water and Infra Solutions
-N:Dev Accelerator
-N:Dev Information Technology
-N:Devyani International
-N:Dhabriya Polywood
-N:Dhampur Bio Organics
-N:Dhampur Sugar Mills
-N:Dhanlaxmi Bank
-N:Dhanuka Agritech
-N:DHARAN INFRA-EPC
-N:Dharmaj Crop Guard
-N:Dhatre Udyog
-N:Dhoot Transmission
-N:Dhruv Consultancy Services
-N:Dhunseri Investments
-N:Dhunseri Tea & Industries
-N:Dhunseri Ventures
-N:Diamines & Chemicals
-N:Diamond Power Infrastructure
-N:DIC India
-N:Diffusion Engineers
-N:Digicontent
-N:Digidrive Distributors
-N:DiGiSPICE Technologies
-N:Digitide Solutions
-N:Digjam
-N:Diligent Media Corporation
-N:Dilip Buildcon
-N:Disa India
-N:Dish TV India
-N:Dishman Carbogen Amcis
-N:Divgi Torqtransfer Systems
-N:Divi's Laboratories
-N:Dixon Technologies
-N:DJ Mediaprint & Logistics
-N:DMCC SPECIALITY CHEMICALS
-N:Dodla Dairy
-N:Dolat Algotech
-N:Dollar Industries
-N:Dollex Agrotech
-N:Dolphin Offshore Enterprises
-N:DOMS Industries
-N:Donear Industries
-N:Dr. Agarwal's Health Care
-N:Dr. Lal Path Labs
-N:Dr. Reddy's Laboratories
-N:DRC Systems India
-N:Dreamfolks Services
-N:Dredging Corporation of India
-N:DS Kulkarni Developers
-N:DSJ Keep Learning
-N:Ducon Infratechnologies
-N:Dwarikesh Sugar Industries
-N:Dynacons Systems & Solutions
-N:Dynamatic Technologies
-N:Dynamic Cables
-N:Dynemic Products
-N:E.I.D. Parry
-N:E2E Networks
-N:EAAA India Alternatives
-N:East West Freight Carriers
-N:Eastern Silk Industries
-N:Easy Trip Planners
-N:eClerx Services
-N:Eco Recycling
-N:Ecos  Mobility & Hospitality
-N:Edelweiss Financial Services
-N:Eicher Motors
-N:EID Parry India
-N:EIH Associated Hotels
-N:Eimco Elecon
-N:EKI Energy Services
-N:EL CID Investments
-N:Elantas Beck India
-N:Eldeco Housing And Industries
-N:Elecon Engineering Co
-N:Elecon Engineering Company
-N:Electronics Mart India
-N:Electrosteel Castings
-N:Electrotherm
-N:Elevate Campuses
-N:Elgi Equipments
-N:Elgi Rubber Company
-N:Elin Electronics
-N:Elitecon International
-N:Ellenbarrie Industrial Gases
-N:Emami
-N:Emami Paper Mills
-N:Emami Realty
-N:Embassy Developments
-N:EMBASSY OFFICE PARKS REIT
-N:Emcure Pharmaceuticals
-N:Emkay Global Financial Services
-N:Emmbi Industries
-N:Emmvee Photovoltaic Power
-N:Empire Industries
-N:Empower India
-N:eMudhra
-N:Endurance Technologies
-N:Energy Development Company
-N:Engineers India
-N:Enkei Wheels
-N:Ennature Bio Pharma
-N:Entero Healthcare Solutions
-N:Entertainment Network
-N:Enviro Infra Engineers
-N:EPACK Durable
-N:EPack Prefab Technologies
-N:Epigral
-N:Equippp Social Impact Technologies
-N:Equitas Small Finance Bank
-N:Eris Lifesciences
-N:Esab India
-N:ESAF Small Finance Bank
-N:Escorts Kubota
-N:ESDS Software Solution
-N:Essar Shipping
-N:Essen Speciality Films
-N:Ester Industries
-N:Eternal
-N:ETERNAL
-N:Ethos
-N:Eureka Forbes
-N:Euro India Fresh Foods
-N:Euro Panel Products
-N:Euro Pratik Sales
-N:Eurotex Industries and Exports
-N:Eveready Industries India
-N:Everest Industries
-N:Everest Kanto Cylinder
-N:Evonile Pharma
-N:Excel Industries
-N:Excelsoft Technologies
-N:Exicom Tele-Systems
-N:Exide Industries
-N:Expleo Solutions
-N:Exxaro Tiles
-N:Fabtech Technologies
-N:Fairchem Organics
-N:Faze Three
-N:FCS Software Solutions
-N:Fedbank Financial Services
-N:Fedders Holding
-N:Federal Bank
-N:Federal-Mogul Goetze  Limited
-N:Fermenta Biotech
-N:Fertilisers and Chemicals Travancore
-N:Fertilizers and Chemicals Travancore
-N:Fiberweb
-N:Fiem Industries
-N:Filatex Fashions
-N:Filatex India
-N:Fine Organic Industries
-N:Fineotex Chemical
-N:Finkurve Financial Services
-N:Fino Payments Bank
-N:Finolex Cables
-N:Finolex Industries
-N:Firstsource Solutions
-N:Fischer Medical Ventures
-N:Five-Star Business Finance
-N:Flair Writing Industries
-N:Flexituff Ventures International
-N:Focus Lighting and Fixtures
-N:Foodlink F&B Holdings
-N:Foods & Inns
-N:FORCE MOTORS
-N:Force Motors
-N:Fortis Healthcare
-N:Foseco India
-N:Fractal Analytics
-N:Fredun Pharmaceuticals
-N:Frontier Springs
-N:FSN E-Commerce Ventures
-N:Fujiyama Power Systems
-N:Fusion CX
-N:Fusion Finance
-N:Future Enterprises
-N:Future Lifestyle Fashions
-N:Future Market Networks
-N:G R Infraprojects
-N:G-TEC JAINX EDUCATION
-N:Gabriel India
-N:GACM Technologies
-N:Gaja Alternative Asset Management
-N:Gala Precision Engineering
-N:Galaxy Surfactants
-N:Gallantt Ispat
-N:Gandhar Oil Refinery
-N:Gandhi Special Tubes
-N:Ganesh Benzoplast
-N:Ganesh Consumer Products
-N:GANESH HOUSING
-N:Ganesha Ecosphere
-N:Ganga Forging
-N:Ganges Securities
-N:Garden Reach Shipbuilders & Engineers
-N:Garuda Construction and Engineering
-N:Garware Hi-Tech Films
-N:Garware Technical Fibres
-N:Gateway Distriparks
-N:Gaudium IVF and Women Health
-N:Gayatri Highways
-N:Gayatri Projects
-N:GE Power India
-N:GE Vernova T&D India
-N:GeeCee Ventures
-N:Geekay Wires
-N:Gem Aromatics
-N:General Insurance Corporation of India
-N:Generic Engineering Construction and Projects
-N:Genesys International Corporation
-N:Gensol Engineering
-N:Genus Paper & Boards
-N:Genus Power Infrastructures
-N:Geojit Financial Services
-N:German Green Steel and Power
-N:GHCL Textiles
-N:GIC Housing Finance
-N:Gillanders Arbuthnot & Company
-N:Gillette India
-N:Ginni Filaments
-N:GK Energy
-N:GKB Ophthalmics
-N:Gland Pharma
-N:Glass Wall Systems
-N:Glaxosmithkline Pharmaceuticals
-N:GlaxoSmithKline Pharmaceuticals
-N:Glenmark Pharmaceuticals
-N:Global Education
-N:Global Health
-N:Global Surfaces
-N:Global Vectra Helicorp
-N:Globale Tessile
-N:Globe Civil Projects
-N:GLOBE ENTERPRISES
-N:Globe International Carriers
-N:Globus Spirits
-N:Gloster
-N:Glottis
-N:GM Breweries
-N:GMM Pfaudler
-N:GMR AIRPORTS
-N:GMR Airports
-N:GMR Power and Urban Infra
-N:GNA Axles
-N:GNG Electronics
-N:Go Digit General Insurance
-N:Go Fashion
-N:Goa Carbon
-N:GOCL Corporation
-N:Godavari Biorefineries
-N:Godawari Power & Ispat
-N:Godawari Power And Ispat
-N:Godfrey Phillips India
-N:Godrej Agrovet
-N:Godrej Consumer Products
-N:Godrej Industries
-N:Godrej Properties
-N:Gokaldas Exports
-N:Gokul Agro Resources
-N:Gokul Refoils and Solvent
-N:Golden Tobacco
-N:Goldiam International
-N:Goodluck India
-N:Goodyear India
-N:Gopal Snacks
-N:Goyal Aluminiums
-N:GP Petroleums
-N:GPT Healthcare
-N:GPT Infraprojects
-N:Gradiente Infotainment
-N:Grand Oak Canyons Distillery
-N:Granules India
-N:Graphite India
-N:Grasim Industries
-N:Grauer & Weil India
-N:Graviss Hospitality
-N:Gravita India
-N:Great Eastern Shipping Co
-N:Greaves Cotton
-N:Greenlam Industries
-N:Greenpanel Industries
-N:Greenply Industries
-N:Gretex Corporate Services
-N:Grindwell Norton
-N:GRM Overseas
-N:GSP Crop Science
-N:GSPL Transmission
-N:GSS Infotech
-N:GTL Infrastructure
-N:GTPL Hathway
-N:Gufic Biosciences
-N:Gujarat Alkalies and Chemicals
-N:Gujarat Ambuja Exports
-N:Gujarat Apollo Industries
-N:GUJARAT ENERGY
-N:Gujarat Fluorochemicals
-N:Gujarat Industries Power Company
-N:Gujarat Kidney And Super Speciality
-N:Gujarat Lease Financing
-N:Gujarat Mineral Development Corporation
-N:Gujarat Narmada Valley Fertilizers and Chemicals
-N:Gujarat Natural Resources
-N:Gujarat Pipavav Port
-N:Gujarat Raffia Industries
-N:Gujarat State Fertilizers & Chemicals
-N:Gujarat Themis Biosyn
-N:Gulf Oil Lubricants India
-N:Gulshan Polyols
-N:GVK Power & Infrastructure
-N:GVP Infotech
-N:Gyftr
-N:H.G. Infra Engineering
-N:Halder Venture
-N:Haldyn Glass
-N:HALEOS LABS
-N:Hampton Sky Realty
-N:HandsOn Global Management
-N:Happiest Minds Technologies
-N:Happy Forgings
-N:Hardwyn India
-N:Hariom Pipe Industries
-N:Hariyana Ship Breakers
-N:Harrisons  Malayalam
-N:Harsha Engineers International
-N:Hathway Cable & Datacom
-N:Hatsun Agro Product
-N:Havells India
-N:Hawkins Cookers
-N:Hazoor Multi Projects
-N:HB Estate Developers
-N:HB Portfolio
-N:HB Stockholdings
-N:HBL Engineering
-N:HCL Infosystems
-N:HCL Technologies
-N:HD Fire Protect
-N:HDB Financial Services
-N:HDFC Asset Management Company
-N:HDFC Bank
-N:HDFC Life Insurance Company
-N:Heads UP Ventures
-N:Health X Platform
-N:Healthcare Global Enterprises
-N:HEC Infra Projects
-N:HEG Advanced Materials
-N:HeidelbergCement India
-N:Hemisphere Properties India
-N:Heranba Industries
-N:Heritage Foods
-N:Hero MotoCorp
-N:Hero Motors
-N:Hester Biosciences
-N:Hexa Tradex
-N:Hexagon Nutrition
-N:Hexaware Technologies
-N:Hi-Tech Pipes
-N:Highway Infrastructure
-N:Hikal
-N:Hilton Metal Forging
-N:Himadri Speciality Chemical
-N:Himatsingka Seide
-N:Hind Aluminium Industries
-N:Hindalco Industries
-N:Hindcon Chemicals
-N:Hindprakash Industries
-N:Hinduja Global Solutions
-N:Hindustan Adhesives
-N:Hindustan Aeronautics
-N:Hindustan Composites
-N:Hindustan Construction Company
-N:Hindustan Copper
-N:Hindustan Foods
-N:Hindustan Media Ventures
-N:Hindustan Oil Exploration Company
-N:Hindustan Petroleum Corporation
-N:Hindustan Unilever
-N:Hindustan Zinc
-N:Hindware Home Innovation
-N:Hirect
-N:Hisar Metal Industries
-N:Hitachi Energy India
-N:Hitech Corporation
-N:HLE Glascoat
-N:HMA Agro Industries
-N:Home First Finance Company India
-N:Honasa Consumer
-N:Honda India Power Products
-N:Honeywell Automation India
-N:Horizon Industrial Parks
-N:Housing & Urban Development Corporation
-N:Housing Development and Infrastructure
-N:HP Adhesives
-N:HPL Electric & Power
-N:HT Media
-N:Hubtown
-N:Huhtamaki India
-N:Hy-Tech Engineers
-N:Hybrid Financial Services
-N:Hyundai Motor India
-N:I S T
-N:Ice Make Refrigeration
-N:ICICI Bank
-N:ICICI Life Insurance
-N:ICICI Lombard General Insurance Company
-N:ICICI Prudential Asset Management Company
-N:IDBI Bank
-N:Ideaforge Technology
-N:IDFC First Bank
-N:IFB Agro Industries
-N:IFB Industries
-N:IFGL Refractories
-N:IG Petrochemicals
-N:Igarashi Motors India
-N:IGL Spirits
-N:IIFL Capital Services
-N:IIFL Finance
-N:IIRM Holdings India
-N:IKIO Technologies
-N:IL&FS Engineering and Construction Company
-N:IL&FS Investment Managers
-N:IL&FS Transportation Networks
-N:Imagicaaworld Entertainment
-N:Impex Ferro Tech
-N:INCREDIBLE INDUSTRIES
-N:Ind-Swift Laboratories
-N:Indbank Merchant Banking Services
-N:Indef Manufacturing
-N:Indegene
-N:India Cements
-N:India Glycols
-N:India Motor Parts and Accessories
-N:India Nippon Electricals
-N:India Pesticides
-N:India Shelter Finance Corporation
-N:India Tourism Development Corporation
-N:Indiabulls
-N:Indiamart Intermesh
-N:Indian Bank
-N:Indian Card Clothing Company
-N:Indian Energy Exchange
-N:Indian Hotels Co
-N:Indian Hume Pipe Company
-N:Indian Metals & Ferro Alloys
-N:Indian Oil Corporation
-N:Indian Overseas Bank
-N:Indian Railway Catering And Tourism Corporation
-N:Indian Railway Finance Corporation
-N:Indian Renewable Energy Development Agency
-N:Indian Terrain Fashions
-N:Indian Toners & Developers
-N:Indigo Paints
-N:Indiqube Spaces
-N:Indo Amines
-N:Indo Borax & Chemicals
-N:Indo Count Industries
-N:Indo Farm Equipment
-N:Indo Rama Synthetics
-N:Indo Tech Transformers
-N:Indo Thai Securities
-N:Indo Us Biotech
-N:INDO-MIM
-N:Indo-National
-N:Indoco Remedies
-N:Indogulf Cropsciences
-N:Indokem
-N:Indosolar
-N:IndoStar Capital Finance
-N:Indowind Energy
-N:Indraprastha Gas
-N:Indraprastha Medical Corporation
-N:Indus Towers
-N:IndusInd Bank
-N:Industrial & Prudential Investment Company
-N:Industrial Investment Trust
-N:Infinium Pharmachem
-N:Info Edge
-N:InfoBeans Technologies
-N:Infomedia Press
-N:Infosys
-N:Ingersoll Rand
-N:Innova Captab
-N:Innovana Thinklabs
-N:Innovision
-N:Inox Green Energy Services
-N:INOX India
-N:Inox Wind
-N:Insecticides
-N:Insolation Energy
-N:Inspirisys Solutions
-N:Integra Essentia
-N:Intellect Design Arena
-N:Intense Technologies
-N:Interarch Building Solutions
-N:InterGlobe Aviation
-N:International Conveyors
-N:International Gemological Institute
-N:Intrasoft Technologies
-N:Inventure Growth & Securities
-N:Inventurus Knowledge Solutions
-N:Investment & Precision Castings
-N:IOL Chemicals and Pharmaceuticals
-N:ION Exchange
-N:IP Rings
-N:Ipca Laboratories
-N:IPCA Laboratories
-N:IRB Infrastructure Developers
-N:IRCON International
-N:Ircon International
-N:Iris Clothings
-N:IRIS RegTech Solutions
-N:IRM Energy
-N:Isgec Heavy Engineering
-N:Ishan Dyes and Chemicals
-N:ITC Hotels
-N:ITL Industries
-N:Ivalue Infosolutions
-N:J.G.Chemicals
-N:J.K. Cement
-N:J.K.Shah Commerce Education
-N:J.Kumar Infraprojects
-N:Jagran Prakashan
-N:Jagsonpal Pharmaceuticals
-N:Jai Balaji Industries
-N:Jai Corp
-N:Jain Irrigation Systems
-N:Jain Resource Recycling
-N:Jaiprakash Power Ventures
-N:Jammu & Kashmir Bank
-N:Jamna Auto Industries
-N:Jana Small Finance Bank
-N:Jaro Institute of Technology Management and Research
-N:Jash Engineering
-N:Jay Bharat Maruti
-N:Jayant Agro Organics
-N:Jayaswal Neco Industries
-N:Jaykay Enterprises
-N:Jayshree Tea & Industries
-N:JBM Auto
-N:Jeena Sikho Lifecare
-N:Jenburkt Pharmaceuticals
-N:Jet Freight Logistics
-N:JHS Svendgaard Laboratories
-N:JHS Svendgaard Retail Ventures
-N:Jindal Drilling And Industries
-N:Jindal Photo
-N:Jindal Poly Films
-N:Jindal Poly Investment and Finance Company
-N:Jindal Saw
-N:Jindal Stainless
-N:Jindal Steel
-N:JINDAL STEEL
-N:Jindal Supreme
-N:Jindal Worldwide
-N:Jinkushal Industries
-N:Jio Financial Services
-N:Jio Platforms
-N:JITF Infralogistics
-N:JK Cement
-N:JK Lakshmi Cement
-N:JK Paper
-N:JK Tyre & Industries
-N:JM Financial
-N:JNK India
-N:Jocil
-N:John Cockerill India
-N:JSW Cement
-N:JSW Dulux
-N:JSW Energy
-N:JSW Holdings
-N:JSW Infrastructure
-N:JSW Steel
-N:Jtekt India
-N:JTL INDUSTRIES
-N:Jubilant Agri and Consumer Products
-N:Jubilant Foodworks
-N:Jubilant Ingrevia
-N:Jubilant Pharmova
-N:Jullundur Motor Agency
-N:Juniper Green Energy
-N:Juniper Hotels
-N:Jupiter Life Line Hospitals
-N:Jupiter Wagons
-N:Just Dial
-N:Jyothy Labs
-N:Jyoti CNC Automation
-N:Jyoti Resins & Adhesives
-N:Jyoti Structures
-N:K M C Speciality Hospitals
-N:K.M.Sugar Mills
-N:K.P. Energy
-N:K.P.R. Mill
-N:Kabra Extrusion Technik
-N:Kajaria Ceramics
-N:Kakatiya Cement Sugar & Industries
-N:Kalpataru
-N:Kalpataru Projects International
-N:Kalyan Jewellers India
-N:Kalyani Commercials
-N:Kalyani Forge
-N:Kalyani Investment Company
-N:Kalyani Steels
-N:Kama Holdings
-N:Kamanwala Housing Construction
-N:Kamat Hotels
-N:Kamdhenu
-N:Kamdhenu Ventures
-N:Kanani Industries
-N:Kanchi Karpooram
-N:Kanco Tea & Industries
-N:Kanohar Electricals
-N:Kanoria Chemicals & Industries
-N:Kanpur Plastipack
-N:Kansai Nerolac Paints
-N:Kapston Services
-N:Karamtara Engineering
-N:Karma Energy
-N:Karur Vysya Bank
-N:Kaushalya Infrastructure Development Corporation
-N:Kaveri Seed Company
-N:Kavveri Defence & Wireless Technologies
-N:Kaynes Technology India
-N:KCP Sugar and Industries Corporation
-N:KD Green Industries
-N:Kec International
-N:KEC International
-N:KEI Industries
-N:Kellton Tech Solutions
-N:Kennametal India
-N:Kernex Microsystems
-N:Kesoram Industries
-N:Kewal Kiran Clothing
-N:Keynote Financial Services
-N:Keystone Realtors
-N:Kfin Technologies
-N:Khadim India
-N:Khaitan
-N:Khaitan Chemicals & Fertilizers
-N:Khandwala Securities
-N:Khazanchi Jewellers
-N:Kilburn Engineering
-N:Kilitch Drugs
-N:Kingfa Science & Technology
-N:KIOCL
-N:Kiran Vyapar
-N:Kiri Industries
-N:Kirloskar Brothers
-N:Kirloskar Electric Company
-N:Kirloskar Ferrous Industries
-N:Kirloskar Industries
-N:Kirloskar Oil Eng
-N:Kirloskar Oil Engines
-N:Kirloskar Pneumatic Company
-N:Kitex Garments
-N:KJMC Financial Services
-N:KN Agri Resources
-N:Knack Packaging
-N:Knowledge Marine & Engineering Works
-N:KNR Constructions
-N:Kohinoor Foods
-N:Kokuyo Camlin
-N:Kolte - Patil Developers
-N:Kopran
-N:Kotak Mahindra Bank
-N:Kothari Industrial Corporation
-N:Kothari Petrochemicals
-N:Kothari Products
-N:Kothari Sugars And Chemicals
-N:Kotyark Industries
-N:Kovai Medical Center & Hospital
-N:KPI Green Energy
-N:KPIT Technologies
-N:Krebs Biochemicals and Industries
-N:Kridhan Infra
-N:Krishana Phoschem
-N:Krishival Foods
-N:Krishna Defence And Allied Industries
-N:Krishna Institute of Medical Sciences
-N:Kriti Industries
-N:Kriti Nutrients
-N:Kritika Wires
-N:KRN Heat Exchanger and Refrigeration
-N:Kronox Lab Sciences
-N:Kross
-N:Krsnaa Diagnostics
-N:Krystal Integrated Services
-N:KSH International
-N:Kshitij Polyline
-N:Ksolves India
-N:KSR Footwear
-N:Kuantum Papers
-N:Kusumgar
-N:Kwality Pharmaceuticals
-N:Kwality Wall's
-N:L&T Finance
-N:L&T Technology Services
-N:La Opala RG
-N:Ladderup Finance
-N:Lagnam Spintex
-N:Lahoti Overseas
-N:Lakshmi Finance & Industrial Corporation
-N:Lakshmi Mills Company
-N:Lakshmi Precision Screws
-N:Lalithaa Jewellery Mart
-N:Lambodhara Textiles
-N:Lancer Container Lines
-N:Lancor Holdings
-N:Landmark Cars
-N:Landmark Property Development Company
-N:Landsmill Green
-N:Larsen & Toubro
-N:Laser Power & Infra
-N:Latent View Analytics
-N:Latteys Industries
-N:Laurus Labs
-N:Laxmi Cotspin
-N:Laxmi Dental
-N:Laxmi Goldorna House
-N:Laxmi India Finance
-N:Laxmi Organic Industries
-N:LCC Infotech
-N:LCC Projects
-N:Le Merite Exports
-N:Le Travenues Technology
-N:LEAP India
-N:Lee & Nee Softwares Exports
-N:Leela Palaces Hotels & Resorts
-N:Lemon Tree Hotels
-N:Lenskart Solutions
-N:Lexus Granito
-N:LG Balakrishnan & Bros
-N:LG Electronics India
-N:Libas Consumer Products
-N:Liberty Shoes
-N:LIC Housing Finance
-N:Life Insurance Corporation Of India
-N:Life Insurance Corporation of India
-N:Likhitha Infrastructure
-N:Lincoln Pharmaceuticals
-N:Linde India
-N:LKP Securities
-N:LLOYDS ENGINEERING WORKS
-N:Lloyds Enterprises
-N:Lloyds Metals And Energy
-N:Lodha Developers
-N:Lohia Corp
-N:Lokesh Machines
-N:Lords Chloro Alkali
-N:Lotus Chocolate Company
-N:Lotus Eye Hospital and Institute
-N:Lovable Lingerie
-N:Loyal Textile Mills
-N:LT Foods
-N:Lumax Auto Technologies
-N:Lumax Industries
-N:Lumino Industries
-N:Lupin
-N:Lux Industries
-N:Lyka Labs
-N:M & B Engineering
-N:M K Proteins
-N:M TEK COPPER
-N:M. K. Sons Fine Jewels
-N:M.K. Exim
-N:Maan Aluminium
-N:Mac Charles India
-N:Macpower CNC Machines
-N:Madhav Infra Projects
-N:Madhav Marbles and Granites
-N:Madhucon Projects
-N:Madhya Bharat Agro Products
-N:Madras Fertilizers
-N:Mafatlal Industries
-N:Magadh Sugar & Energy
-N:Magellanic Cloud
-N:Magnum Ventures
-N:Maha Rashtra Apex Corporation
-N:Mahalaxmi Fabric Mills
-N:Mahalaxmi Rubtech
-N:Mahamaya Steel Industries
-N:Mahanadi Coalfields
-N:Mahanagar Gas
-N:Mahanagar Telephone Nigam
-N:Maharashtra Seamless
-N:Maheshwari Logistics
-N:Mahindra & Mahindra
-N:Mahindra & Mahindra Financial Services
-N:Mahindra EPC Irrigation
-N:Mahindra Holidays & Resorts India
-N:Mahindra Lifespace Developers
-N:Mahindra Logistics
-N:Maithan Alloys
-N:Majestic Auto
-N:Makers Laboratories
-N:Mallcom
-N:Malu Paper Mills
-N:Mamata Machinery
-N:Man Industries
-N:Man Infraconstruction
-N:Manaksia
-N:Manaksia Aluminium Company
-N:Manaksia Coated Metals & Industries
-N:Manaksia Steels
-N:Manali Petrochemicals
-N:Manappuram Finance
-N:Manba Finance
-N:Mangal Credit and Fincorp
-N:Mangal Electrical Industries
-N:Mangalam Cement
-N:Mangalam Drugs And Organics
-N:Mangalam Global Enterprise
-N:Mangalam Organics
-N:Mangalam Seeds
-N:Mangalam Worldwide
-N:Mangalore Refinery & Petrochemicals
-N:Mangalore Refinery and Petrochemicals
-N:Manika Plastech
-N:Manipal Health Enterprises
-N:Manipal Payment and Identity Solutions
-N:Mankind Pharma
-N:Manoj Vaibhav Gems N Jewellers
-N:Manomay Tex India
-N:Manorama Industries
-N:Manugraph India
-N:Maral Overseas
-N:Marathon Nextgen Realty
-N:Marico
-N:Marine Electricals
-N:Markolines Pavement Technologies
-N:Marksans Pharma
-N:Marsons
-N:Maruti Suzuki India
-N:MAS Financial Services
-N:Mask Investments
-N:Mastek
-N:Master Trust
-N:Matangi Rubber
-N:Matrimony.Com
-N:Mawana Sugars
-N:Max Estates
-N:Max Financial Services
-N:Max Healthcare Institute
-N:Max India
-N:Mayur Uniquoters
-N:Mazagoan Dock Shipbuilders
-N:Mazagon Dock Shipbuilders
-N:Mazda
-N:MBL Infrastructure
-N:Mcleod Russel India
-N:Mcnally Bharat Engineering Company
-N:Medi Assist Healthcare Services
-N:Medi Caps
-N:Media Matrix Worldwide
-N:Medicamen Biotech
-N:Medico Remedies
-N:Medplus Health Services
-N:Meesho
-N:Megastar Foods
-N:Meghmani Organics
-N:Meghna Infracon Infrastructure
-N:Melstar Information Technologies
-N:Menon Bearings
-N:Menon Pistons
-N:MEP Infrastructure Developers
-N:Mercantile Ventures
-N:Mercury Ev-Tech
-N:Metro Brands
-N:Metroglobal
-N:Metropolis Healthcare
-N:MIC Electronics
-N:Midwest
-N:Milkfood
-N:Milky Mist Dairy Food
-N:Minal Industries
-N:Minda Corporation
-N:Mindteck
-N:Mirza International
-N:Mishra Dhatu Nigam
-N:MITCON Consultancy & Engineering Services
-N:Mitsu Chem Plast
-N:Mittal Life Style
-N:MM Forgings
-N:MMP Industries
-N:Modern Threads
-N:Modi Naturals
-N:Modi Rubber
-N:Modis Navnirman
-N:MODISON
-N:Mohit Industries
-N:Mohite Industries
-N:Moksh Ornaments
-N:Molbio Diagnostics
-N:Mold-Tek Packaging
-N:Mold-Tek Technologies
-N:Monarch Networth Capital
-N:Moneyboxx Finance
-N:Moneyview
-N:Monomark Engineering
-N:Monte Carlo Fashions
-N:MONTEIL
-N:Morarjee Textiles
-N:Morepen Laboratories
-N:Moschip Technologies
-N:Motherson Sumi Wiring India
-N:Motilal Oswal Financial Services
-N:Motisons Jewellers
-N:MphasiS
-N:MRO-TEK Networks
-N:Mrs. Bectors Food Specialities
-N:MSP Steel & Power
-N:MT Educare
-N:Mtar Technologies
-N:MTAR Technologies
-N:Mufin Green Finance
-N:Mukand
-N:Mukesh Babu Financial Services
-N:Mukka Proteins
-N:Mukta Arts
-N:Multi Commodity Exchange of India
-N:Munjal Auto Industries
-N:Munjal Showa
-N:Murudeshwar Ceramics
-N:Music Broadcast
-N:Muthoot Capital Services
-N:Muthoot Finance
-N:Muthoot Microfin
-N:MV Electrosystems
-N:Mysore Petro Chemicals
-N:N R Agarwal Industries
-N:N. B. I. Industrial Finance Company
-N:NACL Industries
-N:Naga Dhunseri Group
-N:Nagreeka Capital & Infrastructure
-N:Nagreeka Exports
-N:Nahar Capital and Financial Services
-N:Nahar Industrial Enterprises
-N:Nahar Poly Films
-N:Nahar Spinning Mills
-N:Nakoda Group of Industries
-N:Nalwa Sons Investments
-N:Nandan Denim
-N:Nandani Creation
-N:Narayana Hrudayalaya
-N:Narmada Agrobase
-N:Natco Pharma
-N:NATCO Pharma
-N:Nath Bio-Genes
-N:National Aluminium Co
-N:National Aluminium Company
-N:National Fertilizers
-N:National Standard
-N:Natural Capsules
-N:Navin Fluorine International
-N:Navkar Corporation
-N:Navkar Urbanstructure
-N:Navneet Education
-N:Nazara Technologies
-N:NCL Industries
-N:NDL Ventures
-N:Ndr Auto Components
-N:Nectar Lifesciences
-N:Neelamalai Agro Industries
-N:Nelcast
-N:NELCO
-N:Neogen Chemicals
-N:Nephrocare Health Services
-N:Nesco
-N:Nestle India
-N:Netweb Technologies India
-N:Network People Services Technologies
-N:Network18 Media & Investments
-N:Neueon Corporation
-N:Neuland Laboratories
-N:New Delhi Television
-N:Newgen Software Technologies
-N:Next Mediaworks
-N:NGL Fine-Chem
-N:Nicco Parks & Resorts
-N:NIIT Learning Systems
-N:Nila Infrastructures
-N:Nila Spaces
-N:Nilkamal
-N:Nimbus Projects
-N:NINtec Systems
-N:Nippon Life India Asset Management
-N:Niraj Cement Structurals
-N:Niraj Ispat Industries
-N:Nirlon
-N:Nitco
-N:Nitin Spinners
-N:Nitiraj Engineers
-N:Nitta Gelatin India
-N:Nityas Gems and Jewellery
-N:Niva Bupa Health Insurance Company
-N:NK Industries
-N:NLC India
-N:NMDC Steel
-N:NOCIL
-N:Noida Toll Bridge Company
-N:Norben Tea & Exports
-N:North Eastern Carrying Corporation
-N:Northern Arc Capital
-N:Nova Agritech
-N:NRB Bearing
-N:NRB Industrial Bearings
-N:NTC Industries
-N:NTPC Green Energy
-N:Nucleus Software Exports
-N:Nupur Recyclers
-N:Nureca
-N:Nuvama Wealth Management
-N:Nuvoco Vistas Corporation
-N:Oberoi Realty
-N:Odigma Consultancy Solutions
-N:Odyssey Corporation
-N:Oil & Natural Gas Corporation
-N:Oil Country Tubular
-N:Oil India
-N:Ola Electric Mobility
-N:Olectra Greentech
-N:Om Freight Forwarders
-N:OM INFRA
-N:Om Power Transmission
-N:Omax Autos
-N:Omaxe
-N:Omnitech Engineering
-N:One 97 Communications
-N:One Global Service Provider
-N:One Mobikwik Systems
-N:One Point One Solutions
-N:Oneclick Logistics India
-N:Onelife Capital Advisors
-N:OnEMI Technology Solutions
-N:Onesource Specialty Pharma
-N:Onida Electronics
-N:Onix Solar Energy
-N:OnMobile Global
-N:Onward Technologies
-N:Optiemus Infracom
-N:Optimus Finance
-N:Oracle Financial Services Software
-N:Orbit Exports
-N:Orchasp
-N:Orchid Pharma
-N:Oricon Enterprises
-N:Orient Bell
-N:Orient Cables
-N:Orient Cement
-N:ORIENT CERATECH
-N:Orient Electric
-N:Orient Green Power Company
-N:Orient Paper & Industries
-N:Orient Press
-N:Orient Technologies
-N:Oriental Aromatics
-N:Oriental Hotels
-N:Oriental Rail Infrastructure
-N:Oriental Trimex
-N:Orkla India
-N:Ortel Communications
-N:ORTIN GLOBAL
-N:Osia Hyper Retail
-N:Oswal Agro Mills
-N:Oswal Greentech
-N:Oswal Pumps
-N:P N Gadgil Jewellers
-N:Pace Digitek
-N:Pacific Industries
-N:Page Industries
-N:Paisalo Digital
-N:PAKKA
-N:Palash Securities
-N:Palred Technologies
-N:Panacea Biotec
-N:Panache Digilife
-N:Panama Petrochem
-N:Panchmahal Steel
-N:Panorama Studios International
-N:Pansari Developers
-N:Par Drugs And Chemicals
-N:Paradeep Phosphates
-N:Parag Milk Foods
-N:Paramount Communications
-N:Paras Defence and Space Technologies
-N:Paras Healthcare
-N:Paras Petrofils
-N:Parin Enterprises
-N:Park Medi World
-N:Parnax Lab
-N:Parsvnath Developers
-N:Pashupati Cotspin
-N:Pasupati Acrylon
-N:Patanjali Foods
-N:Patel Engineering
-N:Patel Integrated Logistics
-N:Patel Retail
-N:Paul Merchants
-N:Paushak
-N:Pavna Industries
-N:PB Fintech
-N:PBM Polytex
-N:PC Jeweller
-N:PCBL Chemical
-N:Pearl Global Industries
-N:Pearl Polymers
-N:Peninsula Land
-N:Pennar Industries
-N:Permanent Magnets
-N:Persistent Systems
-N:Petronet LNG
-N:Pfizer
-N:PG Electroplast
-N:Phoenix International
-N:Phoenix Mills
-N:Physicswallah
-N:PI Industries
-N:Piccadily Agro Industries
-N:Pidilite Industries
-N:PIL ITALICA LIFESTYLE
-N:Pilani Investment and Industries Corporation
-N:Pine Labs
-N:Pioneer Embroideries
-N:Pioneer Investcorp
-N:Piramal Finance
-N:Piramal Pharma
-N:Pitti Engineering
-N:Pix Transmissions
-N:Plastiblends India
-N:Platinum Industries
-N:Plaza Wires
-N:PNB Gilts
-N:PNB Housing Finance
-N:PNC Infratech
-N:PNC Media and Entertainment
-N:PNGS Reva Diamond Jewellery
-N:POCL Enterprises
-N:Poddar Pigments
-N:Pokarna
-N:Poly Medicure
-N:Polycab India
-N:Polyplex Corporation
-N:Polyspin Exports
-N:Pondy Oxides & Chemicals
-N:Ponni Sugars
-N:Poonawalla Fincorp
-N:Popular Vehicles and Services
-N:Power & Instrumentation
-N:Power Finance Corporation
-N:Power Grid Corporation of India
-N:Power Mech Projects
-N:Powerica
-N:PPAP Automotive
-N:Prabha Energy
-N:Pradeep Metals
-N:Praj Industries
-N:Prajay Engineers Syndicate
-N:Prakash Industries
-N:Prakash Pipes
-N:Prakash Steelage
-N:Pranav Constructions
-N:Prasol Chemicals
-N:Prataap Snacks
-N:Praveg
-N:Praxis Home Retail
-N:Precision Camshafts
-N:Precision Wires India
-N:Precot
-N:Premco Global
-N:Premier Energies
-N:Premier Explosives
-N:Premier Polyfilm
-N:Prestige Estates Projects
-N:Pricol
-N:Prime Focus
-N:Prime Securities
-N:Primo Chemicals
-N:Prince Pipes And Fittings
-N:Priority Jewels
-N:Prism Johnson
-N:Prismx Global Ventures
-N:Priti International
-N:Pritika Auto Industries
-N:Privi Speciality Chemicals
-N:Procter & Gamble Health
-N:Procter & Gamble Hygiene and Health Care
-N:Prostarm Info Systems
-N:Protean eGov Technologies
-N:Prozone Realty
-N:Prudent Corporate Advisory Services
-N:Prudential Sugar Corporation
-N:PSP Projects
-N:PTC India
-N:PTC India Financial Services
-N:PTC Industries
-N:PTL Enterprises
-N:Pudumjee Paper Products
-N:Punjab & Sind Bank
-N:Punjab Chemicals & Crop Protection
-N:Punjab National Bank
-N:Puravankara
-N:Purple Style Labs
-N:PVP Ventures
-N:PVR INOX
-N:Pyramid Technoplast
-N:QMS Medical Allied Services
-N:Quadrant Future Tek
-N:Quality Power Electrical Equipments
-N:Quess Corp
-N:Quick Heal Technologies
-N:Quint Digital
-N:Quintegra Solutions
-N:R K Swamy
-N:R M Drip and Sprinklers Systems
-N:R R Kabel
-N:R Systems International
-N:R&B Denims
-N:R. S. Software
-N:R.P.P. Infra Projects
-N:Race Eco Chain
-N:RACL Geartech
-N:Radaan Mediaworks India
-N:Radhika Jeweltech
-N:Radiant Cash Management Services
-N:Radico Khaitan
-N:Raghav Productivity Enhancers
-N:Rail Vikas Nigam
-N:Railtel Corporation Of India
-N:Rain Industries
-N:Rainbow Childrens Medicare
-N:Raj Consumer Care
-N:Raj Rayon Industries
-N:Raj Television Network
-N:Rajapalayam Mills
-N:Rajdarshan Industries
-N:Rajesh Exports
-N:Rajnandini Metal
-N:Rajoo Engineers
-N:Rajputana Stainless
-N:Rajratan Global Wire
-N:Rajshree Polypack
-N:Rajshree Sugars & Chemicals
-N:Rallis India
-N:Ram Ratna Wires
-N:Rama Phosphates
-N:Rama Steel Tubes
-N:Ramco Industries
-N:Ramco Systems
-N:Ramkrishna Forgings
-N:Ramky Infrastructure
-N:Rana Sugars
-N:Rane Holdings
-N:Rashi Peripherals
-N:Rashtriya Chemicals and Fertilizers
-N:Rategain Travel Technologies
-N:Ratnamani Metals & Tubes
-N:Ratnaveer Precision Engineering
-N:RattanIndia Enterprises
-N:RattanIndia Power
-N:Ravi Kumar Distilleries
-N:Ravinder Heights
-N:Ravindra Energy
-N:Raymond
-N:Raymond Lifestyle
-N:Raymond Realty
-N:Rays of Belief
-N:RBL Bank
-N:RBZ Jewellers
-N:RDB Real Estate Constructions
-N:Redington
-N:Redtape
-N:Refex Industries
-N:Regaal Resources
-N:Regency Ceramics
-N:Relaxo Footwears
-N:Reliable Data Services
-N:Reliance Chemotex Industries
-N:Reliance Communications
-N:Reliance Home Finance
-N:Reliance Industrial Infrastructure
-N:Reliance Industries
-N:Reliance Infrastructure
-N:Reliance Power
-N:Religare Enterprises
-N:Remsons Industries
-N:Renaissance Global
-N:Rentomojo
-N:Repco Home Finance
-N:Repro India
-N:Responsive Industries
-N:Restaurant Brands Asia
-N:Revathi Equipment India
-N:Rhetan TMT
-N:RHI MAGNESITA INDIA
-N:Rico Auto Industries
-N:RIR Power Electronics
-N:Rishabh Instruments
-N:Ritco Logistics
-N:RITES
-N:RKEC Projects
-N:RMC Switchgears
-N:Robust Hotels
-N:Rolex Rings
-N:Rollatainers
-N:Rossari Biotech
-N:Rossell India
-N:Rossell Techsys
-N:Roto Pumps
-N:ROUTE MOBILE
-N:Royal Orchid Hotels
-N:RPG Life Sciences
-N:RPSG VENTURES
-N:RSD Finance
-N:RTS Power Corporation
-N:Rubfila International
-N:Rubicon Research
-N:Ruchi Infrastructure
-N:Ruchira Papers
-N:Rudra Global Infra Products
-N:Rudrabhishek Enterprises
-N:Runwal Enterprises
-N:Rupa & Company
-N:Rushil Decor
-N:S Chand And Company
-N:S H Kelkar and Company
-N:S V Global Mill
-N:S&S Power Switchgears
-N:S. P. Apparels
-N:S.A.L. Steel
-N:S.J.S. Enterprises
-N:Saatvik Green Energy
-N:SAB Industries
-N:Sadbhav Engineering
-N:Sadbhav Infrastructure Project
-N:Sadhana Nitrochem
-N:Safari Industries
-N:Sagar Cements
-N:Sagardeep Alloys
-N:Sagility
-N:SAGILITY
-N:Sahajanand Medical Technologies
-N:Sahyadri Industries
-N:Sai Capital
-N:Sai Life Sciences
-N:Sai Parenterals
-N:Sai Silks
-N:Saint Gobain Sekurit India
-N:Sakar Healthcare
-N:Saksoft
-N:Sakthi Sugars
-N:Sakuma Exports
-N:Salasar Techno Engineering
-N:Salona Cotspin
-N:Salzer Electronics
-N:Sambandam Spinning Mills
-N:Sambhaav Media
-N:Sambhv Steel Tubes
-N:Samhi Hotels
-N:Sammaan Capital
-N:Sampann Utpadan India
-N:Samvardhana Motherson International
-N:Sanathan Textiles
-N:Sandhar Technologies
-N:Sandur Manganese & Iron Ores
-N:Sangam
-N:Sanghvi Movers
-N:Sanofi Consumer Healthcare India
-N:Sanofi India
-N:Sansera Engineering
-N:Sanstar
-N:Sanwaria Consumer
-N:Sapphire Foods India
-N:Saraswati Commercial India
-N:Saraswati Saree Depot
-N:Sarda Energy & Minerals
-N:Sarda Energy and Minerals
-N:Saregama India
-N:Sarla Performance Fibers
-N:Sarthak Metals
-N:Sarveshwar Foods
-N:Sasken Technologies
-N:Satia Industries
-N:Satin Creditcare Network
-N:Saurashtra Cement
-N:Savita Oil Technologies
-N:Sayaji Hotels
-N:Sayaji Industries
-N:SBC Exports
-N:SBFC Finance
-N:SBI Cards and Payment Services
-N:SBI Funds Management
-N:SBI Life Insurance Company
-N:Scan Steels
-N:Schaeffler India
-N:Schneider Electric Infrastructure
-N:Scoda Tubes
-N:Seamec
-N:SecMark Consultancy
-N:SECUREKLOUD TECHNOLOGIES
-N:SEDEMAC Mechatronics
-N:Sejal Glass
-N:Semac Construction
-N:Senco Gold
-N:Senores Pharmaceuticals
-N:Servotech Renewable Power System
-N:Seshaasai Technologies
-N:Seshasayee Paper and Boards
-N:Setco Automotive
-N:Setubandhan Infrastructure
-N:Seya Industries
-N:SFC Environmental Technologies
-N:SG Finserve
-N:SG Mart
-N:SGL Resources
-N:Shadowfax Technologies
-N:Shah Alloys
-N:Shah Investor's Home
-N:Shah Metacorp
-N:Shaily Engineering Plastics
-N:Shakti Pumps
-N:Shalby
-N:Shalibhadra Finance
-N:Shalimar Paints
-N:Shankar Lal Rampal Dye-Chem
-N:Shankara Building Products
-N:Shankara Buildpro
-N:Shankesh Jewellers
-N:Shanthi Gears
-N:Shanti Educational Initiatives
-N:Shanti Gold International
-N:Shanti Overseas
-N:Sharat Industries
-N:Sharda Cropchem
-N:Sharda Motor Industries
-N:Shardul Securities
-N:Share India Securities
-N:Sheela Foam
-N:Sheetal Cool Products
-N:Shekhawati Industries
-N:Shemaroo Entertainment
-N:Shervani Industrial Syndicate
-N:Shilchar Technologies
-N:Shilp Gravures
-N:Shilpa Medicare
-N:Shipping Corporation Of India
-N:Shipping Corporation of India
-N:Shipping Corporation of India Land and Assets
-N:Shiprocket
-N:Shiv Aum Steels
-N:Shiva Cement
-N:Shiva Global Agro Industries
-N:Shiva Mills
-N:Shiva Texyarn
-N:Shivalik Bimetal Controls
-N:Shivalik Rasayan
-N:Shivam Autotech
-N:Shoppers Stop
-N:Shraddha Prime Projects
-N:Shradha Realty
-N:Shree Ajit Pulp & Paper
-N:Shree Cement
-N:SHREE CEMENT
-N:Shree Digvijay Cement Co
-N:Shree Ganesh Remedies
-N:Shree Pushkar Chemicals & Fertilisers
-N:Shree Ram Twistex
-N:Shree Rama Multi-Tech
-N:Shree Rama Newsprint
-N:Shree Renuka Sugars
-N:Shree Tirupati Balajee Agro Trading Company
-N:Shree Vasu Logistics
-N:Shreeji Shipping Global
-N:ShreeOswal Seeds And Chemicals
-N:Shrenik
-N:Shreyans Industries
-N:Shri Bajrang Alliance
-N:Shri Jagdamba Polymers
-N:Shri Krishna Devcon
-N:Shri Vasuprada Plantations
-N:Shringar House of Mangalsutra
-N:Shriram Finance
-N:Shriram Properties
-N:Shukra Medtech
-N:Shyam Century Ferrous
-N:Shyam Metalics and Energy
-N:Shyam Telecom
-N:Sicagen India
-N:Sical Logistics
-N:Siemens
-N:Siemens Energy India
-N:Sigachi Industries
-N:SIGMA ADVANCED SYSTEMS
-N:Sigma Solve
-N:Signatureglobal
-N:Signet Industries
-N:Signpost India
-N:Sika Interplant Systems
-N:Sikko Industries
-N:SIL Investments
-N:Silgo Retail
-N:Silver Touch Technologies
-N:Simbhaoli Sugars
-N:Simplex Infrastructures
-N:Simplex Realty
-N:Sinclairs Hotels
-N:Sindhu Trade Links
-N:Singer India
-N:Sintercom India
-N:Sirca Paints India
-N:Siti Networks
-N:Siyaram Silk Mills
-N:SKF India
-N:Skipper
-N:SKM Egg Products Export
-N:SKY GOLD AND DIAMONDS
-N:Skyways Air Services
-N:Smartlink Holdings
-N:Smartworks Coworking Spaces
-N:SMC Global Securities
-N:SML Mahindra
-N:SMS Pharmaceuticals
-N:Snowman Logistics
-N:Sobha
-N:Softtech Engineers
-N:Solar Industries India
-N:Solara Active Pharma Sciences
-N:Solarworld Energy Solutions
-N:Solex Energy
-N:Som Distilleries & Breweries
-N:Soma Textiles & Industries
-N:Somany Ceramics
-N:Somi Conveyor Beltings
-N:Sona BLW Precision Forgings
-N:Sonal Mercantile
-N:SONAM
-N:Sonaselection India
-N:Sonata Software
-N:South West Pinnacle Exploration
-N:Southern Petrochemicals Industries Corporation
-N:Spacenet Enterprises India
-N:Spandana Sphoorty Financial
-N:Speciality Restaurants
-N:Spectrum Electrical Industries
-N:Spectrum Talent Management
-N:SPEL Semiconductor
-N:Spencer's Retail
-N:SPL Industries
-N:SPML Infra
-N:Sportking India
-N:SPR Auto Technologies
-N:Sree Rayalaseema Hi-Strength Hypo
-N:Sreeleathers
-N:SRG Housing Finance
-N:Sri Havisha Hospitality and Infrastructure
-N:Sri KPR Industries
-N:Sri Lotus Developers and Realty
-N:SRIT India
-N:SRM Contractors
-N:SS Retail
-N:Stallion India Fluorochemicals
-N:Standard Engineering Technology
-N:Standard Industries
-N:Stanley Lifestyles
-N:Star Cement
-N:Star Health and Allied Insurance Company
-N:Star Paper Mills
-N:Starteck Finance
-N:State Bank of India
-N:Steamhouse India
-N:Steel Authority of India
-N:Steel City Securities
-N:STEEL EXCHANGE INDIA
-N:Steel Strips Infrastructures
-N:Steel Strips Wheels
-N:Steelcast
-N:Stel Holdings
-N:Sterling and Wilson Renewable Energy
-N:Sterling Tools
-N:Sterlite Technologies
-N:STL Global
-N:STL Networks
-N:Stove Kraft
-N:Strides Pharma Science
-N:Studds Accessories
-N:Stylam Industries
-N:Styrenix Performance Materials
-N:Subex
-N:Subros
-N:Sudarshan Chemical Industries
-N:Sudarshan Colorants India
-N:Sudarshan Pharma Industries
-N:Sudeep Pharma
-N:Sukhjit Starch & Chemicals
-N:Sula Vineyards
-N:Sumedha Fiscal Services
-N:Sumeet Industries
-N:Sumit Woods
-N:Sumitomo Chemical India
-N:Summit Securities
-N:Sun Pharma Advanced Research Company
-N:Sun Pharmaceutical Industries
-N:Sun TV Network
-N:Sundaram Brake Linings
-N:Sundaram Clayton
-N:Sundaram Finance
-N:Sundaram Multi Pap
-N:Sundram Fasteners
-N:Sundrop Brands
-N:Sunflag Iron And Steel Company
-N:Sunil Healthcare
-N:Sunrakshakk Industries India
-N:Sunshield Chemicals
-N:Sunshine Pictures
-N:Sunteck Realty
-N:Super Spinning Mills
-N:Super Tannery
-N:Superhouse
-N:Superior Industrial Enterprises
-N:Suprajit Engineering
-N:Supreme Engineering
-N:Supreme Holdings & Hospitality
-N:Supreme Industries
-N:Supreme Infrastructure India
-N:Supreme Petrochem
-N:Supriya Lifescience
-N:Suraj
-N:Suraj Estate Developers
-N:Suraksha Diagnostic
-N:Surana Solar
-N:Surana Telecom and Power
-N:Suratwwala Business Group
-N:Surya Roshni
-N:Suryalakshmi Cotton Mills
-N:Suryalata Spinning Mills
-N:Suryoday Small Finance Bank
-N:Sutlej Textiles and Industries
-N:Suven Life Sciences
-N:Suvidhaa Infoserve
-N:Suyog Telematics
-N:Suzlon Energy
-N:SVP GLOBAL TEXTILES
-N:SWAN CORP
-N:Swan Corp
-N:Swan Defence and Heavy Industries
-N:Swara Baby Products
-N:Swaraj Engines
-N:Swaraj Suiting
-N:Swarnsarita Jewels India
-N:Swastika Infra
-N:Swelect Energy Systems
-N:Swiggy
-N:Swiss Military Consumer Goods
-N:Symbiotec Pharmalab
-N:Symphony
-N:Syncom Formulations
-N:Synergy Green Industries
-N:Syngene International
-N:Syrma SGS Technology
-N:Systematix Corporate Services
-N:Taal Tech
-N:Tainwala Chemical and Plastic
-N:Taj GVK Hotels & Resorts
-N:Talbros Automotive Components
-N:Tamboli Industries
-N:Tamil Nadu Newsprint & Papers
-N:Tamilnad Mercantile Bank
-N:Tamilnadu PetroProducts
-N:Tamilnadu Telecommunication
-N:Taneja Aerospace & Aviation
-N:Tanla Platforms
-N:Tara Chand InfraLogistic Solutions
-N:Tarapur Transformers
-N:Tarmat
-N:Tarsons Products
-N:Tasty Bite Eatables
-N:Tata Capital
-N:Tata Chemicals
-N:Tata Communications
-N:Tata Consultancy Services
-N:Tata Consumer Products
-N:TATA CONSUMER PRODUCTS
-N:Tata Elxsi
-N:Tata Investment Corporation
-N:Tata Motors
-N:Tata Motors Passenger Vehicles
-N:Tata Power Co
-N:Tata Power Company
-N:Tata Steel
-N:Tata Technologies
-N:Tata Teleservices
-N:Tatva Chintan Pharma Chem
-N:TBO Tek
-N:TCC Concept
-N:TCI Express
-N:TCI Finance
-N:TCPL Packaging
-N:TD Power Systems
-N:Team India Guaranty
-N:Teamlease Services
-N:Teamo Productions HQ
-N:Tech Mahindra
-N:Techno Electric & Engineering Company
-N:Technocraft Industries
-N:Technocraft Ventures
-N:TechNVision Ventures
-N:TECIL Chemicals and Hydro Power
-N:Tega Industries
-N:Tejas Networks
-N:Tembo Global Industries
-N:Tempsens Instruments
-N:Tenneco Clean Air India
-N:Tera Software
-N:Terai Tea Company
-N:Texmaco Infrastructure & Holdings
-N:Texmaco Rail & Engineering
-N:Texmo Pipes and Products
-N:TGB Banquets And Hotels
-N:TGV Sraac
-N:Thacker & Company
-N:Thakkers Developers
-N:Thangamayil Jewellery
-N:The Andhra Sugars
-N:The Anup Engineering
-N:The Bombay Burmah Trading Corporation
-N:The Byke Hospitality
-N:The Federal Bank
-N:The Great Eastern Shipping Company
-N:The Grob Tea Company
-N:The Hi-Tech Gears
-N:The India Cements
-N:The Indian Hotels Company
-N:The Indian Wood Products Company
-N:The Investment Trust Of India
-N:The Jammu & Kashmir Bank
-N:The Karnataka Bank
-N:The Motor & General Finance
-N:The New India Assurance Company
-N:The Orissa Minerals Development Company
-N:The Peria Karamalai Tea & Produce Company
-N:The Phoenix Mills
-N:The Ramco Cements
-N:The Ruby Mills
-N:The Sandesh
-N:The South Indian Bank
-N:The State Trading Corporation of India
-N:The Ugar Sugar Works
-N:The United Nilgiri Tea Estates Company
-N:The Western India Plywoods
-N:Thejo Engineering
-N:Themis Medicare
-N:Thermax
-N:Thirumalai Chemicals
-N:Thomas Cook
-N:Thomas Scott
-N:Thyrocare Technologies
-N:Tiger Logistics
-N:Tijaria Polypipes
-N:Tikona Communication
-N:Tilaknagar Industries
-N:Time Technoplast
-N:Timex Group India
-N:Timken India
-N:Tinna Rubber and Infrastructure
-N:Tips Films
-N:Tips Music
-N:Tirupati Forge
-N:TITAGARH RAIL SYSTEMS
-N:Titagarh Rail Systems
-N:Titan Company
-N:Tokyo Plast International
-N:Tolins Tyres
-N:Tonbo Imaging India
-N:Torrent Pharmaceuticals
-N:Torrent Power
-N:Total Transport Systems
-N:Touchwood Entertainment
-N:Tourism Finance Corporation of India
-N:Toyam Sports
-N:TPL Plastech
-N:Tracxn Technologies
-N:Transcorp International
-N:Transformers And Rectifiers
-N:Transindia Real Estate
-N:Transpek Industry
-N:Transport Corporation of India
-N:Transrail Lighting
-N:Transwarranty Finance
-N:TRANSWORLD SHIPPING LINES
-N:Travel Food Services
-N:Tree House Education & Accessories
-N:TREJHARA SOLUTIONS
-N:Trent
-N:Tribhovandas Bhimji Zaveri
-N:Trident
-N:Trigyn Technologies
-N:Triton Valves
-N:Triveni Engineering & Industries
-N:Triveni Power Transmission
-N:Triveni Turbine
-N:TruAlt Bioenergy
-N:TruCap Finance
-N:TSF INVESTMENTS
-N:TTK Healthcare
-N:TTK Prestige
-N:Tube Investments of India
-N:Turtlemint Fintech Solutions
-N:Tuticorin Alkali Chemicals & Fertilizers
-N:TV Today Network
-N:TV Vision
-N:TVS Electronics
-N:TVS Holdings
-N:TVS Motor Company
-N:TVS Srichakra
-N:TVS Supply Chain Solutions
-N:Twamev Construction and Infrastructure
-N:U P Hotels
-N:U. Y. Fincorp
-N:UCO Bank
-N:Uday Jewellery Industries
-N:Udayshivakumar Infra
-N:UFLEX
-N:UFO Moviez India
-N:Ugro Capital
-N:Ujaas Energy
-N:Ujjivan Small Finance Bank
-N:Ultramarine & Pigments
-N:UltraTech Cement
-N:Uma Exports
-N:Unichem Laboratories
-N:Unicommerce Esolutions
-N:Uniinfo Telecom Services
-N:Unimech Aerospace and Manufacturing
-N:Union Bank of India
-N:Uniparts India
-N:Uniphos Enterprises
-N:Unitech
-N:United Breweries
-N:United Drilling Tools
-N:United Foodbrands
-N:United Polyfab Gujarat
-N:United Spirits
-N:Univastu India
-N:Universal Cables
-N:Universus Photo Imagings
-N:UNO Minda
-N:Updater Services
-N:Uravi Defence and Technology
-N:Urban Company
-N:Urja Global
-N:Usha Martin
-N:Usha Martin Education & Solutions
-N:UTI Asset Management Company
-N:Utkarsh Small Finance Bank
-N:Uttam Sugar Mills
-N:V-Guard Industries
-N:V-Mart Retail
-N:V.S.T Tillers Tractors
-N:V2 Retail
-N:VA Tech Wabag
-N:Vadilal Enterprises
-N:Vadilal Industries
-N:Vaibhav Global
-N:Vaishali Pharma
-N:Vakrangee
-N:Valiant Laboratories
-N:Valiant Organics
-N:Valor Estate
-N:Vardhman Acrylics
-N:Vardhman Holdings
-N:Vardhman Polytex
-N:Vardhman Special Steels
-N:Vardhman Textiles
-N:Varmora Granito
-N:Varroc Engineering
-N:Varun Beverages
-N:VARVEE GLOBAL
-N:Vascon Engineers
-N:Vaswani Industries
-N:Vaxtex Cotfab
-N:Vedant Fashions
-N:Vedanta
-N:Vedanta Aluminium Metal
-N:Vedanta Iron and Steel
-N:Vedanta Oil and Gas
-N:Vedanta Power
-N:VEDAVAAG Systems
-N:Veedol Corporation
-N:Veefin Solutions
-N:Veegaland Developers
-N:Veljan Denison
-N:Venky's
-N:Ventive Hospitality
-N:Venus Pipes & Tubes
-N:Venus Remedies
-N:Veranda Learning Solutions
-N:Vertoz
-N:Vesuvius India
-N:Veto Switchgears And Cables
-N:Vibhor Steel Tubes
-N:Vibrant Global Capital
-N:Viceroy Hotels
-N:Vidhi Specialty Food Ingredients
-N:Vidya Wires
-N:Vijay Solvex
-N:Vijaya Diagnostic Centre
-N:Viji Finance
-N:Vikas EcoTech
-N:Vikas Lifecare
-N:Vikram Solar
-N:Vikran Engineering
-N:Vimta Labs
-N:Vinati Organics
-N:Vindhya Telelinks
-N:Vineet Laboratories
-N:Vinny Overseas
-N:Vintage Coffee And Beverages
-N:Vinyl Chemicals
-N:VIP Clothing
-N:VIP Industries
-N:Vipul
-N:Virinchi
-N:Virtual Global Education
-N:Virtuoso Optoelectronics
-N:VISA Chrome
-N:Visagar Polytex
-N:Visaka Industries
-N:Vishal Fabrics
-N:Vishal Mega Mart
-N:Vishal Nirmiti
-N:Vishnu Chemicals
-N:Vishnu Prakash R Punglia
-N:Vishwaraj Sugar Industries
-N:Vital Chemtech
-N:Viviana Power Tech
-N:Vivimed Labs
-N:Vivo Bio Tech
-N:Viyash Scientific
-N:VL E-Governance & IT Solutions
-N:VLS Finance
-N:VMS TMT
-N:Vodafone Idea
-N:Voith Paper Fabrics India
-N:Voltamp Transformers
-N:Voltas
-N:Vraj Iron and Steel
-N:VRL Logistics
-N:VST Industries
-N:W S Industries
-N:Waaree Energies
-N:Waaree Renewable Technologies
-N:Wakefit Innovations
-N:Walchandnagar Industries
-N:Wanbury
-N:Waterbase
-N:Waterways Leisure Tourism
-N:WE WIN
-N:Wealth First Portfolio Managers
-N:Websol Energy System
-N:Weizmann
-N:Welspun Corp
-N:Welspun Enterprises
-N:Welspun Investments and Commercials
-N:Welspun Living
-N:Welspun Specialty Solutions
-N:Wendt
-N:West Coast Paper Mills
-N:Western Carriers
-N:WESTLIFE FOODWORLD
-N:WeWork India Management
-N:WH Brady & Company
-N:Wheels India
-N:Whirlpool of India
-N:Williamson Magor & Company
-N:Windlas Biotech
-N:Windsor Machines
-N:Wipro
-N:Wockhardt
-N:Wonder Electricals
-N:Wonderla Holidays
-N:Worth Peripherals
-N:Xchanging Solutions
-N:Xelpmoc Design And Tech
-N:Xpro India
-N:Xtglobal Infotech
-N:Xtranet Technologies
-N:Yasho Industries
-N:Yatharth Hospital & Trauma Care Services
-N:Yatra Online
-N:Yes Bank
-N:Yuken India
-N:Zaggle Prepaid Ocean Services
-N:Zee Entertainment Enterprises
-N:Zee Learn
-N:Zee Media Corporation
-N:Zen Technologies
-N:Zenith Exports
-N:Zenith Steel Pipes & Industries
-N:Zensar Technolgies
-N:Zensar Technologies
-N:Zetwerk Manufacturing Businesses
-N:ZF Commercial Vehicle Control Systems India
-N:ZF Steering Gear
-N:Zim Laboratories
-N:Zodiac Clothing Company
-N:Zodiac Energy
-N:Zota Health Care
-N:Zuari Agro Chemicals
-N:ZUARI INDUSTRIES
-N:Zydus Lifesciences
-N:Zydus Wellness
+# NSE-listed companies (from NSE lists). N:name|SYMBOL, S:ticker symbol.
+N:20 Microns|20MICRONS
+N:21st Century Management Services|21STCENMGM
+N:360 ONE WAM|360ONE
+N:3B Blackbio Dx|3BBLACKBIO
+N:3i Infotech|3IINFOLTD
+N:3M India|3MINDIA
+N:3P Land Holdings|3PLAND
+N:5Paisa Capital|5PAISA
+N:63 moons technologies|63MOONS
+N:A B Infrabuild|ABINFRA
+N:A-One Steels India|AONESTEELS
+N:A2Z Infra Engineering|A2ZINFRA
+N:AAA Technologies|AAATECH
+N:Aadhar Housing Finance|AADHARHFC
+N:Aakash Exploration Services|AAKASH
+N:Aarey Drugs & Pharmaceuticals|AAREYDRUGS
+N:Aarnav Fashions|AARNAV
+N:Aaron Industries|AARON
+N:Aartech Solonics|AARTECH
+N:Aarti Drugs|AARTIDRUGS
+N:Aarti Industries|AARTIIND
+N:Aarti Pharmalabs|AARTIPHARM
+N:Aarti Surfactants|AARTISURF
+N:Aarvi Encon|AARVI
+N:Aastha Spintex|AASTHA
+N:Aavas Financiers|AAVAS
+N:Aban Offshore|ABAN
+N:Abans Enterprises|ABANSENT
+N:Abans Financial Services|AFSL
+N:ABB India|ABB
+N:Abbott India|ABBOTINDIA
+N:ABC Industries India|ABCIND
+N:ABM International|ABMINTLLTD
+N:ABM Knowledgeware|ABMKNO
+N:Accelya Solutions India|ACCELYA
+N:Accuracy Shipping|ACCURACY
+N:Ace Integrated Solutions|ACEINTEG
+N:AceVector|ACEVECTOR
+N:Acme Solar Holdings|ACMESOLAR
+N:ACME Solar Holdings|ACMESOLAR
+N:ACS Technologies|ACSTECH
+N:Action Construction Equipment|ACE
+N:Acutaas Chemicals|ACUTAAS
+N:Adani Energy Solutions|ADANIENSOL
+N:Adani Enterprises|ADANIENT
+N:Adani Green Energy|ADANIGREEN
+N:Adani Ports and Special Economic Zone|ADANIPORTS
+N:Adani Power|ADANIPOWER
+N:Adani Total Gas|ATGL
+N:Addi Industries|ADDIND
+N:ADF Foods|ADFFOODS
+N:Aditya Birla Capital|ABCAPITAL
+N:Aditya Birla Fashion and Retail|ABFRL
+N:Aditya Birla Lifestyle Brands|ABLBL
+N:Aditya Birla Money|BIRLAMONEY
+N:Aditya Birla Real Estate|ABREL
+N:Aditya Birla Sun Life AMC|ABSLAMC
+N:Aditya Infotech|CPPLUS
+N:Aditya Vision|AVL
+N:Ador Welding|ADOR
+N:Adroit Industries|ADROITIND
+N:Adroit Infotech|ADROITINFO
+N:Advait Energy Transitions|ADVAIT
+N:Advance Agrolife|ADVANCE
+N:Advanced Enzyme Technologies|ADVENZYMES
+N:Advani Hotels & Resorts|ADVANIHOTR
+N:Advent Hotels International|ADVENTHTL
+N:Advik Capital|ADVIKCA
+N:Advit Jewels|RAMBHAJO
+N:Aegis Logistics|AEGISLOG
+N:Aegis Vopak Terminals|AEGISVOPAK
+N:Aequs|AEQUS
+N:Aeroflex Enterprises|AEROENTER
+N:Aeroflex Industries|AEROFLEX
+N:Aeroflex Neu|AERONEU
+N:Aether Industries|AETHER
+N:Afcons Infrastructure|AFCONS
+N:Affle 3i|AFFLE
+N:Affordable Robotic & Automation|AFFORDABLE
+N:Agarwal Industrial Corporation|AGARIND
+N:Agastya Energy and Infrastructure|AGASTYAEN
+N:AGI Greenpac|AGI
+N:Agi Infra|AGIIL
+N:Agri-Tech|AGRITECH
+N:Agro Phos India|AGROPHOS
+N:AGS Transact Technologies|AGSTRA
+N:Ahlada Engineers|AHLADA
+N:Ahluwalia Contracts|AHLUCONT
+N:AIA Engineering|AIAENG
+N:AION-TECH SOLUTIONS|GOLDTECH
+N:Airan|AIRAN
+N:Airo Lam|AIROLAM
+N:Ajanta Pharma|AJANTPHARM
+N:Ajanta Pharmaceuticals|AJANTPHARM
+N:Ajax Engineering|AJAXENGG
+N:Ajmera Realty & Infra India|AJMERA
+N:Ajooni Biotech|AJOONI
+N:AK Capital Services|AKCAPIT
+N:Akash Infra-Projects|AKASH
+N:Akg Exim|AKG
+N:AKI India|AKI
+N:Akme Fintrade|AFIL
+N:Aksh Optifibre|AKSHOPTFBR
+N:Akshar Spintex|AKSHAR
+N:AksharChem India|AKSHARCHEM
+N:Akums Drugs and Pharmaceuticals|AKUMS
+N:Alankit|ALANKIT
+N:Albert David|ALBERTDAVD
+N:Alembic|ALEMBICLTD
+N:Alembic Pharmaceuticals|APLLTD
+N:Alfred Herbert India|ALFREDHE
+N:Algoquant Fintech|ALGOQUANT
+N:Alicon Castalloy|ALICON
+N:Alivus Life Sciences|ALIVUS
+N:Alkali Metals|ALKALI
+N:Alkem Laboratories|ALKEM
+N:Alkyl Amines Chemicals|ALKYLAMINE
+N:All Time Plastics|ALLTIME
+N:Allcargo Global|AGL
+N:Allcargo Logistics|ALLCARGO
+N:Allcargo Terminals|ATL
+N:Alldigi Tech|ALLDIGI
+N:Allied Blenders and Distillers|ABDL
+N:Allied Digital Services|ADSL
+N:Almondz Global Securities|ALMONDZ
+N:Alok Industries|ALOKINDS
+N:Alpa Laboratories|ALPA
+N:Alphageo|ALPHAGEO
+N:Alpine Texworld|ALPINETEX
+N:Alufluoride|ALUFLUOR
+N:Amagi Media Labs|AMAGI
+N:Amanta Healthcare|AMANTA
+N:Amara Raja Energy & Mobility|ARE&M
+N:Amarjothi Spinning Mills|AMARJOTHI
+N:Ambalal Sarabhai Enterprises|AMBALALSA
+N:Amber Enterprises India|AMBER
+N:Ambica Agarbathies & Aroma industries|AMBICAAGAR
+N:Ambika Cotton Mills|AMBIKCO
+N:Ambuja Cements|AMBUJACEM
+N:AMD Industries|AMDIND
+N:Amines & Plasticizers|AMNPLST
+N:Amir Chand Jagdish Kumar|AEROPLANE
+N:Amj Land Holdings|AMJLAND
+N:Amrutanjan Health Care|AMRUTANJAN
+N:Anand Rathi Share and Stock Brokers|ARSSBL
+N:Anand Rathi Wealth|ANANDRATHI
+N:Anant Raj|ANANTRAJ
+N:Andhra Cements|ACL
+N:ANDHRA PAPER|ANDHRAPAP
+N:Andrew Yule & Company|ANDREWYU
+N:Angel One|ANGELONE
+N:Anik Industries|ANIKINDS
+N:Anjani Portland Cement|APCL
+N:Ankit Metal & Power|ANKITMETAL
+N:Anlon Healthcare|AHCL
+N:Anmol India|ANMOL
+N:Annapurna Swadisht|ANNAPURNA
+N:Annu Projects|ANNU
+N:Ansal Buildwell|ANSALBU
+N:Ansal Properties & Infrastructure|ANSALAPI
+N:Antarctica|ANTGRAPHIC
+N:Antelopus Selan Energy|ANTELOPUS
+N:Anthem Biosciences|ANTHEM
+N:Antony Waste Handling Cell|AWHCL
+N:Anuh Pharma|ANUHPHR
+N:Anupam Rasayan India|ANURAS
+N:Apar Industries|APARINDS
+N:Apcotex Industries|APCOTEXIND
+N:Apeejay Surrendra Park Hotels|PARKHOTELS
+N:Apex Frozen Foods|APEX
+N:APL Apollo Tubes|APLAPOLLO
+N:Apollo Hospitals Enterprise|APOLLOHOSP
+N:Apollo Micro Systems|APOLLO
+N:Apollo Pipes|APOLLOPIPE
+N:Apollo Sindoori Hotels|APOLSINHOT
+N:Apollo Tyres|APOLLOTYRE
+N:Apoorva Leasing Finance and Investment Company|APOORVA
+N:Aptech|APTECHT
+N:Aptus Value Housing Finance India|APTUS
+N:Aqylon Nexus|AQYLON
+N:Archean Chemical Industries|ACI
+N:Archidply Decor|ADL
+N:Archidply Industries|ARCHIDPLY
+N:Archies|ARCHIES
+N:ARCL Organics|ARCL
+N:Ardee Industries|ARDEE
+N:Arfin India|ARFIN
+N:Arham Technologies|ARHAM
+N:Aries Agro|ARIES
+N:Arihant Capital Markets|ARIHANTCAP
+N:Arihant Foundations & Housing|ARIHANT
+N:Arihant Superstructures|ARIHANTSUP
+N:Arisinfra Solutions|ARIS
+N:Arkade Developers|ARKADE
+N:Arman Financial Services|ARMANFIN
+N:ArMee Infotech|ARMEE
+N:Aro Granite Industries|AROGRANITE
+N:Arrow Greentech|ARROWGREEN
+N:Arshiya|ARSHIYA
+N:Art Nirman|ARTNIRMAN
+N:Artemis Electricals and Projects|AEPL
+N:Artemis Medicare Services|ARTEMISMED
+N:Arvee Laboratories|ARVEE
+N:Arvind|ARVIND
+N:Arvind Fashions|ARVINDFASN
+N:Arvind SmartSpaces|ARVSMART
+N:Aryaman Financial Services|ARYAMAN
+N:Asahi India Glass|ASAHIINDIA
+N:Asahi Songwon Colors|ASAHISONG
+N:Ashapura Minechem|ASHAPURMIN
+N:Ashapuri Gold Ornament|AGOL
+N:Ashiana Housing|ASHIANA
+N:Ashika Global Securities|ASHIKAG
+N:Ashima|ASHIMASYN
+N:Ashok Leyland|ASHOKLEY
+N:Ashoka Buildcon|ASHOKA
+N:Ashoka Metcast|ASHOKAMET
+N:Asian Energy Services|ASIANENE
+N:Asian Granito India|ASIANTILES
+N:Asian Hotels|AHLEAST
+N:Asian Paints|ASIANPAINT
+N:Asian Star Company|ASTAR
+N:Asian Tea & Exports|ASIANTNE
+N:ASK Automotive|ASKAUTOLTD
+N:Aspinwall and Company|ASPINWALL
+N:Assam Entrade|ASSAMENT
+N:Asset Reconstruction Company|ARCIL
+N:Associated Alcohols & Breweries|ASALCBR
+N:Astec LifeSciences|ASTEC
+N:Aster DM Quality Care|ASTERDM
+N:Astra Microwave Products|ASTRAMICRO
+N:Astral|ASTRAL
+N:AstraZeneca Pharma India|ASTRAZEN
+N:Astron Paper & Board Mill|ASTRON
+N:Atal Realtech|ATALREAL
+N:Atam Valves|ATAM
+N:Ather Energy|ATHERENERG
+N:Atlanta Electricals|ATLANTAELE
+N:ATLANTAA|ATLANTAA
+N:Atlas Cycles|ATLASCYCLE
+N:Atul Auto|ATULAUTO
+N:AU Small Finance Bank|AUBANK
+N:Augmont Enterprises|AUGMONT
+N:Aurionpro Solutions|AURIONPRO
+N:Aurobindo Pharma|AUROPHARMA
+N:Aurum PropTech|AURUM
+N:AURUS GEM CORPORATION|AURUS
+N:Ausom Enterprise|AUSOMENT
+N:Austin Engineering Company|AUSTENG
+N:Authum Investment & Infrastructure|AIIL
+N:Autoline Industries|AUTOIND
+N:Automobile Corporation of Goa|ACGL
+N:Automotive Axles|AUTOAXLES
+N:Automotive Stampings and Assemblies|ASAL
+N:Avadh Sugar & Energy|AVADHSUGAR
+N:Avalon Technologies|AVALON
+N:Avance Technologies|AVANCE
+N:Avantel|AVANTEL
+N:Avanti Feeds|AVANTIFEED
+N:Avenue Supermarts|DMART
+N:AvenuesAI|CCAVENUE
+N:AVG Logistics|AVG
+N:Avio Smart Market Stack|ASMS
+N:Avonmore Capital & Management Services|AVONMORE
+N:AVRO INDIA|AVROIND
+N:AVT Natural Products|AVTNPL
+N:Awfis Space Solutions|AWFIS
+N:AWL Agri Business|AWL
+N:Axis Bank|AXISBANK
+N:AXISCADES Technologies|AXISCADES
+N:Axita Cotton|AXITA
+N:Axtel Industries|AXTEL
+N:Aye Finance|AYE
+N:AYM Syntex|AYMSYNTEX
+N:Azad Engineering|AZAD
+N:Azad India Mobility|AZADIND
+N:B & A|BNALTD
+N:B&B Triplewall Containers|BBTCL
+N:B. L. Kashyap and Sons|BLKASHYAP
+N:B.A.G Films and Media|BAGFILMS
+N:Baazar Style Retail|STYLEBAAZA
+N:Bafna Pharmaceuticals|BAFNAPH
+N:Bagmane Prime Office REIT|BAGMANE
+N:Baheti Recycling Industries|BAHETI
+N:Baid Finserv|BAIDFIN
+N:Bajaj Auto|BAJAJ-AUTO
+N:Bajaj Consumer Care|BAJAJCON
+N:Bajaj Electricals|BAJAJELEC
+N:Bajaj Finance|BAJFINANCE
+N:Bajaj Finserv|BAJAJFINSV
+N:Bajaj Healthcare|BAJAJHCARE
+N:Bajaj Hindusthan Sugar|BAJAJHIND
+N:Bajaj Holdings & Investment|BAJAJHLDNG
+N:Bajaj Housing Finance|BAJAJHFL
+N:Bajaj Nivesh|BAJAJNIV
+N:Bajaj Steel Industries|BAJAJST
+N:Bajel Projects|BAJEL
+N:Bal Pharma|BALPHARMA
+N:Balaji Amines|BALAMINES
+N:Balaji Telefilms|BALAJITELE
+N:BALAXI PHARMACEUTICALS|BALAXI
+N:Balkrishna Industries|BALKRISIND
+N:Balkrishna Paper Mills|BALKRISHNA
+N:Balmer Lawrie & Company|BALMLAWRIE
+N:Balmer Lawrie Investments|BLIL
+N:Balrampur Chini Mills|BALRAMCHIN
+N:Balu Forge Industries|BALUFORGE
+N:Banaras Beads|BANARBEADS
+N:Banco Products|BANCOINDIA
+N:Bandhan Bank|BANDHANBNK
+N:Bang Overseas|BANG
+N:Bank of Baroda|BANKBARODA
+N:Bank of India|BANKINDIA
+N:Bank of Maharashtra|MAHABANK
+N:Banka BioLoo|BANKA
+N:Bannari Amman Spinning Mills|BASML
+N:Bannari Amman Sugars|BANARISUG
+N:Bansal Wire Industries|BANSALWIRE
+N:Banswara Syntex|BANSWRAS
+N:Barak Valley Cements|BVCL
+N:BASF India|BASF
+N:Bata India|BATAINDIA
+N:Batliboi|BATLIBOI
+N:Bayer Cropscience|BAYERCROP
+N:Bcl Industries|BCLIND
+N:BCPL Railway Infrastructure|BCPL
+N:Beardsell|BEARDSELL
+N:Bedmutha Industries|BEDMUTHA
+N:Beekay Steel Industries|BEEKAY
+N:Behari Lal Engineering|BLEL
+N:Belding India|BELDING
+N:Bella Casa Fashion & Retail|BELLACASA
+N:Belrise Industries|BELRISE
+N:BEML Land Assets|BLAL
+N:Benares Hotels|BENARAS
+N:Bengal & Assam Company|BENGALASM
+N:Berger Paints|BERGEPAINT
+N:Berger Paints India|BERGEPAINT
+N:Best Agrolife|BESTAGRO
+N:Beta Drugs|BETA
+N:BF Investment|BFINVEST
+N:BF Utilities|BFUTILITIE
+N:BGR Energy Systems|BGRENERGY
+N:Bhageria Industries|BHAGERIA
+N:Bhagiradha Chemicals & Industries|BHAGCHEM
+N:Bhagyanagar India|BHAGYANGR
+N:Bhandari Hosiery Exports|BHANDARI
+N:Bhansali Engineering Polymers|BEPL
+N:Bharat Bijlee|BBL
+N:Bharat Coking Coal|BHARATCOAL
+N:Bharat Dynamics|BDL
+N:Bharat Electronics|BEL
+N:Bharat Forge|BHARATFORG
+N:Bharat Gears|BHARATGEAR
+N:Bharat Heavy Electricals|BHEL
+N:Bharat Parenterals|BPLPHARMA
+N:Bharat Petroleum Corporation|BPCL
+N:Bharat Rasayan|BHARATRAS
+N:Bharat Road Network|BRNL
+N:Bharat Seats|BHARATSE
+N:Bharat Wire Ropes|BHARATWIRE
+N:Bharti Airtel|BHARTIARTL
+N:Bharti Hexacom|BHARTIHEXA
+N:Bhartiya International|BIL
+N:Bhilwara Technical Textiles|BTTL
+N:Bigbloc Construction|BIGBLOC
+N:Bikaji Foods International|BIKAJI
+N:BIL VYAPAR|BILVYAPAR
+N:Bilcare|BI
+N:Billionbrains Garage Ventures|GROWW
+N:Bimetal Bearings|BIMETAL
+N:Biocon|BIOCON
+N:Biofil Chemicals & Pharmaceuticals|BIOFILCHEM
+N:Birla Cable|BIRLACABLE
+N:Birla Corporation|BIRLACORPN
+N:Birla Precision Technologies|BIRLAPREC
+N:BirlaNu|BIRLANU
+N:BIRLASOFT|BSOFT
+N:Birlasoft|BSOFT
+N:Black Box|BBOX
+N:Black Rose Inds|BLACKROSE
+N:BLACKBUCK|BLACKBUCK
+N:Bliss GVS Pharma|BLISSGVS
+N:BLS E-Services|BLSE
+N:BLS International Services|BLS
+N:BLS Polymers|BLSPOLY
+N:Blue Chip India|BLUECHIP
+N:Blue Cloud Softech Solutions|BLUECLOUDS
+N:Blue Coast Hotels|BLUECOAST
+N:Blue Dart Express|BLUEDART
+N:Blue Jet Healthcare|BLUEJET
+N:Blue Star|BLUESTARCO
+N:BlueStone Jewellery and Lifestyle|BLUESTONE
+N:Bluspring Enterprises|BLUSPRING
+N:BMW Ventures|BMWVENTLTD
+N:BN Agrochem|BNAGROCHEM
+N:Bodal Chemicals|BODALCHEM
+N:Bodhi Tree Multimedia|BTML
+N:Bohra Industries|BOHRAIND
+N:Bombay Coated and Special Steels|BCSSL
+N:Bombay Dyeing & Mfg Company|BOMDYEING
+N:Bombay Super Hybrid Seeds|BSHSL
+N:Bondada Engineering|BONDADA
+N:Bonfiglioli Transmissions|BONFIG
+N:Bonlon Industries|BONLON
+N:Bonlon Industries Limited-RE|BONLON-RE
+N:Borana Weaves|BORANA
+N:Borosil|BOROLTD
+N:BOROSIL RENEWABLES|BORORENEW
+N:Borosil Scientific|BOROSCI
+N:Bosch|BOSCHLTD
+N:BOSCH HOME COMFORT INDIA|BOSCH-HCIL
+N:BRAHM VIRAT INDUSTRIES CORPORATION|BRAHMVIRAT
+N:Brahmaputra Infrastructure|BRAHMINFRA
+N:Brainbees Solutions|FIRSTCRY
+N:Brand Concepts|BCONCEPTS
+N:Brigade Enterprises|BRIGADE
+N:Brigade Hotel Ventures|BRIGHOTEL
+N:Bright Brothers|BRIGHTBR
+N:Bright Outdoor Media|BRIGHTOUTD
+N:Brightcom Group|BCG
+N:Britannia Industries|BRITANNIA
+N:Brookfield India Real Estate Trust|BIRET
+N:Brooks Laboratories|BROOKS
+N:Burnpur Cement|BURNPUR
+N:Butterfly Gandhimathi Appliances|BUTTERFLY
+N:C.E. Info Systems|MAPMYINDIA
+N:Caliber Mining and Logistics|CMLL
+N:California Software Company|CALSOFT
+N:Cambridge Technology Enterprises|CTE
+N:Camlin Fine Sciences|CAMLINFINE
+N:Campus Activewear|CAMPUS
+N:Can Fin Homes|CANFINHOME
+N:Canara Bank|CANBK
+N:Canara HSBC Life Insurance Company|CANHLIFE
+N:Canara Robeco Asset Management Company|CRAMC
+N:Cantabil Retail India|CANTABIL
+N:Capacit'e Infraprojects|CAPACITE
+N:Capillary Technologies India|CAPILLARY
+N:Capital India Finance|CIFL
+N:Capital Small Finance Bank|CAPITALSFB
+N:Capital Trust|CAPTRUST
+N:Caplin Point Laboratories|CAPLIPOINT
+N:Capri Global Capital|CGCL
+N:Captain Polyplast|CPL
+N:Carborundum Universal|CARBORUNIV
+N:CARE Ratings|CARERATING
+N:Career Point Edutech|CPEDU
+N:Carraro India|CARRARO
+N:Cartrade Tech|CARTRADE
+N:CARYSIL|CARYSIL
+N:Castrol India|CASTROLIND
+N:CCL Products|CCL
+N:Ceigall India|CEIGALL
+N:Ceinsys Tech|CEINSYS
+N:Celebrity Fashions|CELEBRITY
+N:Cello World|CELLO
+N:Cemindia Projects|CEMPRO
+N:Central Bank of India|CENTRALBK
+N:Central Depository Services|CDSL
+N:Central Mine Planning & Design Institute|CMPDI
+N:Centrum Capital|CENTRUM
+N:Centum Electronics|CENTUM
+N:Century Enka|CENTENKA
+N:Century Extrusions|CENTEXT
+N:Century Plyboards|CENTURYPLY
+N:Cera Sanitaryware|CERA
+N:CG Power and Industrial Solutions|CGPOWER
+N:CG Vak Software & Exports|CGVAK
+N:Chalet Hotels|CHALET
+N:Chaman Lal Setia Exports|CLSEL
+N:Chambal Fertilizers & Chemicals|CHAMBLFERT
+N:Chembond Chemicals|CHEMBONDCH
+N:Chembond Material Technologies|CHEMBOND
+N:Chemcon Speciality Chemicals|CHEMCON
+N:Chemcrux Enterprises|CHEMCRUX
+N:Chemfab Alkalis|CHEMFAB
+N:Chemplast Sanmar|CHEMPLASTS
+N:Chennai Petroleum Corporation|CHENNPETRO
+N:Cheviot Company|CHEVIOT
+N:Choice International|CHOICEIN
+N:Cholamandalam Financial Holdings|CHOLAHLDNG
+N:Cholamandalam Investment and Finance Company|CHOLAFIN
+N:CIE Automotive India|CIEINDIA
+N:Cineline India|CINELINE
+N:Cinevista|CINEVISTA
+N:Cipla|CIPLA
+N:City Union Bank|CUB
+N:CL Educate|CLEDUCATE
+N:CLC Industries|CLCIND
+N:Clean Max Enviro Energy Solutions|CLEANMAX
+N:Clean Science and Technology|CLEAN
+N:CMR Green Technologies|CMRGREEN
+N:CMS Info Systems|CMSINFO
+N:Coal India|COALINDIA
+N:Coastal Corporation|COASTCORP
+N:Cochin Shipyard|COCHINSHIP
+N:Coffee Day Enterprises|COFFEEDAY
+N:Coforge|COFORGE
+N:Cohance Lifesciences|COHANCE
+N:Colgate Palmolive|COLPAL
+N:Comfort Intech|COMFINTE
+N:Commercial Syn Bags|COMSYN
+N:Competent Automobiles Company|COMPEAU
+N:Compucom Software|COMPUSOFT
+N:Computer Age Management Services|CAMS
+N:Concord Biotech|CONCORDBIO
+N:Concord Enviro Systems|CEWATER
+N:Confidence Futuristic Energetech|CFEL
+N:Confidence Petroleum India|CONFIPET
+N:Consolidated Construction Consortium|CCCL
+N:Consolidated Finvest & Holdings|CONSOFINVT
+N:Container Corporation of India|CONCOR
+N:Control Print|CONTROLPR
+N:Coral India Finance & Housing|CORALFINAC
+N:Cords Cable Industries|CORDSCABLE
+N:Coromandel International|COROMANDEL
+N:CORONA Remedies|CORONA
+N:COSMO FIRST|COSMOFIRST
+N:Country Club Hospitality & Holidays|CCHHL
+N:Country Condo's|COUNCODOS
+N:CP Capital|CPCAP
+N:Craftsman Automation|CRAFTSMAN
+N:Cravatex|CRAVATEX
+N:Creative Eye|CREATIVEYE
+N:Creative Newtech|CNL
+N:CREDITACCESS GRAMEEN|CREDITACC
+N:CreditAccess Grameen|CREDITACC
+N:Credo Brands Marketing|MUFTI
+N:Cressanda Railway Solutions|CRSL
+N:Crest Ventures|CREST
+N:CRESTO TECHNO|CRESTO
+N:Crisil|CRISIL
+N:CRISIL|CRISIL
+N:Crizac|CRIZAC
+N:Crompton Greaves Consumer Electricals|CROMPTON
+N:Crown Lifters|CROWN
+N:Crystal Crop Protection|CRYSTALCP
+N:CSB Bank|CSBBANK
+N:CSL Finance|CSLFINANCE
+N:CSM Technologies|CSM
+N:Cubex Tubings|CUBEXTUB
+N:Cummins India|CUMMINSIND
+N:Cupid|CUPID
+N:Cura Technologies|CURAA
+N:Cyber Media|CYBERMEDIA
+N:Cybertech Systems And Software|CYBERTECH
+N:Cyient|CYIENT
+N:Cyient DLM|CYIENTDLM
+N:D P Wires|DPWIRES
+N:D-Link|DLINKINDIA
+N:D. P. Abhushan|DPABHUSHAN
+N:D.B.Corp|DBCORP
+N:Dabur India|DABUR
+N:Dai-Ichi Karkaria|DAICHI
+N:Dalmia Bharat|DALBHARAT
+N:Dalmia Bharat Sugar and Industries|DALMIASUG
+N:Dam Capital Advisors|DAMCAPITAL
+N:Damodar Industries|DAMODARIND
+N:Dangee Dums|DANGEE
+N:Data Patterns|DATAPATTNS
+N:Datamatics Global Services|DATAMATICS
+N:Davangere Sugar Company|DAVANGERE
+N:DB  Stock Brokers|DBSTOCKBRO
+N:Dc Infotech And Communication|DCI
+N:DCB Bank|DCBBANK
+N:DCM Financial Services|DCMFINSERV
+N:DCM Nouvelle|DCMNVL
+N:DCM Shriram|DCMSHRIRAM
+N:DCM Shriram Fine Chemicals|DSFCL
+N:DCM Shriram Industries|DCMSRIND
+N:DCM Shriram International|DCMSIL
+N:DCX Systems|DCXINDIA
+N:Ddev Plastiks Industries|DDEVPLSTIK
+N:De Nora India|DENORA
+N:Deccan Cements|DECCANCE
+N:Deccan Gold Mines|DECNGOLD
+N:DEE Development Engineers|DEEDEV
+N:Deep Industries|DEEPINDS
+N:Deep Polymers|DEEP
+N:Deepa Jewellers|DEEPA
+N:Deepak Builders & Engineers India|DBEIL
+N:Deepak Fertilisers & Petrochemicals Corp|DEEPAKFERT
+N:Deepak Fertilizers and Petrochemicals Corporation|DEEPAKFERT
+N:Deepak Nitrite|DEEPAKNTR
+N:Delhivery|DELHIVERY
+N:DELPHI WORLD MONEY|DELPHIFX
+N:Delta Corp|DELTACORP
+N:Delta Manufacturing|DELTAMAGNT
+N:Den Networks|DEN
+N:Denta Water and Infra Solutions|DENTA
+N:Dev Accelerator|DEVX
+N:Dev Information Technology|DEVIT
+N:Devyani International|DEVYANI
+N:Dhabriya Polywood|DHABRIYA
+N:Dhampur Bio Organics|DBOL
+N:Dhampur Sugar Mills|DHAMPURSUG
+N:Dhanlaxmi Bank|DHANBANK
+N:Dhanuka Agritech|DHANUKA
+N:DHARAN INFRA-EPC|DHARAN
+N:Dharmaj Crop Guard|DHARMAJ
+N:Dhatre Udyog|DHATRE
+N:Dhoot Transmission|DHOOTTRANS
+N:Dhruv Consultancy Services|DHRUV
+N:Dhunseri Investments|DHUNINV
+N:Dhunseri Tea & Industries|DTIL
+N:Dhunseri Ventures|DVL
+N:Diamines & Chemicals|DIAMINESQ
+N:Diamond Power Infrastructure|DIACABS
+N:DIC India|DICIND
+N:Diffusion Engineers|DIFFNKG
+N:Digicontent|DGCONTENT
+N:Digidrive Distributors|DIGIDRIVE
+N:DiGiSPICE Technologies|DIGISPICE
+N:Digitide Solutions|DIGITIDE
+N:Digjam|DIGJAMLMTD
+N:Diligent Media Corporation|DNAMEDIA
+N:Dilip Buildcon|DBL
+N:Disa India|DISAQ
+N:Dish TV India|DISHTV
+N:Dishman Carbogen Amcis|DCAL
+N:Divgi Torqtransfer Systems|DIVGIITTS
+N:Divi's Laboratories|DIVISLAB
+N:Dixon Technologies|DIXON
+N:DJ Mediaprint & Logistics|DJML
+N:DMCC SPECIALITY CHEMICALS|DMCC
+N:Dodla Dairy|DODLA
+N:Dolat Algotech|DOLATALGO
+N:Dollar Industries|DOLLAR
+N:Dollex Agrotech|DOLLEX
+N:Dolphin Offshore Enterprises|DOLPHIN
+N:DOMS Industries|DOMS
+N:Donear Industries|DONEAR
+N:Dr. Agarwal's Health Care|AGARWALEYE
+N:Dr. Lal Path Labs|LALPATHLAB
+N:Dr. Reddy's Laboratories|DRREDDY
+N:DRC Systems India|DRCSYSTEMS
+N:Dreamfolks Services|DREAMFOLKS
+N:Dredging Corporation of India|DREDGECORP
+N:DS Kulkarni Developers|DSKULKARNI
+N:DSJ Keep Learning|KEEPLEARN
+N:Ducon Infratechnologies|DUCON
+N:Dwarikesh Sugar Industries|DWARKESH
+N:Dynacons Systems & Solutions|DSSL
+N:Dynamatic Technologies|DYNAMATECH
+N:Dynamic Cables|DYCL
+N:Dynemic Products|DYNPRO
+N:E.I.D. Parry|EIDPARRY
+N:E2E Networks|E2E
+N:EAAA India Alternatives|EDELALTS
+N:East West Freight Carriers|EASTWEST
+N:Eastern Silk Industries|EASTSILK
+N:Easy Trip Planners|EASEMYTRIP
+N:eClerx Services|ECLERX
+N:Eco Recycling|ECORECO
+N:Ecos  Mobility & Hospitality|ECOSMOBLTY
+N:Edelweiss Financial Services|EDELWEISS
+N:Eicher Motors|EICHERMOT
+N:EID Parry India|EIDPARRY
+N:EIH Associated Hotels|EIHAHOTELS
+N:Eimco Elecon|EIMCOELECO
+N:EKI Energy Services|EKI
+N:EL CID Investments|ELCIDIN
+N:Elantas Beck India|ELANTAS
+N:Eldeco Housing And Industries|ELDEHSG
+N:Elecon Engineering Co|ELECON
+N:Elecon Engineering Company|ELECON
+N:Electronics Mart India|EMIL
+N:Electrosteel Castings|ELECTCAST
+N:Electrotherm|ELECTHERM
+N:Elevate Campuses|ELEVATE
+N:Elgi Equipments|ELGIEQUIP
+N:Elgi Rubber Company|ELGIRUBCO
+N:Elin Electronics|ELIN
+N:Elitecon International|ELITECON
+N:Ellenbarrie Industrial Gases|ELLEN
+N:Emami|EMAMILTD
+N:Emami Paper Mills|EMAMIPAP
+N:Emami Realty|EMAMIREAL
+N:Embassy Developments|EMBDL
+N:EMBASSY OFFICE PARKS REIT|EMBASSY
+N:Emcure Pharmaceuticals|EMCURE
+N:Emkay Global Financial Services|EMKAY
+N:Emmbi Industries|EMMBI
+N:Emmvee Photovoltaic Power|EMMVEE
+N:Empire Industries|EMPIND
+N:Empower India|EMPOWER
+N:eMudhra|EMUDHRA
+N:Endurance Technologies|ENDURANCE
+N:Energy Development Company|ENERGYDEV
+N:Engineers India|ENGINERSIN
+N:Enkei Wheels|ENKEIWHEL
+N:Ennature Bio Pharma|ENNATURE
+N:Entero Healthcare Solutions|ENTERO
+N:Entertainment Network|ENIL
+N:Enviro Infra Engineers|EIEL
+N:EPACK Durable|EPACK
+N:EPack Prefab Technologies|EPACKPEB
+N:Epigral|EPIGRAL
+N:Equippp Social Impact Technologies|EQUIPPP
+N:Equitas Small Finance Bank|EQUITASBNK
+N:Eris Lifesciences|ERIS
+N:Esab India|ESABINDIA
+N:ESAF Small Finance Bank|ESAFSFB
+N:Escorts Kubota|ESCORTS
+N:ESDS Software Solution|ESDS
+N:Essar Shipping|ESSARSHPNG
+N:Essen Speciality Films|ESFL
+N:Ester Industries|ESTER
+N:ETERNAL|ETERNAL
+N:Eternal|ETERNAL
+N:Ethos|ETHOSLTD
+N:Eureka Forbes|EUREKAFORB
+N:Euro India Fresh Foods|EIFFL
+N:Euro Panel Products|EUROBOND
+N:Euro Pratik Sales|EUROPRATIK
+N:Eurotex Industries and Exports|EUROTEXIND
+N:Eveready Industries India|EVEREADY
+N:Everest Industries|EVERESTIND
+N:Everest Kanto Cylinder|EKC
+N:Evonile Pharma|EVONILE
+N:Excel Industries|EXCELINDUS
+N:Excelsoft Technologies|EXCELSOFT
+N:Exicom Tele-Systems|EXICOM
+N:Exide Industries|EXIDEIND
+N:Expleo Solutions|EXPLEOSOL
+N:Exxaro Tiles|EXXARO
+N:Fabtech Technologies|FABTECH
+N:Fairchem Organics|FAIRCHEMOR
+N:Faze Three|FAZE3Q
+N:FCS Software Solutions|FCSSOFT
+N:Fedbank Financial Services|FEDFINA
+N:Fedders Holding|FEDDERSHOL
+N:Federal Bank|FEDERALBNK
+N:Federal-Mogul Goetze  Limited|FMGOETZE
+N:Fermenta Biotech|FERMENTA
+N:Fertilisers and Chemicals Travancore|FACT
+N:Fertilizers and Chemicals Travancore|FACT
+N:Fiberweb|FIBERWEB
+N:Fiem Industries|FIEMIND
+N:Filatex Fashions|FILATFASH
+N:Filatex India|FILATEX
+N:Fine Organic Industries|FINEORG
+N:Fineotex Chemical|FCL
+N:Finkurve Financial Services|FINKURVE
+N:Fino Payments Bank|FINOPB
+N:Finolex Cables|FINCABLES
+N:Finolex Industries|FINPIPE
+N:Firstsource Solutions|FSL
+N:Fischer Medical Ventures|FISCHER
+N:Five-Star Business Finance|FIVESTAR
+N:Flair Writing Industries|FLAIR
+N:Flexituff Ventures International|FLEXITUFF
+N:Focus Lighting and Fixtures|FOCUS
+N:Foodlink F&B Holdings|FOODLINK
+N:Foods & Inns|FOODSIN
+N:FORCE MOTORS|FORCEMOT
+N:Force Motors|FORCEMOT
+N:Fortis Healthcare|FORTIS
+N:Foseco India|FOSECOIND
+N:Fractal Analytics|FRACTAL
+N:Fredun Pharmaceuticals|FREDUN
+N:Frontier Springs|FRONTSP
+N:FSN E-Commerce Ventures|NYKAA
+N:Fujiyama Power Systems|UTLSOLAR
+N:Fusion CX|FUSIONCX
+N:Fusion Finance|FUSION
+N:Future Enterprises|FEL
+N:Future Lifestyle Fashions|FLFL
+N:Future Market Networks|FMNL
+N:G R Infraprojects|GRINFRA
+N:G-TEC JAINX EDUCATION|GTECJAINX
+N:Gabriel India|GABRIEL
+N:GACM Technologies|GATECH
+N:Gaja Alternative Asset Management|GAJA
+N:Gala Precision Engineering|GALAPREC
+N:Galaxy Surfactants|GALAXYSURF
+N:Gallantt Ispat|GALLANTT
+N:Gandhar Oil Refinery|GANDHAR
+N:Gandhi Special Tubes|GANDHITUBE
+N:Ganesh Benzoplast|GANESHBE
+N:Ganesh Consumer Products|GANESHCP
+N:GANESH HOUSING|GANESHHOU
+N:Ganesha Ecosphere|GANECOS
+N:Ganga Forging|GANGAFORGE
+N:Ganges Securities|GANGESSECU
+N:Garden Reach Shipbuilders & Engineers|GRSE
+N:Garuda Construction and Engineering|GARUDA
+N:Garware Hi-Tech Films|GRWRHITECH
+N:Garware Technical Fibres|GARFIBRES
+N:Gateway Distriparks|GATEWAY
+N:Gaudium IVF and Women Health|GAUDIUMIVF
+N:Gayatri Highways|GAYAHWS
+N:Gayatri Projects|GAYAPROJ
+N:GE Power India|GVPIL
+N:GE Vernova T&D India|GVT&D
+N:GeeCee Ventures|GEECEE
+N:Geekay Wires|GEEKAYWIRE
+N:Gem Aromatics|GEMAROMA
+N:General Insurance Corporation of India|GICRE
+N:Generic Engineering Construction and Projects|GENCON
+N:Genesys International Corporation|GENESYS
+N:Gensol Engineering|GENSOL
+N:Genus Paper & Boards|GENUSPAPER
+N:Genus Power Infrastructures|GENUSPOWER
+N:Geojit Financial Services|GEOJITFSL
+N:German Green Steel and Power|GERMAN
+N:GHCL Textiles|GHCLTEXTIL
+N:GIC Housing Finance|GICHSGFIN
+N:Gillanders Arbuthnot & Company|GILLANDERS
+N:Gillette India|GILLETTE
+N:Ginni Filaments|GINNIFILA
+N:GK Energy|GKENERGY
+N:GKB Ophthalmics|GKB
+N:Gland Pharma|GLAND
+N:Glass Wall Systems|GLASSWALL
+N:GlaxoSmithKline Pharmaceuticals|GLAXO
+N:Glaxosmithkline Pharmaceuticals|GLAXO
+N:Glenmark Pharmaceuticals|GLENMARK
+N:Global Education|GLOBAL
+N:Global Health|MEDANTA
+N:Global Surfaces|GSLSU
+N:Global Vectra Helicorp|GLOBALVECT
+N:Globale Tessile|GLOBALE
+N:Globe Civil Projects|GLOBECIVIL
+N:GLOBE ENTERPRISES|GLOBE
+N:Globe International Carriers|GICL
+N:Globus Spirits|GLOBUSSPR
+N:Gloster|GLOSTERLTD
+N:Glottis|GLOTTIS
+N:GM Breweries|GMBREW
+N:GMM Pfaudler|GMMPFAUDLR
+N:GMR AIRPORTS|GMRAIRPORT
+N:GMR Airports|GMRAIRPORT
+N:GMR Power and Urban Infra|GMRP&UI
+N:GNA Axles|GNA
+N:GNG Electronics|EBGNG
+N:Go Digit General Insurance|GODIGIT
+N:Go Fashion|GOCOLORS
+N:Goa Carbon|GOACARBON
+N:GOCL Corporation|GOCLCORP
+N:Godavari Biorefineries|GODAVARIB
+N:Godawari Power & Ispat|GPIL
+N:Godawari Power And Ispat|GPIL
+N:Godfrey Phillips India|GODFRYPHLP
+N:Godrej Agrovet|GODREJAGRO
+N:Godrej Consumer Products|GODREJCP
+N:Godrej Industries|GODREJIND
+N:Godrej Properties|GODREJPROP
+N:Gokaldas Exports|GOKEX
+N:Gokul Agro Resources|GOKULAGRO
+N:Gokul Refoils and Solvent|GOKUL
+N:Golden Tobacco|GOLDENTOBC
+N:Goldiam International|GOLDIAM
+N:Goodluck India|GOODLUCK
+N:Goodyear India|GOODYEAR
+N:Gopal Snacks|GOPAL
+N:Goyal Aluminiums|GOYALALUM
+N:GP Petroleums|GULFPETRO
+N:GPT Healthcare|GPTHEALTH
+N:GPT Infraprojects|GPTINFRA
+N:Gradiente Infotainment|GRADIENTE
+N:Grand Oak Canyons Distillery|GRANDOAK
+N:Granules India|GRANULES
+N:Graphite India|GRAPHITE
+N:Grasim Industries|GRASIM
+N:Grauer & Weil India|GRAUWEIL
+N:Graviss Hospitality|GRAVISSHO
+N:Gravita India|GRAVITA
+N:Great Eastern Shipping Co|GESHIP
+N:Greaves Cotton|GREAVESCOT
+N:Greenlam Industries|GREENLAM
+N:Greenpanel Industries|GREENPANEL
+N:Greenply Industries|GREENPLY
+N:Gretex Corporate Services|GCSL
+N:Grindwell Norton|GRINDWELL
+N:GRM Overseas|GRMOVER
+N:GSP Crop Science|GSPCROP
+N:GSPL Transmission|GSPLTRANS
+N:GSS Infotech|GSS
+N:GTL Infrastructure|GTLINFRA
+N:GTPL Hathway|GTPL
+N:Gufic Biosciences|GUFICBIO
+N:Gujarat Alkalies and Chemicals|GUJALKALI
+N:Gujarat Ambuja Exports|GAEL
+N:Gujarat Apollo Industries|GUJAPOLLO
+N:GUJARAT ENERGY|GUJENERGY
+N:Gujarat Fluorochemicals|FLUOROCHEM
+N:Gujarat Industries Power Company|GIPCL
+N:Gujarat Kidney And Super Speciality|GKSL
+N:Gujarat Lease Financing|GLFL
+N:Gujarat Mineral Development Corporation|GMDCLTD
+N:Gujarat Narmada Valley Fertilizers and Chemicals|GNFC
+N:Gujarat Natural Resources|GNRL
+N:Gujarat Pipavav Port|GPPL
+N:Gujarat Raffia Industries|GUJRAFFIA
+N:Gujarat State Fertilizers & Chemicals|GSFC
+N:Gujarat Themis Biosyn|GUJTHEM
+N:Gulf Oil Lubricants India|GULFOILLUB
+N:Gulshan Polyols|GULPOLY
+N:GVK Power & Infrastructure|GVKPIL
+N:GVP Infotech|GVPTECH
+N:Gyftr|GYFTR
+N:H.G. Infra Engineering|HGINFRA
+N:Halder Venture|HALDER
+N:Haldyn Glass|HALDYNGL
+N:HALEOS LABS|HALEOSLABS
+N:Hampton Sky Realty|HAMPTON
+N:HandsOn Global Management|HGM
+N:Happiest Minds Technologies|HAPPSTMNDS
+N:Happy Forgings|HAPPYFORGE
+N:Hardwyn India|HARDWYN
+N:Hariom Pipe Industries|HARIOMPIPE
+N:Hariyana Ship Breakers|HRYNSHP
+N:Harrisons  Malayalam|HARRMALAYA
+N:Harsha Engineers International|HARSHA
+N:Hathway Cable & Datacom|HATHWAY
+N:Hatsun Agro Product|HATSUN
+N:Havells India|HAVELLS
+N:Hawkins Cookers|HAWKINCOOK
+N:Hazoor Multi Projects|HAZOOR
+N:HB Estate Developers|HBESD
+N:HB Portfolio|HBPOR
+N:HB Stockholdings|HBSL
+N:HBL Engineering|HBLENGINE
+N:HCL Infosystems|HCL-INSYS
+N:HCL Technologies|HCLTECH
+N:HD Fire Protect|HDFIRE
+N:HDB Financial Services|HDBFS
+N:HDFC Asset Management Company|HDFCAMC
+N:HDFC Bank|HDFCBANK
+N:HDFC Life Insurance Company|HDFCLIFE
+N:Heads UP Ventures|HEADSUP
+N:Health X Platform|HEALTHX
+N:Healthcare Global Enterprises|HCG
+N:HEC Infra Projects|HECPROJECT
+N:HEG Advanced Materials|HEGAM
+N:HeidelbergCement India|HEIDELBERG
+N:Hemisphere Properties India|HEMIPROP
+N:Heranba Industries|HERANBA
+N:Heritage Foods|HERITGFOOD
+N:Hero MotoCorp|HEROMOTOCO
+N:Hero Motors|HEROMOTORS
+N:Hester Biosciences|HESTERBIO
+N:Hexa Tradex|HEXATRADEX
+N:Hexagon Nutrition|HEXAGON
+N:Hexaware Technologies|HEXT
+N:Hi-Tech Pipes|HITECH
+N:Highway Infrastructure|HILINFRA
+N:Hikal|HIKAL
+N:Hilton Metal Forging|HILTON
+N:Himadri Speciality Chemical|HSCL
+N:Himatsingka Seide|HIMATSEIDE
+N:Hind Aluminium Industries|HINDALUMI
+N:Hindalco Industries|HINDALCO
+N:Hindcon Chemicals|HINDCON
+N:Hindprakash Industries|HPIL
+N:Hinduja Global Solutions|HGS
+N:Hindustan Adhesives|HINDADH
+N:Hindustan Aeronautics|HAL
+N:Hindustan Composites|HINDCOMPOS
+N:Hindustan Construction Company|HCC
+N:Hindustan Copper|HINDCOPPER
+N:Hindustan Foods|HNDFDS
+N:Hindustan Media Ventures|HMVL
+N:Hindustan Oil Exploration Company|HINDOILEXP
+N:Hindustan Petroleum Corporation|HINDPETRO
+N:Hindustan Unilever|HINDUNILVR
+N:Hindustan Zinc|HINDZINC
+N:Hindware Home Innovation|HINDWAREAP
+N:Hirect|HIRECT
+N:Hisar Metal Industries|HISARMETAL
+N:Hitachi Energy India|POWERINDIA
+N:Hitech Corporation|HITECHCORP
+N:HLE Glascoat|HLEGLAS
+N:HMA Agro Industries|HMAAGRO
+N:Home First Finance Company India|HOMEFIRST
+N:Honasa Consumer|HONASA
+N:Honda India Power Products|HONDAPOWER
+N:Honeywell Automation India|HONAUT
+N:Horizon Industrial Parks|HORIZONIND
+N:Housing & Urban Development Corporation|HUDCO
+N:Housing Development and Infrastructure|HDIL
+N:HP Adhesives|HPAL
+N:HPL Electric & Power|HPL
+N:HT Media|HTMEDIA
+N:Hubtown|HUBTOWN
+N:Huhtamaki India|HUHTAMAKI
+N:Hy-Tech Engineers|HTEL
+N:Hybrid Financial Services|HYBRIDFIN
+N:Hyundai Motor India|HYUNDAI
+N:I S T|ISTLTD
+N:Ice Make Refrigeration|ICEMAKE
+N:ICICI Bank|ICICIBANK
+N:ICICI Life Insurance|ICICILIFE
+N:ICICI Lombard General Insurance Company|ICICIGI
+N:ICICI Prudential Asset Management Company|ICICIAMC
+N:IDBI Bank|IDBI
+N:Ideaforge Technology|IDEAFORGE
+N:IDFC First Bank|IDFCFIRSTB
+N:IFB Agro Industries|IFBAGRO
+N:IFB Industries|IFBIND
+N:IFGL Refractories|IFGLEXPOR
+N:IG Petrochemicals|IGPL
+N:Igarashi Motors India|IGARASHI
+N:IGL Spirits|IGLSPIRITS
+N:IIFL Capital Services|IIFLCAPS
+N:IIFL Finance|IIFL
+N:IIRM Holdings India|IIRM
+N:IKIO Technologies|IKIO
+N:IL&FS Engineering and Construction Company|IL&FSENGG
+N:IL&FS Investment Managers|IVC
+N:IL&FS Transportation Networks|IL&FSTRANS
+N:Imagicaaworld Entertainment|IMAGICAA
+N:Impex Ferro Tech|IMPEXFERRO
+N:INCREDIBLE INDUSTRIES|INCREDIBLE
+N:Ind-Swift Laboratories|INDSWFTLAB
+N:Indbank Merchant Banking Services|INDBANK
+N:Indef Manufacturing|BAJAJINDEF
+N:Indegene|INDGN
+N:India Cements|INDIACEM
+N:India Glycols|INDIAGLYCO
+N:India Motor Parts and Accessories|IMPAL
+N:India Nippon Electricals|INDNIPPON
+N:India Pesticides|IPL
+N:India Shelter Finance Corporation|INDIASHLTR
+N:India Tourism Development Corporation|ITDC
+N:Indiabulls|IBULLSLTD
+N:Indiamart Intermesh|INDIAMART
+N:Indian Bank|INDIANB
+N:Indian Card Clothing Company|INDIANCARD
+N:Indian Energy Exchange|IEX
+N:Indian Hotels Co|INDHOTEL
+N:Indian Hume Pipe Company|INDIANHUME
+N:Indian Metals & Ferro Alloys|IMFA
+N:Indian Oil Corporation|IOC
+N:Indian Overseas Bank|IOB
+N:Indian Railway Catering And Tourism Corporation|IRCTC
+N:Indian Railway Finance Corporation|IRFC
+N:Indian Renewable Energy Development Agency|IREDA
+N:Indian Terrain Fashions|INDTERRAIN
+N:Indian Toners & Developers|INDTONER
+N:Indigo Paints|INDIGOPNTS
+N:Indiqube Spaces|INDIQUBE
+N:Indo Amines|INDOAMIN
+N:Indo Borax & Chemicals|INDOBORAX
+N:Indo Count Industries|ICIL
+N:Indo Farm Equipment|INDOFARM
+N:Indo Rama Synthetics|INDORAMA
+N:Indo Tech Transformers|INDOTECH
+N:Indo Thai Securities|INDOTHAI
+N:Indo Us Biotech|INDOUS
+N:INDO-MIM|INDOMIM
+N:Indo-National|NIPPOBATRY
+N:Indoco Remedies|INDOCO
+N:Indogulf Cropsciences|IGCL
+N:Indokem|INDOKEM
+N:Indosolar|WAAREEINDO
+N:IndoStar Capital Finance|INDOSTAR
+N:Indowind Energy|INDOWIND
+N:Indraprastha Gas|IGL
+N:Indraprastha Medical Corporation|INDRAMEDCO
+N:Indus Towers|INDUSTOWER
+N:IndusInd Bank|INDUSINDBK
+N:Industrial & Prudential Investment Company|INDPRUD
+N:Industrial Investment Trust|IITL
+N:Infinium Pharmachem|INFINIUM
+N:Info Edge|NAUKRI
+N:InfoBeans Technologies|INFOBEAN
+N:Infomedia Press|INFOMEDIA
+N:Infosys|INFY
+N:Ingersoll Rand|INGERRAND
+N:Innova Captab|INNOVACAP
+N:Innovana Thinklabs|INNOVANA
+N:Innovision|INNOVISION
+N:Inox Green Energy Services|INOXGREEN
+N:INOX India|INOXINDIA
+N:Inox Wind|INOXWIND
+N:Insecticides|INSECTICID
+N:Insolation Energy|INA
+N:Inspirisys Solutions|INSPIRISYS
+N:Integra Essentia|ESSENTIA
+N:Intellect Design Arena|INTELLECT
+N:Intense Technologies|INTENTECH
+N:Interarch Building Solutions|INTERARCH
+N:InterGlobe Aviation|INDIGO
+N:International Conveyors|INTLCONV
+N:International Gemological Institute|IGIL
+N:Intrasoft Technologies|ISFT
+N:Inventure Growth & Securities|INVENTURE
+N:Inventurus Knowledge Solutions|IKS
+N:Investment & Precision Castings|INVPRECQ
+N:IOL Chemicals and Pharmaceuticals|IOLCP
+N:ION Exchange|IONEXCHANG
+N:IP Rings|IPRINGLTD
+N:IPCA Laboratories|IPCALAB
+N:Ipca Laboratories|IPCALAB
+N:IRB Infrastructure Developers|IRB
+N:Ircon International|IRCON
+N:IRCON International|IRCON
+N:Iris Clothings|IRISDOREME
+N:IRIS RegTech Solutions|IRIS
+N:IRM Energy|IRMENERGY
+N:Isgec Heavy Engineering|ISGEC
+N:Ishan Dyes and Chemicals|ISHANCH
+N:ITC Hotels|ITCHOTELS
+N:ITL Industries|ITL
+N:Ivalue Infosolutions|IVALUE
+N:J.G.Chemicals|JGCHEM
+N:J.K. Cement|JKCEMENT
+N:J.K.Shah Commerce Education|JKSHAH
+N:J.Kumar Infraprojects|JKIL
+N:Jagran Prakashan|JAGRAN
+N:Jagsonpal Pharmaceuticals|JAGSNPHARM
+N:Jai Balaji Industries|JAIBALAJI
+N:Jai Corp|JAICORPLTD
+N:Jain Irrigation Systems|JISLDVREQS
+N:Jain Resource Recycling|JAINREC
+N:Jaiprakash Power Ventures|JPPOWER
+N:Jammu & Kashmir Bank|J&KBANK
+N:Jamna Auto Industries|JAMNAAUTO
+N:Jana Small Finance Bank|JSFB
+N:Jaro Institute of Technology Management and Research|JARO
+N:Jash Engineering|JASH
+N:Jay Bharat Maruti|JAYBARMARU
+N:Jayant Agro Organics|JAYAGROGN
+N:Jayaswal Neco Industries|JAYNECOIND
+N:Jaykay Enterprises|JAYKAY
+N:Jayshree Tea & Industries|JAYSREETEA
+N:JBM Auto|JBMA
+N:Jeena Sikho Lifecare|JSLL
+N:Jenburkt Pharmaceuticals|JENBURPH
+N:Jet Freight Logistics|JETFREIGHT
+N:JHS Svendgaard Laboratories|JHS
+N:JHS Svendgaard Retail Ventures|RETAIL
+N:Jindal Drilling And Industries|JINDRILL
+N:Jindal Photo|JINDALPHOT
+N:Jindal Poly Films|JINDALPOLY
+N:Jindal Poly Investment and Finance Company|JPOLYINVST
+N:Jindal Saw|JINDALSAW
+N:Jindal Stainless|JSL
+N:JINDAL STEEL|JINDALSTEL
+N:Jindal Steel|JINDALSTEL
+N:Jindal Supreme|JSIPL
+N:Jindal Worldwide|JINDWORLD
+N:Jinkushal Industries|JKIPL
+N:Jio Financial Services|JIOFIN
+N:Jio Platforms|JPL
+N:JITF Infralogistics|JITFINFRA
+N:JK Cement|JKCEMENT
+N:JK Lakshmi Cement|JKLAKSHMI
+N:JK Paper|JKPAPER
+N:JK Tyre & Industries|JKTYRE
+N:JM Financial|JMFINANCIL
+N:JNK India|JNKINDIA
+N:Jocil|JOCIL
+N:John Cockerill India|COCKERILL
+N:JSW Cement|JSWCEMENT
+N:JSW Dulux|JSWDULUX
+N:JSW Energy|JSWENERGY
+N:JSW Holdings|JSWHL
+N:JSW Infrastructure|JSWINFRA
+N:JSW Steel|JSWSTEEL
+N:Jtekt India|JTEKTINDIA
+N:JTL INDUSTRIES|JTLIND
+N:Jubilant Agri and Consumer Products|JUBLCPL
+N:Jubilant Foodworks|JUBLFOOD
+N:Jubilant Ingrevia|JUBLINGREA
+N:Jubilant Pharmova|JUBLPHARMA
+N:Jullundur Motor Agency|JMA
+N:Juniper Green Energy|JNPR
+N:Juniper Hotels|JUNIPER
+N:Jupiter Life Line Hospitals|JLHL
+N:Jupiter Wagons|JWL
+N:Just Dial|JUSTDIAL
+N:Jyothy Labs|JYOTHYLAB
+N:Jyoti CNC Automation|JYOTICNC
+N:Jyoti Resins & Adhesives|JYOTIRES
+N:Jyoti Structures|JYOTISTRUC
+N:K M C Speciality Hospitals|KMCSHIL
+N:K.M.Sugar Mills|KMSUGAR
+N:K.P. Energy|KPEL
+N:K.P.R. Mill|KPRMILL
+N:Kabra Extrusion Technik|KABRAEXTRU
+N:Kajaria Ceramics|KAJARIACER
+N:Kakatiya Cement Sugar & Industries|KAKATCEM
+N:Kalpataru|KALPATARU
+N:Kalpataru Projects International|KPIL
+N:Kalyan Jewellers India|KALYANKJIL
+N:Kalyani Commercials|KALYANI
+N:Kalyani Forge|KALYANIFRG
+N:Kalyani Investment Company|KICL
+N:Kalyani Steels|KSL
+N:Kama Holdings|KAMAHOLD
+N:Kamanwala Housing Construction|KAMANWALA
+N:Kamat Hotels|KAMATHOTEL
+N:Kamdhenu|KAMDHENU
+N:Kamdhenu Ventures|KAMOPAINTS
+N:Kanani Industries|KANANIIND
+N:Kanchi Karpooram|KANCHI
+N:Kanco Tea & Industries|KANCOTEA
+N:Kanohar Electricals|KANOHAR
+N:Kanoria Chemicals & Industries|KANORICHEM
+N:Kanpur Plastipack|KANPRPLA
+N:Kansai Nerolac Paints|KANSAINER
+N:Kapston Services|KAPSTON
+N:Karamtara Engineering|KARAMTARA
+N:Karma Energy|KARMAENG
+N:Karur Vysya Bank|KARURVYSYA
+N:Kaushalya Infrastructure Development Corporation|KAUSHALYA
+N:Kaveri Seed Company|KSCL
+N:Kavveri Defence & Wireless Technologies|KAVDEFENCE
+N:Kaynes Technology India|KAYNES
+N:KCP Sugar and Industries Corporation|KCPSUGIND
+N:KD Green Industries|KDGREEN
+N:KEC International|KEC
+N:Kec International|KEC
+N:KEI Industries|KEI
+N:Kellton Tech Solutions|KELLTONTEC
+N:Kennametal India|KENNAMET
+N:Kernex Microsystems|KERNEX
+N:Kesoram Industries|KESORAMIND
+N:Kewal Kiran Clothing|KKCL
+N:Keynote Financial Services|KEYFINSERV
+N:Keystone Realtors|RUSTOMJEE
+N:Kfin Technologies|KFINTECH
+N:Khadim India|KHADIM
+N:Khaitan|KHAITANLTD
+N:Khaitan Chemicals & Fertilizers|KHAICHEM
+N:Khandwala Securities|KHANDSE
+N:Khazanchi Jewellers|KHAZANCHI
+N:Kilburn Engineering|KLBRENG-B
+N:Kilitch Drugs|KILITCH
+N:Kingfa Science & Technology|KINGFA
+N:KIOCL|KIOCL
+N:Kiran Vyapar|KIRANVYPAR
+N:Kiri Industries|KIRIINDUS
+N:Kirloskar Brothers|KIRLOSBROS
+N:Kirloskar Electric Company|KECL
+N:Kirloskar Ferrous Industries|KIRLFER
+N:Kirloskar Industries|KIRLOSIND
+N:Kirloskar Oil Eng|KIRLOSENG
+N:Kirloskar Oil Engines|KIRLOSENG
+N:Kirloskar Pneumatic Company|KIRLPNU
+N:Kitex Garments|KITEX
+N:KJMC Financial Services|KJMCFIN
+N:KN Agri Resources|KNAGRI
+N:Knack Packaging|KNACK
+N:Knowledge Marine & Engineering Works|KMEW
+N:KNR Constructions|KNRCON
+N:Kohinoor Foods|KOHINOOR
+N:Kokuyo Camlin|KOKUYOCMLN
+N:Kolte - Patil Developers|KOLTEPATIL
+N:Kopran|KOPRAN
+N:Kotak Mahindra Bank|KOTAKBANK
+N:Kothari Industrial Corporation|KOTIC
+N:Kothari Petrochemicals|KOTHARIPET
+N:Kothari Products|KOTHARIPRO
+N:Kothari Sugars And Chemicals|KOTARISUG
+N:Kotyark Industries|KOTYARK
+N:Kovai Medical Center & Hospital|KOVAI
+N:KPI Green Energy|KPIGREEN
+N:KPIT Technologies|KPITTECH
+N:Krebs Biochemicals and Industries|KREBSBIO
+N:Kridhan Infra|KRIDHANINF
+N:Krishana Phoschem|KRISHANA
+N:Krishival Foods|KRISHIVAL
+N:Krishna Defence And Allied Industries|KRISHNADEF
+N:Krishna Institute of Medical Sciences|KIMS
+N:Kriti Industries|KRITI
+N:Kriti Nutrients|KRITINUT
+N:Kritika Wires|KRITIKA
+N:KRN Heat Exchanger and Refrigeration|KRN
+N:Kronox Lab Sciences|KRONOX
+N:Kross|KROSS
+N:Krsnaa Diagnostics|KRSNAA
+N:Krystal Integrated Services|KRYSTAL
+N:KSH International|KSHINTL
+N:Kshitij Polyline|KSHITIJPOL
+N:Ksolves India|KSOLVES
+N:KSR Footwear|KSR
+N:Kuantum Papers|KUANTUM
+N:Kusumgar|KUSUMGAR
+N:Kwality Pharmaceuticals|KPL
+N:Kwality Wall's|KWIL
+N:L&T Finance|LTF
+N:L&T Technology Services|LTTS
+N:La Opala RG|LAOPALA
+N:Ladderup Finance|LADDERUP
+N:Lagnam Spintex|LAGNAM
+N:Lahoti Overseas|LAHOTIOV
+N:Lakshmi Finance & Industrial Corporation|LFIC
+N:Lakshmi Mills Company|LAKSHMIMIL
+N:Lakshmi Precision Screws|LAKPRE
+N:Lalithaa Jewellery Mart|LALITHAA
+N:Lambodhara Textiles|LAMBODHARA
+N:Lancer Container Lines|LANCER
+N:Lancor Holdings|LANCORHOL
+N:Landmark Cars|LANDMARK
+N:Landmark Property Development Company|LPDC
+N:Landsmill Green|LANDSMILL
+N:Larsen & Toubro|LT
+N:Laser Power & Infra|LASERPOWER
+N:Latent View Analytics|LATENTVIEW
+N:Latteys Industries|LATTEYS
+N:Laurus Labs|LAURUSLABS
+N:Laxmi Cotspin|LAXMICOT
+N:Laxmi Dental|LAXMIDENTL
+N:Laxmi Goldorna House|LGHL
+N:Laxmi India Finance|LAXMIINDIA
+N:Laxmi Organic Industries|LXCHEM
+N:LCC Infotech|LCCINFOTEC
+N:LCC Projects|LCCPROJECT
+N:Le Merite Exports|LEMERITE
+N:Le Travenues Technology|IXIGO
+N:LEAP India|LEAPIND
+N:Lee & Nee Softwares Exports|LEENEE
+N:Leela Palaces Hotels & Resorts|THELEELA
+N:Lemon Tree Hotels|LEMONTREE
+N:Lenskart Solutions|LENSKART
+N:Lexus Granito|LEXUS
+N:LG Balakrishnan & Bros|LGBBROSLTD
+N:LG Electronics India|LGEINDIA
+N:Libas Consumer Products|LIBAS
+N:Liberty Shoes|LIBERTSHOE
+N:LIC Housing Finance|LICHSGFIN
+N:Life Insurance Corporation Of India|LICI
+N:Life Insurance Corporation of India|LICI
+N:Likhitha Infrastructure|LIKHITHA
+N:Lincoln Pharmaceuticals|LINCOLN
+N:Linde India|LINDEINDIA
+N:LKP Securities|LKPSEC
+N:LLOYDS ENGINEERING WORKS|LLOYDSENGG
+N:Lloyds Enterprises|LLOYDSENT
+N:Lloyds Metals And Energy|LLOYDSME
+N:Lodha Developers|LODHA
+N:Lohia Corp|LCL
+N:Lokesh Machines|LOKESHMACH
+N:Lords Chloro Alkali|LORDSCHLO
+N:Lotus Chocolate Company|LOTUSCHO
+N:Lotus Eye Hospital and Institute|LOTUSEYE
+N:Lovable Lingerie|LOVABLE
+N:Loyal Textile Mills|LOYALTEX
+N:LT Foods|LTFOODS
+N:Lumax Auto Technologies|LUMAXTECH
+N:Lumax Industries|LUMAXIND
+N:Lumino Industries|LUMINO
+N:Lupin|LUPIN
+N:Lux Industries|LUXIND
+N:Lyka Labs|LYKALABS
+N:M & B Engineering|MBEL
+N:M K Proteins|MKPL
+N:M TEK COPPER|MCL
+N:M. K. Sons Fine Jewels|MKJEWELS
+N:M.K. Exim|MKEXIM
+N:Maan Aluminium|MAANALU
+N:Mac Charles India|MCCHRLS-B
+N:Macpower CNC Machines|MACPOWER
+N:Madhav Infra Projects|MADHAVIPL
+N:Madhav Marbles and Granites|MADHAV
+N:Madhucon Projects|MADHUCON
+N:Madhya Bharat Agro Products|MBAPL
+N:Madras Fertilizers|MADRASFERT
+N:Mafatlal Industries|MAFATIND
+N:Magadh Sugar & Energy|MAGADSUGAR
+N:Magellanic Cloud|MCLOUD
+N:Magnum Ventures|MAGNUM
+N:Maha Rashtra Apex Corporation|MAHAPEXLTD
+N:Mahalaxmi Fabric Mills|MFML
+N:Mahalaxmi Rubtech|MHLXMIRU
+N:Mahamaya Steel Industries|MAHASTEEL
+N:Mahanadi Coalfields|MAHACOAL
+N:Mahanagar Gas|MGL
+N:Mahanagar Telephone Nigam|MTNL
+N:Maharashtra Seamless|MAHSEAMLES
+N:Maheshwari Logistics|MAHESHWARI
+N:Mahindra & Mahindra|M&M
+N:Mahindra & Mahindra Financial Services|M&MFIN
+N:Mahindra EPC Irrigation|MAHEPC
+N:Mahindra Holidays & Resorts India|MHRIL
+N:Mahindra Lifespace Developers|MAHLIFE
+N:Mahindra Logistics|MAHLOG
+N:Maithan Alloys|MAITHANALL
+N:Majestic Auto|MAJESAUT
+N:Makers Laboratories|MAKERSL
+N:Mallcom|MALLCOM
+N:Malu Paper Mills|MALUPAPER
+N:Mamata Machinery|MAMATA
+N:Man Industries|MANINDS
+N:Man Infraconstruction|MANINFRA
+N:Manaksia|MANAKSIA
+N:Manaksia Aluminium Company|MANAKALUCO
+N:Manaksia Coated Metals & Industries|MANAKCOAT
+N:Manaksia Steels|MANAKSTEEL
+N:Manali Petrochemicals|MANALIPETC
+N:Manappuram Finance|MANAPPURAM
+N:Manba Finance|MANBA
+N:Mangal Credit and Fincorp|MANCREDIT
+N:Mangal Electrical Industries|MEIL
+N:Mangalam Cement|MANGLMCEM
+N:Mangalam Drugs And Organics|MANGALAM
+N:Mangalam Global Enterprise|MGEL
+N:Mangalam Organics|MANORG
+N:Mangalam Seeds|MSL
+N:Mangalam Worldwide|MWL
+N:Mangalore Refinery & Petrochemicals|MRPL
+N:Mangalore Refinery and Petrochemicals|MRPL
+N:Manika Plastech|MANIKA
+N:Manipal Health Enterprises|MANIPALHOS
+N:Manipal Payment and Identity Solutions|MPIMANIPAL
+N:Mankind Pharma|MANKIND
+N:Manoj Vaibhav Gems N Jewellers|MVGJL
+N:Manomay Tex India|MANOMAY
+N:Manorama Industries|MANORAMA
+N:Manugraph India|MANUGRAPH
+N:Maral Overseas|MARALOVER
+N:Marathon Nextgen Realty|MARATHON
+N:Marico|MARICO
+N:Marine Electricals|MARINE
+N:Markolines Pavement Technologies|MARKOLINES
+N:Marksans Pharma|MARKSANS
+N:Marsons|MARSONS
+N:Maruti Suzuki India|MARUTI
+N:MAS Financial Services|MASFIN
+N:Mask Investments|MASKINVEST
+N:Mastek|MASTEK
+N:Master Trust|MASTERTR
+N:Matangi Rubber|MATANGI
+N:Matrimony.Com|MATRIMONY
+N:Mawana Sugars|MAWANASUG
+N:Max Estates|MAXESTATES
+N:Max Financial Services|MFSL
+N:Max Healthcare Institute|MAXHEALTH
+N:Max India|MAXIND
+N:Mayur Uniquoters|MAYURUNIQ
+N:Mazagoan Dock Shipbuilders|MAZDOCK
+N:Mazagon Dock Shipbuilders|MAZDOCK
+N:Mazda|MAZDA
+N:MBL Infrastructure|MBLINFRA
+N:Mcleod Russel India|MCLEODRUSS
+N:Mcnally Bharat Engineering Company|MBECL
+N:Medi Assist Healthcare Services|MEDIASSIST
+N:Medi Caps|MEDICAPQ
+N:Media Matrix Worldwide|MMWL
+N:Medicamen Biotech|MEDICAMEQ
+N:Medico Remedies|MEDICO
+N:Medplus Health Services|MEDPLUS
+N:Meesho|MEESHO
+N:Megastar Foods|MEGASTAR
+N:Meghmani Organics|MOL
+N:Meghna Infracon Infrastructure|MIIL
+N:Melstar Information Technologies|MELSTAR
+N:Menon Bearings|MENONBE
+N:Menon Pistons|MENNPIS
+N:MEP Infrastructure Developers|MEP
+N:Mercantile Ventures|MERCANTILE
+N:Mercury Ev-Tech|MERCURYEV
+N:Metro Brands|METROBRAND
+N:Metroglobal|METROGLOBL
+N:Metropolis Healthcare|METROPOLIS
+N:MIC Electronics|MICEL
+N:Midwest|MIDWESTLTD
+N:Milkfood|MLKFOOD
+N:Milky Mist Dairy Food|MILKYMIST
+N:Minal Industries|MINALIND
+N:Minda Corporation|MINDACORP
+N:Mindteck|MINDTECK
+N:Mirza International|MIRZAINT
+N:Mishra Dhatu Nigam|MIDHANI
+N:MITCON Consultancy & Engineering Services|MITCON
+N:Mitsu Chem Plast|MITSU
+N:Mittal Life Style|MITTAL
+N:MM Forgings|MMFL
+N:MMP Industries|MMP
+N:Modern Threads|MODTHREAD
+N:Modi Naturals|MODINATUR
+N:Modi Rubber|MODIRUBBER
+N:Modis Navnirman|MODIS
+N:MODISON|MODISONLTD
+N:Mohit Industries|MOHITIND
+N:Mohite Industries|MOHITE
+N:Moksh Ornaments|MOKSH
+N:Molbio Diagnostics|MOLBIO
+N:Mold-Tek Packaging|MOLDTKPAC
+N:Mold-Tek Technologies|MOLDTECH
+N:Monarch Networth Capital|MONARCH
+N:Moneyboxx Finance|MONEYBOXX
+N:Moneyview|MONEYVIEW
+N:Monomark Engineering|MONOMARK
+N:Monte Carlo Fashions|MONTECARLO
+N:MONTEIL|MONTEIL
+N:Morarjee Textiles|MORARJEE
+N:Morepen Laboratories|MOREPENLAB
+N:Moschip Technologies|MOSCHIP
+N:Motherson Sumi Wiring India|MSUMI
+N:Motilal Oswal Financial Services|MOTILALOFS
+N:Motisons Jewellers|MOTISONS
+N:MphasiS|MPHASIS
+N:MRO-TEK Networks|MROTEK
+N:Mrs. Bectors Food Specialities|BECTORFOOD
+N:MSP Steel & Power|MSPL
+N:MT Educare|MTEDUCARE
+N:Mtar Technologies|MTARTECH
+N:MTAR Technologies|MTARTECH
+N:Mufin Green Finance|MUFIN
+N:Mukand|MUKANDLTD
+N:Mukesh Babu Financial Services|MUKESHB
+N:Mukka Proteins|MUKKA
+N:Mukta Arts|MUKTAARTS
+N:Multi Commodity Exchange of India|MCX
+N:Munjal Auto Industries|MUNJALAU
+N:Munjal Showa|MUNJALSHOW
+N:Murudeshwar Ceramics|MURUDCERA
+N:Music Broadcast|RADIOCITY
+N:Muthoot Capital Services|MUTHOOTCAP
+N:Muthoot Finance|MUTHOOTFIN
+N:Muthoot Microfin|MUTHOOTMF
+N:MV Electrosystems|MVELECTRO
+N:Mysore Petro Chemicals|MYSORPETRO
+N:N R Agarwal Industries|NRAIL
+N:N. B. I. Industrial Finance Company|NBIFIN
+N:NACL Industries|NACLIND
+N:Naga Dhunseri Group|NDGL
+N:Nagreeka Capital & Infrastructure|NAGREEKCAP
+N:Nagreeka Exports|NAGREEKEXP
+N:Nahar Capital and Financial Services|NAHARCAP
+N:Nahar Industrial Enterprises|NAHARINDUS
+N:Nahar Poly Films|NAHARPOLY
+N:Nahar Spinning Mills|NAHARSPING
+N:Nakoda Group of Industries|NGIL
+N:Nalwa Sons Investments|NSIL
+N:Nandan Denim|NDL
+N:Nandani Creation|JAIPURKURT
+N:Narayana Hrudayalaya|NH
+N:Narmada Agrobase|NARMADA
+N:Natco Pharma|NATCOPHARM
+N:NATCO Pharma|NATCOPHARM
+N:Nath Bio-Genes|NATHBIOGEN
+N:National Aluminium Co|NATIONALUM
+N:National Aluminium Company|NATIONALUM
+N:National Fertilizers|NFL
+N:National Standard|NATIONSTD
+N:Natural Capsules|NATCAPSUQ
+N:Navin Fluorine International|NAVINFLUOR
+N:Navkar Corporation|NAVKARCORP
+N:Navkar Urbanstructure|NAVKARURB
+N:Navneet Education|NAVNETEDUL
+N:Nazara Technologies|NAZARA
+N:NCL Industries|NCLIND
+N:NDL Ventures|NDLVENTURE
+N:Ndr Auto Components|NDRAUTO
+N:Nectar Lifesciences|NECLIFE
+N:Neelamalai Agro Industries|NEAGI
+N:Nelcast|NELCAST
+N:NELCO|NELCO
+N:Neogen Chemicals|NEOGEN
+N:Nephrocare Health Services|NEPHROPLUS
+N:Nesco|NESCO
+N:Nestle India|NESTLEIND
+N:Netweb Technologies India|NETWEB
+N:Network People Services Technologies|NPST
+N:Network18 Media & Investments|NETWORK18
+N:Neueon Corporation|NEUEON
+N:Neuland Laboratories|NEULANDLAB
+N:New Delhi Television|NDTV
+N:Newgen Software Technologies|NEWGEN
+N:Next Mediaworks|NEXTMEDIA
+N:NGL Fine-Chem|NGLFINE
+N:Nicco Parks & Resorts|NICCOPAR
+N:NIIT Learning Systems|NIITMTS
+N:Nila Infrastructures|NILAINFRA
+N:Nila Spaces|NILASPACES
+N:Nilkamal|NILKAMAL
+N:Nimbus Projects|NIMBSPROJ
+N:NINtec Systems|NINSYS
+N:Nippon Life India Asset Management|NAM-INDIA
+N:Niraj Cement Structurals|NIRAJ
+N:Niraj Ispat Industries|NIRAJISPAT
+N:Nirlon|NIRLON
+N:Nitco|NITCO
+N:Nitin Spinners|NITINSPIN
+N:Nitiraj Engineers|NITIRAJ
+N:Nitta Gelatin India|NITTAGELA
+N:Nityas Gems and Jewellery|NITYAS
+N:Niva Bupa Health Insurance Company|NIVABUPA
+N:NK Industries|NKIND
+N:NLC India|NLCINDIA
+N:NMDC Steel|NSLNISP
+N:NOCIL|NOCIL
+N:Noida Toll Bridge Company|NOIDATOLL
+N:Norben Tea & Exports|NORBTEAEXP
+N:North Eastern Carrying Corporation|NECCLTD
+N:Northern Arc Capital|NORTHARC
+N:Nova Agritech|NOVAAGRI
+N:NRB Bearing|NRBBEARING
+N:NRB Industrial Bearings|NIBL
+N:NTC Industries|NTCIND
+N:NTPC Green Energy|NTPCGREEN
+N:Nucleus Software Exports|NUCLEUS
+N:Nupur Recyclers|NRL
+N:Nureca|NURECA
+N:Nuvama Wealth Management|NUVAMA
+N:Nuvoco Vistas Corporation|NUVOCO
+N:Oberoi Realty|OBEROIRLTY
+N:Odigma Consultancy Solutions|ODIGMA
+N:Odyssey Corporation|ODYCORP
+N:Oil & Natural Gas Corporation|ONGC
+N:Oil Country Tubular|OILCOUNTUB
+N:Oil India|OIL
+N:Ola Electric Mobility|OLAELEC
+N:Olectra Greentech|OLECTRA
+N:Om Freight Forwarders|OMFREIGHT
+N:OM INFRA|OMINFRAL
+N:Om Power Transmission|OMPOWER
+N:Omax Autos|OMAXAUTO
+N:Omaxe|OMAXE
+N:Omnitech Engineering|OMNI
+N:One 97 Communications|PAYTM
+N:One Global Service Provider|ONEGLOBAL
+N:One Mobikwik Systems|MOBIKWIK
+N:One Point One Solutions|ONEPOINT
+N:Oneclick Logistics India|OLIL
+N:Onelife Capital Advisors|ONELIFECAP
+N:OnEMI Technology Solutions|KISSHT
+N:Onesource Specialty Pharma|ONESOURCE
+N:Onida Electronics|ONIDA
+N:Onix Solar Energy|ONIXSOLAR
+N:OnMobile Global|ONMOBILE
+N:Onward Technologies|ONWARDTEC
+N:Optiemus Infracom|OPTIEMUS
+N:Optimus Finance|OPTIFIN
+N:Oracle Financial Services Software|OFSS
+N:Orbit Exports|ORBTEXP
+N:Orchasp|ORCHASP
+N:Orchid Pharma|ORCHPHARMA
+N:Oricon Enterprises|ORICONENT
+N:Orient Bell|ORIENTBELL
+N:Orient Cables|ORIENTCABL
+N:Orient Cement|ORIENTCEM
+N:ORIENT CERATECH|ORIENTCER
+N:Orient Electric|ORIENTELEC
+N:Orient Green Power Company|GREENPOWER
+N:Orient Paper & Industries|ORIENTPPR
+N:Orient Press|ORIENTLTD
+N:Orient Technologies|ORIENTTECH
+N:Oriental Aromatics|OAL
+N:Oriental Hotels|ORIENTHOT
+N:Oriental Rail Infrastructure|ORIRAIL
+N:Oriental Trimex|ORIENTALTL
+N:Orkla India|ORKLAINDIA
+N:Ortel Communications|ORTEL
+N:ORTIN GLOBAL|ORTINGLOBE
+N:Osia Hyper Retail|OSIAHYPER
+N:Oswal Agro Mills|OSWALAGRO
+N:Oswal Greentech|OSWALGREEN
+N:Oswal Pumps|OSWALPUMPS
+N:P N Gadgil Jewellers|PNGJL
+N:Pace Digitek|PACEDIGITK
+N:Pacific Industries|PACIFICI
+N:Page Industries|PAGEIND
+N:Paisalo Digital|PAISALO
+N:PAKKA|PAKKA
+N:Palash Securities|PALASHSECU
+N:Palred Technologies|PALREDTEC
+N:Panacea Biotec|PANACEABIO
+N:Panache Digilife|PANACHE
+N:Panama Petrochem|PANAMAPET
+N:Panchmahal Steel|PANCHMAHQ
+N:Panorama Studios International|PANORAMA
+N:Pansari Developers|PANSARI
+N:Par Drugs And Chemicals|PAR
+N:Paradeep Phosphates|PARADEEP
+N:Parag Milk Foods|PARAGMILK
+N:Paramount Communications|PARACABLES
+N:Paras Defence and Space Technologies|PARAS
+N:Paras Healthcare|PARASHLTH
+N:Paras Petrofils|PARASPETRO
+N:Parin Enterprises|PARIN
+N:Park Medi World|PARKHOSPS
+N:Parnax Lab|PARNAXLAB
+N:Parsvnath Developers|PARSVNATH
+N:Pashupati Cotspin|PASHUPATI
+N:Pasupati Acrylon|PASUPTAC
+N:Patanjali Foods|PATANJALI
+N:Patel Engineering|PATELENG
+N:Patel Integrated Logistics|PATINTLOG
+N:Patel Retail|PATELRMART
+N:Paul Merchants|PML
+N:Paushak|PAUSHAKLTD
+N:Pavna Industries|PAVNAIND
+N:PB Fintech|POLICYBZR
+N:PBM Polytex|PBMPOLY
+N:PC Jeweller|PCJEWELLER
+N:PCBL Chemical|PCBL
+N:Pearl Global Industries|PGIL
+N:Pearl Polymers|PEARLPOLY
+N:Peninsula Land|PENINLAND
+N:Pennar Industries|PENIND
+N:Permanent Magnets|PERMAGN
+N:Persistent Systems|PERSISTENT
+N:Petronet LNG|PETRONET
+N:Pfizer|PFIZER
+N:PG Electroplast|PGEL
+N:Phoenix International|PHOENXINTL
+N:Phoenix Mills|PHOENIXLTD
+N:Physicswallah|PWL
+N:PI Industries|PIIND
+N:Piccadily Agro Industries|PICCADIL
+N:Pidilite Industries|PIDILITIND
+N:PIL ITALICA LIFESTYLE|PILITA
+N:Pilani Investment and Industries Corporation|PILANIINVS
+N:Pine Labs|PINELABS
+N:Pioneer Embroideries|PIONEEREMB
+N:Pioneer Investcorp|PIONRINV
+N:Piramal Finance|PIRAMALFIN
+N:Piramal Pharma|PPLPHARMA
+N:Pitti Engineering|PITTIENG
+N:Pix Transmissions|PIXTRANS
+N:Plastiblends India|PLASTIBLEN
+N:Platinum Industries|PLATIND
+N:Plaza Wires|PLAZACABLE
+N:PNB Gilts|PNBGILTS
+N:PNB Housing Finance|PNBHOUSING
+N:PNC Infratech|PNCINFRA
+N:PNC Media and Entertainment|PNC
+N:PNGS Reva Diamond Jewellery|PNGSREVA
+N:POCL Enterprises|POEL
+N:Poddar Pigments|PODDARMENT
+N:Pokarna|POKARNA
+N:Poly Medicure|POLYMED
+N:Polycab India|POLYCAB
+N:Polyplex Corporation|POLYPLEX
+N:Polyspin Exports|POLYSPIN
+N:Pondy Oxides & Chemicals|POCL
+N:Ponni Sugars|PONNIERODE
+N:Poonawalla Fincorp|POONAWALLA
+N:Popular Vehicles and Services|PVSL
+N:Power & Instrumentation|PIGL
+N:Power Finance Corporation|PFC
+N:Power Grid Corporation of India|POWERGRID
+N:Power Mech Projects|POWERMECH
+N:Powerica|POWERICA
+N:PPAP Automotive|PPAP
+N:Prabha Energy|PRABHA
+N:Pradeep Metals|PRADPME
+N:Praj Industries|PRAJIND
+N:Prajay Engineers Syndicate|PRAENG
+N:Prakash Industries|PRAKASH
+N:Prakash Pipes|PPL
+N:Prakash Steelage|PRAKASHSTL
+N:Pranav Constructions|PRANAV
+N:Prasol Chemicals|PRASOLCHEM
+N:Prataap Snacks|DIAMONDYD
+N:Praveg|PRAVEG
+N:Praxis Home Retail|PRAXIS
+N:Precision Camshafts|PRECAM
+N:Precision Wires India|PRECWIRE
+N:Precot|PRECOT
+N:Premco Global|PREMCO
+N:Premier Energies|PREMIERENE
+N:Premier Explosives|PREMEXPLN
+N:Premier Polyfilm|PREMIERPOL
+N:Prestige Estates Projects|PRESTIGE
+N:Pricol|PRICOLLTD
+N:Prime Focus|PFOCUS
+N:Prime Securities|PRIMESECU
+N:Primo Chemicals|PRIMO
+N:Prince Pipes And Fittings|PRINCEPIPE
+N:Priority Jewels|PRIORITY
+N:Prism Johnson|PRSMJOHNSN
+N:Prismx Global Ventures|PRISMX
+N:Priti International|PRITI
+N:Pritika Auto Industries|PRITIKAUTO
+N:Privi Speciality Chemicals|PRIVISCL
+N:Procter & Gamble Health|PGHL
+N:Procter & Gamble Hygiene and Health Care|PGHH
+N:Prostarm Info Systems|PROSTARM
+N:Protean eGov Technologies|PROTEAN
+N:Prozone Realty|PROZONER
+N:Prudent Corporate Advisory Services|PRUDENT
+N:Prudential Sugar Corporation|PRUDMOULI
+N:PSP Projects|PSPPROJECT
+N:PTC India|PTC
+N:PTC India Financial Services|PFS
+N:PTC Industries|PTCIL
+N:PTL Enterprises|PTL
+N:Pudumjee Paper Products|PDMJEPAPER
+N:Punjab & Sind Bank|PSB
+N:Punjab Chemicals & Crop Protection|PUNJABCHEM
+N:Punjab National Bank|PNB
+N:Puravankara|PURVA
+N:Purple Style Labs|PERNIASPOP
+N:PVP Ventures|PVP
+N:PVR INOX|PVRINOX
+N:Pyramid Technoplast|PYRAMID
+N:QMS Medical Allied Services|QMSMEDI
+N:Quadrant Future Tek|QUADFUTURE
+N:Quality Power Electrical Equipments|QPOWER
+N:Quess Corp|QUESS
+N:Quick Heal Technologies|QUICKHEAL
+N:Quint Digital|QUINT
+N:Quintegra Solutions|QUINTEGRA
+N:R K Swamy|RKSWAMY
+N:R M Drip and Sprinklers Systems|RMDRIP
+N:R R Kabel|RRKABEL
+N:R Systems International|RSYSTEMS
+N:R&B Denims|RNBDENIMS
+N:R. S. Software|RSSOFTWARE
+N:R.P.P. Infra Projects|RPPINFRA
+N:Race Eco Chain|RACE
+N:RACL Geartech|RACLGEAR
+N:Radaan Mediaworks India|RADAAN
+N:Radhika Jeweltech|RADHIKAJWE
+N:Radiant Cash Management Services|RADIANTCMS
+N:Radico Khaitan|RADICO
+N:Raghav Productivity Enhancers|RPEL
+N:Rail Vikas Nigam|RVNL
+N:Railtel Corporation Of India|RAILTEL
+N:Rain Industries|RAIN
+N:Rainbow Childrens Medicare|RAINBOW
+N:Raj Consumer Care|RAJCC
+N:Raj Rayon Industries|RAJRILTD
+N:Raj Television Network|RAJTV
+N:Rajapalayam Mills|RAJPALAYAM
+N:Rajdarshan Industries|ARENTERP
+N:Rajesh Exports|RAJESHEXPO
+N:Rajnandini Metal|RAJMET
+N:Rajoo Engineers|RAJOOENG
+N:Rajputana Stainless|RSL
+N:Rajratan Global Wire|RAJRATAN
+N:Rajshree Polypack|RPPL
+N:Rajshree Sugars & Chemicals|RAJSREESUG
+N:Rallis India|RALLIS
+N:Ram Ratna Wires|RAMRAT
+N:Rama Phosphates|RAMAPHO
+N:Rama Steel Tubes|RAMASTEEL
+N:Ramco Industries|RAMCOIND
+N:Ramco Systems|RAMCOSYS
+N:Ramkrishna Forgings|RKFORGE
+N:Ramky Infrastructure|RAMKY
+N:Rana Sugars|RANASUG
+N:Rane Holdings|RANEHOLDIN
+N:Rashi Peripherals|RPTECH
+N:Rashtriya Chemicals and Fertilizers|RCF
+N:Rategain Travel Technologies|RATEGAIN
+N:Ratnamani Metals & Tubes|RATNAMANI
+N:Ratnaveer Precision Engineering|RATNAVEER
+N:RattanIndia Enterprises|RTNINDIA
+N:RattanIndia Power|RTNPOWER
+N:Ravi Kumar Distilleries|RKDL
+N:Ravinder Heights|RVHL
+N:Ravindra Energy|RELTD
+N:Raymond|RAYMOND
+N:Raymond Lifestyle|RAYMONDLSL
+N:Raymond Realty|RAYMONDREL
+N:Rays of Belief|MOMSBELIEF
+N:RBL Bank|RBLBANK
+N:RBZ Jewellers|RBZJEWEL
+N:RDB Real Estate Constructions|RRECL
+N:Redington|REDINGTON
+N:Redtape|REDTAPE
+N:Refex Industries|REFEX
+N:Regaal Resources|REGAAL
+N:Regency Ceramics|REGENCERAM
+N:Relaxo Footwears|RELAXO
+N:Reliable Data Services|RELIABLE
+N:Reliance Chemotex Industries|RELCHEMQ
+N:Reliance Communications|RCOM
+N:Reliance Home Finance|RHFL
+N:Reliance Industrial Infrastructure|RIIL
+N:Reliance Industries|RELIANCE
+N:Reliance Infrastructure|RELINFRA
+N:Reliance Power|RPOWER
+N:Religare Enterprises|RELIGARE
+N:Remsons Industries|REMSONSIND
+N:Renaissance Global|RGL
+N:Rentomojo|RENTOMOJO
+N:Repco Home Finance|REPCOHOME
+N:Repro India|REPRO
+N:Responsive Industries|RESPONIND
+N:Restaurant Brands Asia|RBA
+N:Revathi Equipment India|RVTH
+N:Rhetan TMT|RHETAN
+N:RHI MAGNESITA INDIA|RHIM
+N:Rico Auto Industries|RICOAUTO
+N:RIR Power Electronics|RIR
+N:Rishabh Instruments|RISHABH
+N:Ritco Logistics|RITCO
+N:RITES|RITES
+N:RKEC Projects|RKEC
+N:RMC Switchgears|RMC
+N:Robust Hotels|RHL
+N:Rolex Rings|ROLEXRINGS
+N:Rollatainers|ROLLT
+N:Rossari Biotech|ROSSARI
+N:Rossell India|ROSSELLIND
+N:Rossell Techsys|ROSSTECH
+N:Roto Pumps|ROTO
+N:ROUTE MOBILE|ROUTE
+N:Royal Orchid Hotels|ROHLTD
+N:RPG Life Sciences|RPGLIFE
+N:RPSG VENTURES|RPSGVENT
+N:RSD Finance|RSDFIN
+N:RTS Power Corporation|RTSPOWR
+N:Rubfila International|RUBFILA
+N:Rubicon Research|RUBICON
+N:Ruchi Infrastructure|RUCHINFRA
+N:Ruchira Papers|RUCHIRA
+N:Rudra Global Infra Products|RUDRA
+N:Rudrabhishek Enterprises|REPL
+N:Runwal Enterprises|RUNWALENTR
+N:Rupa & Company|RUPA
+N:Rushil Decor|RUSHIL
+N:S Chand And Company|SCHAND
+N:S H Kelkar and Company|SHK
+N:S V Global Mill|SVGLOBAL
+N:S&S Power Switchgears|S&SPOWER
+N:S. P. Apparels|SPAL
+N:S.A.L. Steel|SALSTEEL
+N:S.J.S. Enterprises|SJS
+N:Saatvik Green Energy|SAATVIKGL
+N:SAB Industries|SAB
+N:Sadbhav Engineering|SADBHAV
+N:Sadbhav Infrastructure Project|SADBHIN
+N:Sadhana Nitrochem|SADHNANIQ
+N:Safari Industries|SAFARI
+N:Sagar Cements|SAGCEM
+N:Sagardeep Alloys|SAGARDEEP
+N:SAGILITY|SAGILITY
+N:Sagility|SAGILITY
+N:Sahajanand Medical Technologies|SMT
+N:Sahyadri Industries|SAHYADRI
+N:Sai Capital|SAICAPI
+N:Sai Life Sciences|SAILIFE
+N:Sai Parenterals|SAIPARENT
+N:Sai Silks|KALAMANDIR
+N:Saint Gobain Sekurit India|SEKURITIND
+N:Sakar Healthcare|SAKAR
+N:Saksoft|SAKSOFT
+N:Sakthi Sugars|SAKHTISUG
+N:Sakuma Exports|SAKUMA
+N:Salasar Techno Engineering|SALASAR
+N:Salona Cotspin|SALONA
+N:Salzer Electronics|SALZERELEC
+N:Sambandam Spinning Mills|SAMBANDAM
+N:Sambhaav Media|SAMBHAAV
+N:Sambhv Steel Tubes|SAMBHV
+N:Samhi Hotels|SAMHI
+N:Sammaan Capital|SAMMAANCAP
+N:Sampann Utpadan India|SAMPANN
+N:Samvardhana Motherson International|MOTHERSON
+N:Sanathan Textiles|SANATHAN
+N:Sandhar Technologies|SANDHAR
+N:Sandur Manganese & Iron Ores|SANDUMA
+N:Sangam|SANGAMIND
+N:Sanghvi Movers|SANGHVIMOV
+N:Sanofi Consumer Healthcare India|SANOFICONR
+N:Sanofi India|SANOFI
+N:Sansera Engineering|SANSERA
+N:Sanstar|SANSTAR
+N:Sanwaria Consumer|SANWARIA
+N:Sapphire Foods India|SAPPHIRE
+N:Saraswati Commercial India|ZSARACOM
+N:Saraswati Saree Depot|SSDL
+N:Sarda Energy & Minerals|SARDAEN
+N:Sarda Energy and Minerals|SARDAEN
+N:Saregama India|SAREGAMA
+N:Sarla Performance Fibers|SARLAPOLY
+N:Sarthak Metals|SMLT
+N:Sarveshwar Foods|SARVESHWAR
+N:Sasken Technologies|SASKEN
+N:Satia Industries|SATIA
+N:Satin Creditcare Network|SATIN
+N:Saurashtra Cement|SAURASHCEM
+N:Savita Oil Technologies|SOTL
+N:Sayaji Hotels|SAYAJIHOTL
+N:Sayaji Industries|SAYAJIIND
+N:SBC Exports|SBC
+N:SBFC Finance|SBFC
+N:SBI Cards and Payment Services|SBICARD
+N:SBI Funds Management|SBIFUNDS
+N:SBI Life Insurance Company|SBILIFE
+N:Scan Steels|SCANSTL
+N:Schaeffler India|SCHAEFFLER
+N:Schneider Electric Infrastructure|SCHNEIDER
+N:Scoda Tubes|SCODATUBES
+N:Seamec|SEAMECLTD
+N:SecMark Consultancy|SECMARK
+N:SECUREKLOUD TECHNOLOGIES|SECURKLOUD
+N:SEDEMAC Mechatronics|SEDEMAC
+N:Sejal Glass|SEJALLTD
+N:Semac Construction|SEMAC
+N:Senco Gold|SENCO
+N:Senores Pharmaceuticals|SENORES
+N:Servotech Renewable Power System|SERVOTECH
+N:Seshaasai Technologies|STYL
+N:Seshasayee Paper and Boards|SESHAPAPER
+N:Setco Automotive|SETCO
+N:Setubandhan Infrastructure|SETUINFRA
+N:Seya Industries|SEYAIND
+N:SFC Environmental Technologies|SFCTECH
+N:SG Finserve|SGFIN
+N:SG Mart|SGMART
+N:SGL Resources|SGLRES
+N:Shadowfax Technologies|SHADOWFAX
+N:Shah Alloys|SHAHALLOYS
+N:Shah Investor's Home|SHAHINVEST
+N:Shah Metacorp|SHAH
+N:Shaily Engineering Plastics|SHAILY
+N:Shakti Pumps|SHAKTIPUMP
+N:Shalby|SHALBY
+N:Shalibhadra Finance|SAHLIBHFI
+N:Shalimar Paints|SHALPAINTS
+N:Shankar Lal Rampal Dye-Chem|SRD
+N:Shankara Building Products|SHANKARA
+N:Shankara Buildpro|BUILDPRO
+N:Shankesh Jewellers|SHANKESH
+N:Shanthi Gears|SHANTIGEAR
+N:Shanti Educational Initiatives|SEIL
+N:Shanti Gold International|SHANTIGOLD
+N:Shanti Overseas|SHANTI
+N:Sharat Industries|SHINDL
+N:Sharda Cropchem|SHARDACROP
+N:Sharda Motor Industries|SHARDAMOTR
+N:Shardul Securities|SHARDUL
+N:Share India Securities|SHAREINDIA
+N:Sheela Foam|SFL
+N:Sheetal Cool Products|SCPL
+N:Shekhawati Industries|SHEKHAWATI
+N:Shemaroo Entertainment|SHEMAROO
+N:Shervani Industrial Syndicate|SHERVANI
+N:Shilchar Technologies|SHILCTECH
+N:Shilp Gravures|SHILGRAVQ
+N:Shilpa Medicare|SHILPAMED
+N:Shipping Corporation Of India|SCI
+N:Shipping Corporation of India|SCI
+N:Shipping Corporation of India Land and Assets|SCILAL
+N:Shiprocket|SHIPROCKET
+N:Shiv Aum Steels|SHIVAUM
+N:Shiva Cement|SHIVACEM
+N:Shiva Global Agro Industries|SHIVAAGRO
+N:Shiva Mills|SHIVAMILLS
+N:Shiva Texyarn|SHIVATEX
+N:Shivalik Bimetal Controls|SBCL
+N:Shivalik Rasayan|SHIVALIK
+N:Shivam Autotech|SHIVAMAUTO
+N:Shoppers Stop|SHOPERSTOP
+N:Shraddha Prime Projects|SHRADDHA
+N:Shradha Realty|SHRADHA
+N:Shree Ajit Pulp & Paper|SAPPL
+N:SHREE CEMENT|SHREECEM
+N:Shree Cement|SHREECEM
+N:Shree Digvijay Cement Co|SHREDIGCEM
+N:Shree Ganesh Remedies|SGRL
+N:Shree Pushkar Chemicals & Fertilisers|SHREEPUSHK
+N:Shree Ram Twistex|SRTL
+N:Shree Rama Multi-Tech|SHREERAMA
+N:Shree Rama Newsprint|RAMANEWS
+N:Shree Renuka Sugars|RENUKA
+N:Shree Tirupati Balajee Agro Trading Company|BALAJEE
+N:Shree Vasu Logistics|SVLL
+N:Shreeji Shipping Global|SHREEJISPG
+N:ShreeOswal Seeds And Chemicals|OSWALSEEDS
+N:Shrenik|SHRENIK
+N:Shreyans Industries|SHREYANIND
+N:Shri Bajrang Alliance|SHBAJRG
+N:Shri Jagdamba Polymers|SHRJAGP
+N:Shri Krishna Devcon|SHRIKRISH
+N:Shri Vasuprada Plantations|VASUPRADA
+N:Shringar House of Mangalsutra|SHRINGARMS
+N:Shriram Finance|SHRIRAMFIN
+N:Shriram Properties|SHRIRAMPPS
+N:Shukra Medtech|SHUKRAMED
+N:Shyam Century Ferrous|SHYAMCENT
+N:Shyam Metalics and Energy|SHYAMMETL
+N:Shyam Telecom|SHYAMTEL
+N:Sicagen India|SICAGEN
+N:Sical Logistics|SICALLOG
+N:Siemens|SIEMENS
+N:Siemens Energy India|ENRIN
+N:Sigachi Industries|SIGACHI
+N:SIGMA ADVANCED SYSTEMS|SIGMAADV
+N:Sigma Solve|SIGMA
+N:Signatureglobal|SIGNATURE
+N:Signet Industries|SIGIND
+N:Signpost India|SIGNPOST
+N:Sika Interplant Systems|SIKA
+N:Sikko Industries|SIKKO
+N:SIL Investments|SILINV
+N:Silgo Retail|SILGO
+N:Silver Touch Technologies|SILVERTUC
+N:Simbhaoli Sugars|SIMBHALS
+N:Simplex Infrastructures|SIMPLEXINF
+N:Simplex Realty|SIMPLXREA
+N:Sinclairs Hotels|SINCLAIR
+N:Sindhu Trade Links|SINDHUTRAD
+N:Singer India|SINGERIND
+N:Sintercom India|SINTERCOM
+N:Sirca Paints India|SIRCA
+N:Siti Networks|SITINET
+N:Siyaram Silk Mills|SIYSIL
+N:SKF India|SKFINDIA
+N:Skipper|SKIPPER
+N:SKM Egg Products Export|SKMEGGPROD
+N:SKY GOLD AND DIAMONDS|SKYGOLD
+N:Skyways Air Services|SKYWAYS
+N:Smartlink Holdings|SMARTLINK
+N:Smartworks Coworking Spaces|SMARTWORKS
+N:SMC Global Securities|SMCGLOBAL
+N:SML Mahindra|SMLMAH
+N:SMS Pharmaceuticals|SMSPHARMA
+N:Snowman Logistics|SNOWMAN
+N:Sobha|SOBHA
+N:Softtech Engineers|SOFTTECH
+N:Solar Industries India|SOLARINDS
+N:Solara Active Pharma Sciences|SOLARA
+N:Solarworld Energy Solutions|SOLARWORLD
+N:Solex Energy|SOLEX
+N:Som Distilleries & Breweries|SDBL
+N:Soma Textiles & Industries|SOMATEX
+N:Somany Ceramics|SOMANYCERA
+N:Somi Conveyor Beltings|SOMICONVEY
+N:Sona BLW Precision Forgings|SONACOMS
+N:Sonal Mercantile|SONAL
+N:SONAM|SONAMLTD
+N:Sonaselection India|SONA
+N:Sonata Software|SONATSOFTW
+N:South West Pinnacle Exploration|SOUTHWEST
+N:Southern Petrochemicals Industries Corporation|SPIC
+N:Spacenet Enterprises India|SPCENET
+N:Spandana Sphoorty Financial|SPANDANA
+N:Speciality Restaurants|SPECIALITY
+N:Spectrum Electrical Industries|SPECTRUM
+N:Spectrum Talent Management|SPECTSTM
+N:SPEL Semiconductor|SPELS
+N:Spencer's Retail|SPENCERS
+N:SPL Industries|SPLIL
+N:SPML Infra|SPMLINFRA
+N:Sportking India|SPORTKING
+N:SPR Auto Technologies|SHRIPISTON
+N:Sree Rayalaseema Hi-Strength Hypo|SRHHYPOLTD
+N:Sreeleathers|SREEL
+N:SRG Housing Finance|SRGHFL
+N:Sri Havisha Hospitality and Infrastructure|HAVISHA
+N:Sri KPR Industries|SRIKPRIND
+N:Sri Lotus Developers and Realty|LOTUSDEV
+N:SRIT India|SRIT
+N:SRM Contractors|SRM
+N:SS Retail|SSRETAIL
+N:Stallion India Fluorochemicals|STALLION
+N:Standard Engineering Technology|SETL
+N:Standard Industries|SIL
+N:Stanley Lifestyles|STANLEY
+N:Star Cement|STARCEMENT
+N:Star Health and Allied Insurance Company|STARHEALTH
+N:Star Paper Mills|STARPAPER
+N:Starteck Finance|STARTECK
+N:State Bank of India|SBIN
+N:Steamhouse India|STEAMHOUSE
+N:Steel Authority of India|SAIL
+N:Steel City Securities|STEELCITY
+N:STEEL EXCHANGE INDIA|STEELXIND
+N:Steel Strips Infrastructures|STLSTRINF
+N:Steel Strips Wheels|SSWL
+N:Steelcast|STEELCAS
+N:Stel Holdings|STEL
+N:Sterling and Wilson Renewable Energy|SWSOLAR
+N:Sterling Tools|STERTOOLS
+N:Sterlite Technologies|STLTECH
+N:STL Global|SGL
+N:STL Networks|STLNETWORK
+N:Stove Kraft|STOVEKRAFT
+N:Strides Pharma Science|STAR
+N:Studds Accessories|STUDDS
+N:Stylam Industries|STYLAMIND
+N:Styrenix Performance Materials|STYRENIX
+N:Subex|SUBEXLTD
+N:Subros|SUBROS
+N:Sudarshan Chemical Industries|SUDARSCHEM
+N:Sudarshan Colorants India|SUDARCOLOR
+N:Sudarshan Pharma Industries|SUDARSHAN
+N:Sudeep Pharma|SUDEEPPHRM
+N:Sukhjit Starch & Chemicals|SUKHJITS
+N:Sula Vineyards|SULA
+N:Sumedha Fiscal Services|SUMEDHA
+N:Sumeet Industries|SUMEETINDS
+N:Sumit Woods|SUMIT
+N:Sumitomo Chemical India|SUMICHEM
+N:Summit Securities|SUMMITSEC
+N:Sun Pharma Advanced Research Company|SPARC
+N:Sun Pharmaceutical Industries|SUNPHARMA
+N:Sun TV Network|SUNTV
+N:Sundaram Brake Linings|SUNDRMBRAK
+N:Sundaram Clayton|SUNCLAY
+N:Sundaram Finance|SUNDARMFIN
+N:Sundaram Multi Pap|SUNDARAM
+N:Sundram Fasteners|SUNDRMFAST
+N:Sundrop Brands|SUNDROP
+N:Sunflag Iron And Steel Company|SUNFLAG
+N:Sunil Healthcare|SUNLOC
+N:Sunrakshakk Industries India|SUNRAKSHAK
+N:Sunshield Chemicals|SUNSHIEL
+N:Sunshine Pictures|SUNSHINE
+N:Sunteck Realty|SUNTECK
+N:Super Spinning Mills|SUPERSPIN
+N:Super Tannery|SUPTANERY
+N:Superhouse|SUPERHOUSE
+N:Superior Industrial Enterprises|SIEL
+N:Suprajit Engineering|SUPRAJIT
+N:Supreme Engineering|SUPREMEENG
+N:Supreme Holdings & Hospitality|SUPREME
+N:Supreme Industries|SUPREMEIND
+N:Supreme Infrastructure India|SUPREMEINF
+N:Supreme Petrochem|SPLPETRO
+N:Supriya Lifescience|SUPRIYA
+N:Suraj|SURAJLTD
+N:Suraj Estate Developers|SURAJEST
+N:Suraksha Diagnostic|SURAKSHA
+N:Surana Solar|SURANASOL
+N:Surana Telecom and Power|SURANAT&P
+N:Suratwwala Business Group|SBGLP
+N:Surya Roshni|SURYAROSNI
+N:Suryalakshmi Cotton Mills|SURYALAXMI
+N:Suryalata Spinning Mills|SURYALA
+N:Suryoday Small Finance Bank|SURYODAY
+N:Sutlej Textiles and Industries|SUTLEJTEX
+N:Suven Life Sciences|SUVEN
+N:Suvidhaa Infoserve|SUVIDHAA
+N:Suyog Telematics|SUYOG
+N:Suzlon Energy|SUZLON
+N:SVP GLOBAL TEXTILES|SVPGLOB
+N:SWAN CORP|SWANCORP
+N:Swan Corp|SWANCORP
+N:Swan Defence and Heavy Industries|SWANDEF
+N:Swara Baby Products|SWARA
+N:Swaraj Engines|SWARAJENG
+N:Swaraj Suiting|SWARAJ
+N:Swarnsarita Jewels India|SWARNSAR
+N:Swastika Infra|SWASTIKAIN
+N:Swelect Energy Systems|SWELECTES
+N:Swiggy|SWIGGY
+N:Swiss Military Consumer Goods|SWISSMLTRY
+N:Symbiotec Pharmalab|SYMBIOTEC
+N:Symphony|SYMPHONY
+N:Syncom Formulations|SYNCOMF
+N:Synergy Green Industries|SGIL
+N:Syngene International|SYNGENE
+N:Syrma SGS Technology|SYRMA
+N:Systematix Corporate Services|SYSTMTXC
+N:Taal Tech|TAALTECH
+N:Tainwala Chemical and Plastic|TAINWALCHM
+N:Taj GVK Hotels & Resorts|TAJGVK
+N:Talbros Automotive Components|TALBROAUTO
+N:Tamboli Industries|TAMBOLIIN
+N:Tamil Nadu Newsprint & Papers|TNPL
+N:Tamilnad Mercantile Bank|TMB
+N:Tamilnadu PetroProducts|TNPETRO
+N:Tamilnadu Telecommunication|TNTELE
+N:Taneja Aerospace & Aviation|TANAA
+N:Tanla Platforms|TANLA
+N:Tara Chand InfraLogistic Solutions|TARACHAND
+N:Tarapur Transformers|TARAPUR
+N:Tarmat|TARMAT
+N:Tarsons Products|TARSONS
+N:Tasty Bite Eatables|TASTYBITE
+N:Tata Capital|TATACAP
+N:Tata Chemicals|TATACHEM
+N:Tata Communications|TATACOMM
+N:Tata Consultancy Services|TCS
+N:TATA CONSUMER PRODUCTS|TATACONSUM
+N:Tata Consumer Products|TATACONSUM
+N:Tata Elxsi|TATAELXSI
+N:Tata Investment Corporation|TATAINVEST
+N:Tata Motors|TMCV
+N:Tata Motors Passenger Vehicles|TMPV
+N:Tata Power Co|TATAPOWER
+N:Tata Power Company|TATAPOWER
+N:Tata Steel|TATASTEEL
+N:Tata Technologies|TATATECH
+N:Tata Teleservices|TTML
+N:Tatva Chintan Pharma Chem|TATVA
+N:TBO Tek|TBOTEK
+N:TCC Concept|TCC
+N:TCI Express|TCIEXP
+N:TCI Finance|TCIFINANCE
+N:TCPL Packaging|TCPLPACK
+N:TD Power Systems|TDPOWERSYS
+N:Team India Guaranty|TEAMGTY
+N:Teamlease Services|TEAMLEASE
+N:Teamo Productions HQ|TPHQ
+N:Tech Mahindra|TECHM
+N:Techno Electric & Engineering Company|TECHNOE
+N:Technocraft Industries|TIIL
+N:Technocraft Ventures|TECHNOCRAF
+N:TechNVision Ventures|TECHNVISN
+N:TECIL Chemicals and Hydro Power|TECILCHEM
+N:Tega Industries|TEGA
+N:Tejas Networks|TEJASNET
+N:Tembo Global Industries|TEMBO
+N:Tempsens Instruments|TEMPSENS
+N:Tenneco Clean Air India|TENNIND
+N:Tera Software|TERASOFT
+N:Terai Tea Company|TERAI
+N:Texmaco Infrastructure & Holdings|TEXINFRA
+N:Texmaco Rail & Engineering|TEXRAIL
+N:Texmo Pipes and Products|TEXMOPIPES
+N:TGB Banquets And Hotels|TGBHOTELS
+N:TGV Sraac|TGVSL
+N:Thacker & Company|THACKER
+N:Thakkers Developers|THAKDEV
+N:Thangamayil Jewellery|THANGAMAYL
+N:The Andhra Sugars|ANDHRSUGAR
+N:The Anup Engineering|ANUP
+N:The Bombay Burmah Trading Corporation|BBTC
+N:The Byke Hospitality|BYKE
+N:The Federal Bank|FEDERALBNK
+N:The Great Eastern Shipping Company|GESHIP
+N:The Grob Tea Company|GROBTEA
+N:The Hi-Tech Gears|HITECHGEAR
+N:The India Cements|INDIACEM
+N:The Indian Hotels Company|INDHOTEL
+N:The Indian Wood Products Company|IWP
+N:The Investment Trust Of India|THEINVEST
+N:The Jammu & Kashmir Bank|J&KBANK
+N:The Karnataka Bank|KTKBANK
+N:The Motor & General Finance|MOTOGENFIN
+N:The New India Assurance Company|NIACL
+N:The Orissa Minerals Development Company|ORISSAMINE
+N:The Peria Karamalai Tea & Produce Company|PKTEA
+N:The Phoenix Mills|PHOENIXLTD
+N:The Ramco Cements|RAMCOCEM
+N:The Ruby Mills|RUBYMILLS
+N:The Sandesh|SANDESH
+N:The South Indian Bank|SOUTHBANK
+N:The State Trading Corporation of India|STCINDIA
+N:The Ugar Sugar Works|UGARSUGAR
+N:The United Nilgiri Tea Estates Company|UNITEDTEA
+N:The Western India Plywoods|WIPL
+N:Thejo Engineering|THEJO
+N:Themis Medicare|THEMISMED
+N:Thermax|THERMAX
+N:Thirumalai Chemicals|TIRUMALCHM
+N:Thomas Cook|THOMASCOOK
+N:Thomas Scott|THOMASCOTT
+N:Thyrocare Technologies|THYROCARE
+N:Tiger Logistics|TIGERLOGS
+N:Tijaria Polypipes|TIJARIA
+N:Tikona Communication|TIKONA
+N:Tilaknagar Industries|TI
+N:Time Technoplast|TIMETECHNO
+N:Timex Group India|TIMEX
+N:Timken India|TIMKEN
+N:Tinna Rubber and Infrastructure|TINNARUBR
+N:Tips Films|TIPSFILMS
+N:Tips Music|TIPSMUSIC
+N:Tirupati Forge|TIRUPATIFL
+N:TITAGARH RAIL SYSTEMS|TITAGARH
+N:Titagarh Rail Systems|TITAGARH
+N:Titan Company|TITAN
+N:Tokyo Plast International|TOKYOPLAST
+N:Tolins Tyres|TOLINS
+N:Tonbo Imaging India|TONBO
+N:Torrent Pharmaceuticals|TORNTPHARM
+N:Torrent Power|TORNTPOWER
+N:Total Transport Systems|TOTAL
+N:Touchwood Entertainment|TOUCHWOOD
+N:Tourism Finance Corporation of India|TFCILTD
+N:Toyam Sports|TOYAMSL
+N:TPL Plastech|TPLPLASTEH
+N:Tracxn Technologies|TRACXN
+N:Transcorp International|TRANSCOR
+N:Transformers And Rectifiers|TARIL
+N:Transindia Real Estate|TREL
+N:Transpek Industry|TRANSPEK
+N:Transport Corporation of India|TCI
+N:Transrail Lighting|TRANSRAILL
+N:Transwarranty Finance|TFL
+N:TRANSWORLD SHIPPING LINES|TRANSWORLD
+N:Travel Food Services|TRAVELFOOD
+N:Tree House Education & Accessories|TREEHOUSE
+N:TREJHARA SOLUTIONS|TREJHARA
+N:Trent|TRENT
+N:Tribhovandas Bhimji Zaveri|TBZ
+N:Trident|TRIDENT
+N:Trigyn Technologies|TRIGYN
+N:Triton Valves|TRITONV
+N:Triveni Engineering & Industries|TRIVENI
+N:Triveni Power Transmission|TRIVENIPT
+N:Triveni Turbine|TRITURBINE
+N:TruAlt Bioenergy|TRUALT
+N:TruCap Finance|TRU
+N:TSF INVESTMENTS|TSFINV
+N:TTK Healthcare|TTKHLTCARE
+N:TTK Prestige|TTKPRESTIG
+N:Tube Investments of India|TIINDIA
+N:Turtlemint Fintech Solutions|TURTLEMINT
+N:Tuticorin Alkali Chemicals & Fertilizers|TUTIALKA
+N:TV Today Network|TVTODAY
+N:TV Vision|TVVISION
+N:TVS Electronics|TVSELECT
+N:TVS Holdings|TVSHLTD
+N:TVS Motor Company|TVSMOTOR
+N:TVS Srichakra|TVSSRICHAK
+N:TVS Supply Chain Solutions|TVSSCS
+N:Twamev Construction and Infrastructure|TICL
+N:U P Hotels|UPHOT
+N:U. Y. Fincorp|UYFINCORP
+N:UCO Bank|UCOBANK
+N:Uday Jewellery Industries|UDAYJEW
+N:Udayshivakumar Infra|USK
+N:UFLEX|UFLEX
+N:UFO Moviez India|UFO
+N:Ugro Capital|UGROCAP
+N:Ujaas Energy|UEL
+N:Ujjivan Small Finance Bank|UJJIVANSFB
+N:Ultramarine & Pigments|ULTRAMAR
+N:UltraTech Cement|ULTRACEMCO
+N:Uma Exports|UMAEXPORTS
+N:Unichem Laboratories|UNICHEMLAB
+N:Unicommerce Esolutions|UNIECOM
+N:Uniinfo Telecom Services|UNIINFO
+N:Unimech Aerospace and Manufacturing|UNIMECH
+N:Union Bank of India|UNIONBANK
+N:Uniparts India|UNIPARTS
+N:Uniphos Enterprises|UNIENTER
+N:Unitech|UNITECH
+N:United Breweries|UBL
+N:United Drilling Tools|UNIDT
+N:United Foodbrands|UFBL
+N:United Polyfab Gujarat|UNITEDPOLY
+N:United Spirits|UNITDSPR
+N:Univastu India|UNIVASTU
+N:Universal Cables|UNIVCABLES
+N:Universus Photo Imagings|UNIVPHOTO
+N:UNO Minda|UNOMINDA
+N:Updater Services|UDS
+N:Uravi Defence and Technology|URAVIDEF
+N:Urban Company|URBANCO
+N:Urja Global|URJA
+N:Usha Martin|USHAMART
+N:Usha Martin Education & Solutions|UMESLTD
+N:UTI Asset Management Company|UTIAMC
+N:Utkarsh Small Finance Bank|UTKARSHBNK
+N:Uttam Sugar Mills|UTTAMSUGAR
+N:V-Guard Industries|VGUARD
+N:V-Mart Retail|VMART
+N:V.S.T Tillers Tractors|VSTTILLERS
+N:V2 Retail|V2RETAIL
+N:VA Tech Wabag|WABAG
+N:Vadilal Enterprises|VADILENT
+N:Vadilal Industries|VADILALIND
+N:Vaibhav Global|VAIBHAVGBL
+N:Vaishali Pharma|VAISHALI
+N:Vakrangee|VAKRANGEE
+N:Valiant Laboratories|VALIANTLAB
+N:Valiant Organics|VALIANTORG
+N:Valor Estate|DBREALTY
+N:Vardhman Acrylics|VARDHACRLC
+N:Vardhman Holdings|VHL
+N:Vardhman Polytex|VARDMNPOLY
+N:Vardhman Special Steels|VSSL
+N:Vardhman Textiles|VTL
+N:Varmora Granito|VARMORA
+N:Varroc Engineering|VARROC
+N:Varun Beverages|VBL
+N:VARVEE GLOBAL|VGL
+N:Vascon Engineers|VASCONEQ
+N:Vaswani Industries|VASWANI
+N:Vaxtex Cotfab|VCL
+N:Vedant Fashions|MANYAVAR
+N:Vedanta|VEDL
+N:Vedanta Aluminium Metal|VAML
+N:Vedanta Iron and Steel|VISL
+N:Vedanta Oil and Gas|VOGL
+N:Vedanta Power|VEDPOWER
+N:VEDAVAAG Systems|VEDAVAAG
+N:Veedol Corporation|VEEDOL
+N:Veefin Solutions|VEEFIN
+N:Veegaland Developers|VEEGALAND
+N:Veljan Denison|VELJAN
+N:Venky's|VENKEYS
+N:Ventive Hospitality|VENTIVE
+N:Venus Pipes & Tubes|VENUSPIPES
+N:Venus Remedies|VENUSREM
+N:Veranda Learning Solutions|VERANDA
+N:Vertoz|VERTOZ
+N:Vesuvius India|VESUVIUS
+N:Veto Switchgears And Cables|VETO
+N:Vibhor Steel Tubes|VSTL
+N:Vibrant Global Capital|VGCL
+N:Viceroy Hotels|VHLTD
+N:Vidhi Specialty Food Ingredients|VIDHIING
+N:Vidya Wires|VIDYAWIRES
+N:Vijay Solvex|VIJSOLX
+N:Vijaya Diagnostic Centre|VIJAYA
+N:Viji Finance|VIJIFIN
+N:Vikas EcoTech|VIKASECO
+N:Vikas Lifecare|VIKASLIFE
+N:Vikram Solar|VIKRAMSOLR
+N:Vikran Engineering|VIKRAN
+N:Vimta Labs|VIMTALABS
+N:Vinati Organics|VINATIORGA
+N:Vindhya Telelinks|VINDHYATEL
+N:Vineet Laboratories|VINEETLAB
+N:Vinny Overseas|VINNY
+N:Vintage Coffee And Beverages|VINCOFE
+N:Vinyl Chemicals|VINYLINDIA
+N:VIP Clothing|VIPCLOTHNG
+N:VIP Industries|VIPIND
+N:Vipul|VIPULLTD
+N:Virinchi|VIRINCHI
+N:Virtual Global Education|VIRTUALG
+N:Virtuoso Optoelectronics|VOEPL
+N:VISA Chrome|VISACHROME
+N:Visagar Polytex|VIVIDHA
+N:Visaka Industries|VISAKAIND
+N:Vishal Fabrics|VISHAL
+N:Vishal Mega Mart|VMM
+N:Vishal Nirmiti|VNL
+N:Vishnu Chemicals|VISHNU
+N:Vishnu Prakash R Punglia|VPRPL
+N:Vishwaraj Sugar Industries|VISHWARAJ
+N:Vital Chemtech|VITAL
+N:Viviana Power Tech|VIVIANA
+N:Vivimed Labs|VIVIMEDLAB
+N:Vivo Bio Tech|VIVOBIOT
+N:Viyash Scientific|VIYASH
+N:VL E-Governance & IT Solutions|VLEGOV
+N:VLS Finance|VLSFINANCE
+N:VMS TMT|VMSTMT
+N:Vodafone Idea|IDEA
+N:Voith Paper Fabrics India|VOITHPAPR
+N:Voltamp Transformers|VOLTAMP
+N:Voltas|VOLTAS
+N:Vraj Iron and Steel|VRAJ
+N:VRL Logistics|VRLLOG
+N:VST Industries|VSTIND
+N:W S Industries|WSI
+N:Waaree Energies|WAAREEENER
+N:Waaree Renewable Technologies|WAAREERTL
+N:Wakefit Innovations|WAKEFIT
+N:Walchandnagar Industries|WALCHANNAG
+N:Wanbury|WANBURY
+N:Waterbase|WATERBASE
+N:Waterways Leisure Tourism|CORDELIA
+N:WE WIN|WEWIN
+N:Wealth First Portfolio Managers|WEALTH
+N:Websol Energy System|WEBELSOLAR
+N:Weizmann|WEIZMANIND
+N:Welspun Corp|WELCORP
+N:Welspun Enterprises|WELENT
+N:Welspun Investments and Commercials|WELINV
+N:Welspun Living|WELSPUNLIV
+N:Welspun Specialty Solutions|WELSPLSOL
+N:Wendt|WENDT
+N:West Coast Paper Mills|WSTCSTPAPR
+N:Western Carriers|WCIL
+N:WESTLIFE FOODWORLD|WESTLIFE
+N:WeWork India Management|WEWORK
+N:WH Brady & Company|WHBRADY
+N:Wheels India|WHEELS
+N:Whirlpool of India|WHIRLPOOL
+N:Williamson Magor & Company|WILLAMAGOR
+N:Windlas Biotech|WINDLAS
+N:Windsor Machines|WINDMACHIN
+N:Wipro|WIPRO
+N:Wockhardt|WOCKPHARMA
+N:Wonder Electricals|WEL
+N:Wonderla Holidays|WONDERLA
+N:Worth Peripherals|WORTHPERI
+N:Xchanging Solutions|XCHANGING
+N:Xelpmoc Design And Tech|XELPMOC
+N:Xpro India|XPROINDIA
+N:Xtglobal Infotech|XTGLOBAL
+N:Xtranet Technologies|XTRANET
+N:Yasho Industries|YASHO
+N:Yatharth Hospital & Trauma Care Services|YATHARTH
+N:Yatra Online|YATRA
+N:Yes Bank|YESBANK
+N:Yuken India|YUKEN
+N:Zaggle Prepaid Ocean Services|ZAGGLE
+N:Zee Entertainment Enterprises|ZEEL
+N:Zee Learn|ZEELEARN
+N:Zee Media Corporation|ZEEMEDIA
+N:Zen Technologies|ZENTEC
+N:Zenith Exports|ZENITHEXPO
+N:Zenith Steel Pipes & Industries|ZENITHSTL
+N:Zensar Technolgies|ZENSARTECH
+N:Zensar Technologies|ZENSARTECH
+N:Zetwerk Manufacturing Businesses|ZETWERK
+N:ZF Commercial Vehicle Control Systems India|ZFCVINDIA
+N:ZF Steering Gear|ZFSTEERING
+N:Zim Laboratories|ZIMLAB
+N:Zodiac Clothing Company|ZODIACLOTH
+N:Zodiac Energy|ZODIAC
+N:Zota Health Care|ZOTA
+N:Zuari Agro Chemicals|ZUARI
+N:ZUARI INDUSTRIES|ZUARIIND
+N:Zydus Lifesciences|ZYDUSLIFE
+N:Zydus Wellness|ZYDUSWELL
 S:AAATECH
 S:AADHARHFC
 S:AAKASH

@@ -27,7 +27,7 @@ UA = {
                   "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
     "Accept": "application/rss+xml,application/xml,text/xml,*/*",
 }
-EMOJI = {"URGENT": "🚨", "HIGH": "⭐", "MEDIUM": "🛡️", "LOW": "📌"}
+EMOJI = {"URGENT": "🚨", "HIGH": "⭐", "MEDIUM": "🛡️", "LOW": "📌", "ORDER": "📦", "BUDGET": "🏛️"}
 
 
 def load_config():
@@ -42,6 +42,9 @@ def word_regex(term, case_sensitive=False):
                       0 if case_sensitive else re.IGNORECASE)
 
 
+SYMBOL_MAP = {}  # lower-case company name -> NSE ticker (filled by load_indian_stocks)
+
+
 def load_indian_stocks(extra_names=()):
     """Compile regexes for NSE/BSE listed company names and ticker symbols (from indian_stocks.txt)."""
     names, syms = list(extra_names), []
@@ -50,7 +53,10 @@ def load_indian_stocks(extra_names=()):
             for line in f:
                 line = line.strip()
                 if line.startswith("N:"):
-                    names.append(line[2:])
+                    nm, _, sym = line[2:].partition("|")
+                    names.append(nm)
+                    if sym:
+                        SYMBOL_MAP[nm.lower()] = sym
                 elif line.startswith("S:"):
                     syms.append(line[2:])
     except FileNotFoundError:
@@ -170,6 +176,8 @@ def build_sources(cfg):
         sources.append(("Google News: " + s["name"],
                         google_news_url(s.get("search") or '"%s"' % s["name"], cfg), None, False))
     sources.append(("Google News: Defence", google_news_url("India defence stocks", cfg), None, False))
+    for q in cfg.get("orders", {}).get("searches", []):
+        sources.append(("Google News: " + q, google_news_url(q, cfg), None, False))
     for q in cfg.get("extra_google_searches", []):
         sources.append(("Google News: " + q, google_news_url(q, cfg), None, False))
     return sources
@@ -204,6 +212,118 @@ def dedupe_key(title):
     head, _ = split_source(title)
     norm = re.sub(r"[^a-z0-9]+", " ", head.lower()).strip()
     return hashlib.sha1(norm.encode("utf-8")).hexdigest()[:16]
+
+
+# ---------- big orders / government budgets ----------
+
+ORDER_WORDS = re.compile(
+    r"\b(orders?|contracts?|bags|bagged|wins?|won|secures?|secured|awarded|awards?|bids?|bidders?|L1|"
+    r"letters? of (?:intent|award|acceptance)|LoI|LoA|tenders?|in talks|likely to|set to (?:win|bag|get)|"
+    r"front-?runner|shortlisted|preferred bidder|deal)\b", re.IGNORECASE)
+GOV_WORDS = re.compile(r"\b(budget|outlay|allocat\w+|sanction\w*|approves?|approved|cabinet|scheme|mission|package|"
+                       r"to invest|capex|programme|program)\b", re.IGNORECASE)
+GOV_BODY = re.compile(r"\b(Centre|Union|Cabinet|government|govt|ministry|Modi|Sitharaman|Railways|NHAI|"
+                      r"state government|Lok Sabha|Finance Minister)\b", re.IGNORECASE)
+ORDER_EXCL = re.compile(r"funding|fund ?raise|preferential|\bNCDs?\b|\bQIP\b|\bIPO\b|borrow|debt|loan|upheld|weekly recap|"
+                        r"market cap|dividend|stake sale|rights issue|\bFPO\b|\bpledge|land parcel|arbitration|court", re.IGNORECASE)
+BUDGET_EXCL = re.compile(r"market cap|mcap|wealth|Sensex|Nifty|investors? (?:lose|gain|richer|poorer)", re.IGNORECASE)
+_UNIT = {"lakh crore": 100000.0, "crore": 1.0, "cr": 1.0, "billion": 100.0, "bn": 100.0, "million": 0.1, "mn": 0.1, "lakh": 0.01}
+_RS = re.compile(r"(?:Rs\.?|INR|₹)\s?(\d[\d,]*(?:\.\d+)?)\s*(lakh crore|crore|cr|billion|bn|million|mn|lakh)\b", re.IGNORECASE)
+_CR = re.compile(r"(\d[\d,]*(?:\.\d+)?)\s*(lakh crore|crore|cr)\b", re.IGNORECASE)
+_USD = re.compile(r"(?:\$|US\$|USD)\s?(\d[\d,]*(?:\.\d+)?)\s*(billion|bn|million|mn)\b", re.IGNORECASE)
+
+
+def amount_crore(text):
+    """Biggest money amount in the headline, in rupees crore (None if none found). USD converted at ~Rs 85."""
+    vals = []
+    for rx in (_RS, _CR):
+        for m in rx.finditer(text):
+            vals.append(float(m.group(1).replace(",", "")) * _UNIT[m.group(2).lower()])
+    for m in _USD.finditer(text):
+        vals.append(float(m.group(1).replace(",", "")) * (8500.0 if m.group(2).lower() in ("billion", "bn") else 8.5))
+    return max(vals) if vals else None
+
+
+def order_stage(head):
+    h = head.lower()
+    if re.search(r"in talks|likely to|set to|expected to|front-?runner|may bag|eyes|poised", h):
+        return "In talks / likely"
+    if re.search(r"\bl1\b|lowest bidder|preferred bidder|shortlisted|letter of intent|\bloi\b", h):
+        return "Lowest bidder / selected"
+    if re.search(r"tender|invites? bids|\bbids?\b|rfp|auction", h):
+        return "Tender / bidding"
+    return "Order won / received"
+
+
+def order_check(head, matchers, cfg):
+    """Return a dict if the headline is a big Indian order/tender or a big government budget, else None."""
+    oc = cfg.get("orders", {})
+    in_names, in_syms, broker_names = matchers[9], matchers[10], matchers[11]
+    amt = amount_crore(head)
+    if amt is None or ORDER_EXCL.search(head):
+        return None
+    text = broker_names.sub(" ", head)
+    name = None
+    if in_names:
+        m = in_names.search(text)
+        name = m.group(0) if m else None
+    sym = None
+    if in_syms:
+        ms = in_syms.search(text)
+        sym = ms.group(0) if ms else None
+    if not sym and re.search(r"\bHAL\b", text) and not re.search(r"Halliburton|Holland America|NYSE", text):
+        sym = "HAL"
+    listed = bool(name) or bool(sym)
+    if not name and sym:
+        name = sym
+    rupee = bool(_RS.search(head) or _CR.search(head))
+    if ORDER_WORDS.search(head) and amt >= oc.get("min_candidate_crore", 20) and (listed or rupee) and not (
+            HARD_FOREIGN.search(head) and not rupee):
+        if not listed and not rupee:
+            return None
+        return {"priority": "ORDER", "company": name, "amount": amt, "stage": order_stage(head),
+                "symbol": SYMBOL_MAP.get(name.lower(), name if name == sym else None) if name else None}
+    if (GOV_WORDS.search(head) and GOV_BODY.search(head) and not BUDGET_EXCL.search(head)
+            and rupee and amt >= oc.get("min_budget_crore", 1000) and not listed):
+        return {"priority": "BUDGET", "company": None, "amount": amt, "stage": None, "symbol": None}
+    return None
+
+
+_REV_CACHE = {}
+
+
+def last_fy_revenue(symbol):
+    """(revenue in Rs crore, 'Mar 2026') from screener.in, or (None, None). Never raises."""
+    if not symbol:
+        return None, None
+    if symbol in _REV_CACHE:
+        return _REV_CACHE[symbol]
+    out = (None, None)
+    try:
+        for suffix in ("/consolidated/", "/"):
+            r = requests.get("https://www.screener.in/company/%s%s" % (symbol, suffix), headers=UA, timeout=15)
+            if r.status_code != 200:
+                continue
+            t = r.text
+            i = t.find('id="profit-loss"')
+            seg = t[i:i + 30000] if i >= 0 else ""
+            heads = re.findall(r"<th[^>]*>\s*([A-Z][a-z]{2} \d{4})\s*</th>", seg)
+            j = seg.find("Sales")
+            if not heads or j < 0:
+                continue
+            row = seg[j:seg.find("</tr>", j)]
+            cells = [c.strip().replace(",", "") for c in re.findall(r"<td[^>]*>\s*([^<]*?)\s*</td>", row)]
+            cells = [c for c in cells if c]
+            if len(cells) >= len(heads):
+                v = cells[len(heads) - 1]
+                if re.fullmatch(r"\d+(?:\.\d+)?", v):
+                    out = (float(v), heads[-1])
+                    break
+    except Exception:
+        pass
+    _REV_CACHE[symbol] = out
+    time.sleep(1.0)
+    return out
 
 
 def story_key(head, company, broker):
@@ -314,8 +434,9 @@ def format_message(a):
     lines = [
         "%s <b>%s</b>" % (EMOJI[a["priority"]], a["priority"]),
         "<b>%s</b>" % html.escape(a["headline"]),
-        "Brokerage: %s" % html.escape(a["brokerage"] or "n/a"),
+        *([] if a.get("order") else ["Brokerage: %s" % html.escape(a["brokerage"] or "n/a")]),
         "Company: %s" % html.escape(a["company"] or "not identified"),
+        *[html.escape(x) for x in a.get("extra", [])],
         "Source: %s" % html.escape(a["source"]),
         '<a href="%s">Read article</a>' % html.escape(a["link"], quote=True),
     ]
@@ -370,6 +491,8 @@ def main():
     chats = {"URGENT": os.environ.get("TELEGRAM_CHAT_ID_URGENT"),
              "HIGH": os.environ.get("TELEGRAM_CHAT_ID_HIGH") or os.environ.get("TELEGRAM_CHAT_ID_OTHER"),
              "MEDIUM": os.environ.get("TELEGRAM_CHAT_ID_OTHER"),
+             "ORDER": os.environ.get("TELEGRAM_CHAT_ID_ORDERS"),
+             "BUDGET": os.environ.get("TELEGRAM_CHAT_ID_ORDERS"),
              "LOW": os.environ.get("TELEGRAM_CHAT_ID_OTHER")}
     if not dry and not (token and all(chats.values())):
         sys.exit("Missing TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID_URGENT / TELEGRAM_CHAT_ID_OTHER")
@@ -389,12 +512,22 @@ def main():
             lkey = link_key(link)
             if key in state or key in seen_now or lkey in state or lkey in seen_now:
                 continue
-            res = classify(title, matchers, trusted, split_source(title)[1])
-            if not res or res[0] not in st.get("send_priorities", ["URGENT", "HIGH", "MEDIUM", "LOW"]):
-                continue
             head, src = split_source(title)
+            oc = order_check(head, matchers, cfg)
+            if oc:
+                res = (oc["priority"], None, oc["company"])
+            else:
+                res = classify(title, matchers, trusted, src)
+                if not res or res[0] not in st.get("send_priorities", ["URGENT", "HIGH", "MEDIUM", "LOW"]):
+                    continue
             priority, broker, company = res
-            fkey = story_key(head, company, broker)
+            if oc and oc["priority"] == "ORDER":  # same company + same day = same order story (different publishers, USD vs Rs)
+                fkey = "f" + hashlib.sha1(("order|%s|%s" % ((company or "").lower() or "%d" % int(oc["amount"]),
+                                                             time.strftime("%Y%m%d", time.gmtime()))).encode()).hexdigest()[:16]
+            elif oc:  # budget: same rupee figure = same story
+                fkey = "f" + hashlib.sha1(("budget|%d" % int(oc["amount"])).encode()).hexdigest()[:16]
+            else:
+                fkey = story_key(head, company, broker)
             if fkey and (fkey in state or fkey in seen_now):
                 continue
             seen_now.add(key)
@@ -403,15 +536,18 @@ def main():
                 seen_now.add(fkey)
             found.append({"google": not trusted, "key": key, "lkey": lkey, "fkey": fkey, "priority": priority, "headline": head, "brokerage": broker,
                           "company": company, "source": src or name.replace("Google News: ", "Google News ("),
-                          "link": link})
+                          "link": link, "order": oc})
 
-    order = {"URGENT": 0, "HIGH": 1, "MEDIUM": 2, "LOW": 3}
+    order = {"URGENT": 0, "ORDER": 1, "BUDGET": 1, "HIGH": 2, "MEDIUM": 3, "LOW": 4}
     found.sort(key=lambda a: order[a["priority"]])
     print("New relevant headlines: %d" % len(found))
 
     sent = 0
     lookups = 0
+    rev_lookups = 0
     for a in found:
+        if not dry and not chats.get(a["priority"]):
+            continue  # no chat configured for this type yet (e.g. Orders group not set up): wait, don't mark as seen
         if sent >= st["max_alerts_per_run"]:
             print("Alert cap reached; the rest will be sent next run.")
             break
@@ -427,9 +563,40 @@ def main():
                     if a.get("fkey"):
                         state[a["fkey"]] = int(time.time())
                 continue
+        if a.get("order"):
+            o = a["order"]
+            extra = []
+            if a["priority"] == "BUDGET":
+                extra.append("Budget size: Rs %s crore" % format(int(o["amount"]), ","))
+            else:
+                extra.append("Type: %s" % o["stage"])
+                rev, fy = (last_fy_revenue(o["symbol"]) if rev_lookups < 25 else (None, None))
+                rev_lookups += 1
+                fb = cfg.get("orders", {}).get("fallback_min_crore", 500)
+                if rev:
+                    pct = o["amount"] / rev * 100
+                    if pct < 5:
+                        print("  [SKIP order below 5%% of revenue: %.1f%%] %s" % (pct, a["headline"][:80]))
+                        if not dry:
+                            state[a["key"]] = state[a["lkey"]] = int(time.time())
+                            if a.get("fkey"):
+                                state[a["fkey"]] = int(time.time())
+                        continue
+                    extra.append("Order size: Rs %s crore (about %.1f%% of %s revenue, Rs %s crore)" % (
+                        format(int(o["amount"]), ","), pct, fy, format(int(rev), ",")))
+                else:
+                    if o["amount"] < fb:
+                        print("  [SKIP order below Rs %d crore, revenue unknown] %s" % (fb, a["headline"][:80]))
+                        if not dry:
+                            state[a["key"]] = state[a["lkey"]] = int(time.time())
+                            if a.get("fkey"):
+                                state[a["fkey"]] = int(time.time())
+                        continue
+                    extra.append("Order size: Rs %s crore (revenue not checked)" % format(int(o["amount"]), ","))
+            a["extra"] = extra
         if dry:
-            print("\n[%s] %s\n   broker=%s company=%s source=%s\n   %s" % (
-                a["priority"], a["headline"], a["brokerage"], a["company"], a["source"], a["link"]))
+            print("\n[%s] %s\n   %s\n   broker=%s company=%s source=%s\n   %s" % (
+                a["priority"], a["headline"], " | ".join(a.get("extra", [])), a["brokerage"], a["company"], a["source"], a["link"]))
         else:
             try:
                 send_telegram(token, chats[a["priority"]], format_message(a))
