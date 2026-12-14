@@ -83,28 +83,10 @@ recommendation_keywords:
 # exclude: skip headlines containing these words (removes look-alikes like Halliburton).
 # search: optional custom Google News query for that stock.
 priority_stocks:
-  - name: Unimech Aerospace
-    aliases: ["Unimech Aerospace", "Unimech"]
-  - name: Fortis Healthcare
-    aliases: ["Fortis Healthcare", "Fortis Health", "Fortis"]
-    exclude: ["Fortis Inc", "Fortis Bank", "TSX", "Fortis Brasil"]
-  - name: HAL
-    aliases: ["HAL", "Hindustan Aeronautics"]
-    case_sensitive: true
-    search: '"Hindustan Aeronautics" OR "HAL share" OR "HAL shares"'
-    exclude: ["Halliburton", "Holland America", "NYSE", "ASX", "HALO", "Dec 2026", "put", "call option", "Cruise"]
-  - name: MobiKwik
-    aliases: ["MobiKwik", "One MobiKwik"]
+  - name: APL Apollo
+    aliases: ["APL Apollo", "APL Apollo Tubes"]
   - name: Moneyview
     aliases: ["Moneyview", "Money View"]
-  - name: PB Fintech
-    aliases: ["PB Fintech", "PolicyBazaar", "Policy Bazaar"]
-  - name: SWREL
-    aliases: ["SWREL", "Sterling and Wilson", "Sterling & Wilson"]
-  - name: Lord's Mark Industries
-    aliases: ["Lord's Mark", "Lords Mark"]
-  - name: Foodlink F&B
-    aliases: ["Foodlink"]
 
 # MEDIUM: defence-sector news (any headline containing one of these)
 defence_keywords:
@@ -200,12 +182,7 @@ india_keywords:
 # ---- HIGH priority: major news on these stocks, from trusted publishers only ----
 # Sent to the URGENT chat with a star. A headline must name the stock AND contain a
 # major_keyword AND come from an Indian news feed above or a trusted_source below.
-watch_stocks:
-  - name: Tata Steel
-    aliases: ["Tata Steel"]
-    exclude: ["Tata Steel Mining", "Tata Steel Long", "Tata Steel Chess", "Tata Steel Marathon"]
-  - name: APL Apollo
-    aliases: ["APL Apollo", "APL Apollo Tubes"]
+watch_stocks: []
 
 major_keywords:
   - results
