@@ -303,11 +303,11 @@ indian_stock_aliases:
   - Lodha
 
 # ---- Orders group: big orders / tenders / government budgets (Indian companies only) ----
-# An order goes to the ORDERS group when it is above 5% of the company's last financial-year revenue
+# An order goes to the ORDERS group when it is under max_age_minutes old and above 5% of the company's last financial-year revenue
 # (revenue looked up from screener.in). If revenue can't be found, it needs to be at least fallback_min_crore.
 orders:
-  max_age_trading_hours: 24   # order news older than this (weekdays only; Sat/Sun don't count) is dropped
-  search_window: 4d           # how far back the order searches look (covers a Friday-evening-to-Monday gap)
+  max_age_minutes: 60        # orders must be under this many real minutes old (original publish date; refreshed pages don't count)
+  search_window: 3h          # how far back the order searches look (Google News; exact age is then checked per article)
   min_candidate_crore: 20     # ignore anything smaller before even checking revenue
   fallback_min_crore: 500     # minimum order size when revenue is unknown
   min_budget_crore: 1000      # government budgets / schemes smaller than this are ignored

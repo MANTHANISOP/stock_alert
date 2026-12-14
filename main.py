@@ -11,6 +11,7 @@ import calendar
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -241,6 +242,33 @@ def first_seen_age_hours(company, headline, amount, cfg):
         return None
 
 
+def order_max_hours(cfg):
+    """Orders must be this fresh (real clock hours, weekends NOT excluded). Default 60 minutes."""
+    return cfg.get("orders", {}).get("max_age_minutes", 60) / 60.0
+
+
+def order_subject(company, head):
+    """Who the order is for: the known company, else the first capitalised words of the headline."""
+    if company:
+        return company.lower()
+    caps = [w for w in re.findall(r"\b[A-Z][A-Za-z&]{2,}\b", head) if w.lower() not in HEAD_WORDS]
+    return " ".join(w.lower() for w in caps[:2])
+
+
+def order_story_keys(company, head, amount):
+    """Keys that identify 'this company + roughly this order size'. Returns (keys_to_check, key_to_store).
+    Neighbouring size buckets (about +/-30%) are checked too, so 'Rs 2,000-2,500 crore' and 'Rs 2,500 crore'
+    or a rounded USD figure count as the same order. No date in the key: the same order never repeats."""
+    subj = order_subject(company, head) or "unknown"
+    b = int(round(math.log(max(amount, 1.0)) / math.log(1.3)))
+    mk = lambda i: "o" + hashlib.sha1(("order|%s|%d" % (subj, i)).encode()).hexdigest()[:16]
+    return [mk(b - 1), mk(b), mk(b + 1)], mk(b)
+
+
+def recently_seen(state, key, days):
+    return key in state and state[key] > time.time() - days * 86400
+
+
 def dedupe_key(title):
     head, _ = split_source(title)
     norm = re.sub(r"[^a-z0-9]+", " ", head.lower()).strip()
@@ -420,7 +448,7 @@ def parse_date(text):
     return dt.timestamp()
 
 
-def real_article_info(link):
+def real_article_info(link, published_only=False):
     """For a Google News link: returns (direct_article_url, newest_date_epoch).
     Either may be None. Never raises: if anything fails we simply don't filter."""
     try:
@@ -436,6 +464,14 @@ def real_article_info(link):
     except Exception:
         return url, None
     best = None
+    if published_only:  # orders: a page refreshed/edited today must NOT look new; use the original publish date
+        for pat in DATE_PATTERNS:
+            if "published" not in pat.lower():
+                continue
+            for m in re.finditer(pat, page):
+                ts = parse_date(m.group(1))
+                if ts and ts < time.time() + 86400:
+                    return url, ts  # first publish date found on the page = the article's own
     for pat in DATE_PATTERNS:
         for m in re.finditer(pat, page):
             ts = parse_date(m.group(1))
@@ -470,6 +506,8 @@ def format_message(a):
         *([] if a.get("order") else ["Brokerage: %s" % html.escape(a["brokerage"] or "n/a")]),
         "Company: %s" % html.escape(a["company"] or "not identified"),
         *[html.escape(x) for x in a.get("extra", [])],
+        *(["Reported: %s" % ("just now" if a["age_h"] < 0.02 else "%d min ago" % round(a["age_h"] * 60))]
+          if a.get("order") and a.get("age_h") is not None else []),
         "Source: %s" % html.escape(a["source"]),
         '<a href="%s">Read article</a>' % html.escape(a["link"], quote=True),
     ]
@@ -517,6 +555,7 @@ def main():
     cfg = load_config()
     st = cfg["settings"]
     matchers = build_matchers(cfg)
+    order_max_h = order_max_hours(cfg)
     state_path = os.path.join(HERE, st["state_file"])
     state = load_state(state_path)
 
@@ -542,7 +581,7 @@ def main():
             if not title or not link:
                 continue
             age_h = entry_age_hours(e)
-            if trading_hours(age_h) > max(st["max_age_hours"], cfg.get("orders", {}).get("max_age_trading_hours", 24)):
+            if trading_hours(age_h) > st["max_age_hours"]:
                 continue
             key = dedupe_key(title)
             lkey = link_key(link)
@@ -550,25 +589,26 @@ def main():
                 continue
             head, src = split_source(title)
             oc = order_check(head, matchers, cfg)
-            if oc and trading_hours(age_h) > cfg.get("orders", {}).get("max_age_trading_hours", 24):
-                continue
+            if oc and age_h > order_max_h:
+                continue  # orders must be brand new (default: under 60 minutes old)
             if oc:
                 res = (oc["priority"], None, oc["company"])
             else:
-                if trading_hours(age_h) > st["max_age_hours"]:
-                    continue
                 res = classify(title, matchers, trusted, src)
                 if not res or res[0] not in st.get("send_priorities", ["URGENT", "HIGH", "MEDIUM", "LOW"]):
                     continue
             priority, broker, company = res
-            if oc and oc["priority"] == "ORDER":  # same company + same day = same order story (different publishers, USD vs Rs)
-                fkey = "f" + hashlib.sha1(("order|%s|%s" % ((company or "").lower() or "%d" % int(oc["amount"]),
-                                                             time.strftime("%Y%m%d", time.gmtime()))).encode()).hexdigest()[:16]
+            fchecks = []
+            if oc and oc["priority"] == "ORDER":  # same company + similar size = same order story, whoever words it
+                fchecks, fkey = order_story_keys(company, head, oc["amount"])
             elif oc:  # budget: same rupee figure = same story
                 fkey = "f" + hashlib.sha1(("budget|%d" % int(oc["amount"])).encode()).hexdigest()[:16]
             else:
                 fkey = story_key(head, company, broker)
-            if fkey and (fkey in state or fkey in seen_now):
+            if fchecks:
+                if any(recently_seen(state, k, 14) or k in seen_now for k in fchecks):
+                    continue
+            elif fkey and (fkey in state or fkey in seen_now):
                 continue
             seen_now.add(key)
             seen_now.add(lkey)
@@ -576,7 +616,7 @@ def main():
                 seen_now.add(fkey)
             found.append({"google": not trusted, "key": key, "lkey": lkey, "fkey": fkey, "priority": priority, "headline": head, "brokerage": broker,
                           "company": company, "source": src or name.replace("Google News: ", "Google News ("),
-                          "link": link, "order": oc})
+                          "link": link, "order": oc, "age_h": age_h})
 
     order = {"URGENT": 0, "ORDER": 1, "BUDGET": 1, "HIGH": 2, "MEDIUM": 3, "LOW": 4}
     found.sort(key=lambda a: order[a["priority"]])
@@ -593,12 +633,14 @@ def main():
             break
         if a.get("google") and lookups < 40:
             lookups += 1
-            url, ts = real_article_info(a["link"])
+            url, ts = real_article_info(a["link"], published_only=bool(a.get("order")))
             if url:
                 a["link"] = url  # send the direct article link instead of the Google redirect
-            if ts and (trading_hours((time.time() - ts) / 3600) > cfg.get("orders", {}).get("max_age_trading_hours", 24)
+            if ts:
+                a["age_h"] = (time.time() - ts) / 3600
+            if ts and ((time.time() - ts) / 3600 > order_max_h
                        if a.get("order") else (time.time() - ts) / 3600 > st["max_age_hours"]):
-                print("  [SKIP old article, %.0f days] %s" % ((time.time() - ts) / 86400, a["headline"][:80]))
+                print("  [SKIP old article, %.1f h] %s" % ((time.time() - ts) / 3600, a["headline"][:80]))
                 if not dry:
                     state[a["key"]] = state[a["lkey"]] = int(time.time())
                     if a.get("fkey"):
@@ -608,8 +650,7 @@ def main():
             o = a["order"]
             extra = []
             fs = first_seen_age_hours(o["company"], a["headline"], o["amount"], cfg)
-            limit = cfg.get("orders", {}).get("max_age_trading_hours", 24)
-            if fs is not None and trading_hours(fs) > limit:
+            if fs is not None and fs > order_max_h:
                 print("  [SKIP old order story, first reported %.0f h ago] %s" % (fs, a["headline"][:80]))
                 if not dry:
                     state[a["key"]] = state[a["lkey"]] = int(time.time())
