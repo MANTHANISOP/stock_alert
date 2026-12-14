@@ -494,7 +494,7 @@ def main():
              "ORDER": os.environ.get("TELEGRAM_CHAT_ID_ORDERS"),
              "BUDGET": os.environ.get("TELEGRAM_CHAT_ID_ORDERS"),
              "LOW": os.environ.get("TELEGRAM_CHAT_ID_OTHER")}
-    if not dry and not (token and all(chats.values())):
+    if not dry and not (token and all(chats[k] for k in ("URGENT", "HIGH", "MEDIUM"))):
         sys.exit("Missing TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID_URGENT / TELEGRAM_CHAT_ID_OTHER")
 
     found, seen_now = [], set()
