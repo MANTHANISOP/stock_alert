@@ -21,6 +21,7 @@ from urllib.parse import quote_plus
 import feedparser
 import requests
 import yaml
+from selectolax.parser import HTMLParser
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = {
@@ -224,22 +225,30 @@ def trading_hours(age_hours):
 
 
 def first_seen_age_hours(company, headline, amount, cfg):
-    """Hours since the EARLIEST report of this order that Google News knows about (None if unknown).
+    return first_seen_info(company, headline, amount, cfg)[0]
+
+
+def first_seen_info(company, headline, amount, cfg):
+    """(hours since the EARLIEST report of this order that Google News knows about or None, list of those reports).
     Catches old stories that sites re-publish with a fresh date."""
     try:
         pre = re.split(r"\b(?:bags?|wins?|secures?|receives?|emerges?|declared|lands?|gets?|awarded|in talks|likely|set to|L1)\b|[₹$]|\bRs\b|\bINR\b", headline, 1, flags=re.I)[0]
         subject = company or " ".join(re.findall(r"[A-Za-z&]+", pre)[:4]) or " ".join(re.findall(r"[A-Za-z&]+", headline)[:3])
         q = '"%s" (order OR bidder OR L1 OR contract OR awarded OR tender)' % subject
         entries = feedparser.parse(requests.get(google_news_url(q, cfg, "10d"), headers=UA, timeout=20).content).entries
-        ages = []
+        ages, reports = [], []
         for e in entries:
             t = e.get("published_parsed")
-            amt = amount_crore(html.unescape(e.get("title", "")))
+            title = html.unescape(e.get("title", ""))
+            amt = amount_crore(title)
             if t and amt and abs(amt - amount) / amount < 0.2:
-                ages.append((time.time() - calendar.timegm(t)) / 3600)
-        return max(ages) if ages else None
+                h = (time.time() - calendar.timegm(t)) / 3600
+                ages.append(h)
+                reports.append((h, title))
+        reports.sort(reverse=True)  # oldest first
+        return (max(ages) if ages else None), reports
     except Exception:
-        return None
+        return None, []
 
 
 def order_max_hours(cfg):
@@ -281,6 +290,19 @@ ORDER_WORDS = re.compile(
     r"\b(orders?|contracts?|bags|bagged|wins?|won|secures?|secured|awarded|awards?|bids?|bidders?|L1|"
     r"letters? of (?:intent|award|acceptance)|LoI|LoA|tenders?|in talks|likely to|set to (?:win|bag|get)|"
     r"front-?runner|shortlisted|preferred bidder|deal)\b", re.IGNORECASE)
+# Step 1 of the double check. A real "new order" headline needs an ACTION (bags/wins/L1/LoA/signs/tender...),
+# not just the noun "order". Analysis, questions and order-book pieces are rejected outright.
+ORDER_ACTION = re.compile(
+    r"\b(bags?|bagged|wins?|won|secures?|secured|awarded|awards?|receives?|received|lands?|landed|clinch(?:es|ed)?|"
+    r"signs?|signed|inks?|inked|emerges?|declared|L1|lowest[- ]bidders?|preferred bidder|shortlisted|"
+    r"letters? of (?:intent|award|acceptance)|LoI|LoA|work order|in talks|likely to|set to (?:win|bag|get)|"
+    r"front-?runner|tenders?|invites? bids?|bids? invited|"
+    r"orders? (?:worth|valued|of|for)|contracts? (?:worth|valued|of|for))\b", re.IGNORECASE)
+NOT_NEWS = re.compile(
+    r"\?|^(?:can|could|will|would|is|are|does|do|how|why|what|should|which)\b|"
+    r"\border[- ]?books?\b|\bbacklog\b|\border (?:pipeline|inflow|visibility)\b|\bstocks? to (?:watch|buy)\b|"
+    r"\btarget price\b|\bbuy or sell\b|\bshould you\b|\bexplained\b|\banalysis\b|\bwhat (?:it|this) means\b|"
+    r"\bdrive (?:future )?growth\b|\bkey takeaways?\b", re.IGNORECASE)
 GOV_WORDS = re.compile(r"\b(budget|outlay|allocat\w+|sanction\w*|approves?|approved|cabinet|scheme|mission|package|"
                        r"to invest|capex|programme|program)\b", re.IGNORECASE)
 GOV_BODY = re.compile(r"\b(Centre|Union|Cabinet|government|govt|ministry|Modi|Sitharaman|Railways|NHAI|"
@@ -321,7 +343,7 @@ def order_check(head, matchers, cfg):
     oc = cfg.get("orders", {})
     in_names, in_syms, broker_names = matchers[9], matchers[10], matchers[11]
     amt = amount_crore(head)
-    if amt is None or ORDER_EXCL.search(head):
+    if amt is None or ORDER_EXCL.search(head) or NOT_NEWS.search(head):
         return None
     text = broker_names.sub(" ", head)
     name = None
@@ -338,7 +360,7 @@ def order_check(head, matchers, cfg):
     if not name and sym:
         name = sym
     rupee = bool(_RS.search(head) or _CR.search(head))
-    if ORDER_WORDS.search(head) and amt >= oc.get("min_candidate_crore", 20) and (listed or rupee) and not (
+    if ORDER_ACTION.search(head) and amt >= oc.get("min_candidate_crore", 20) and (listed or rupee) and not (
             HARD_FOREIGN.search(head) and not rupee):
         if not listed and not rupee:
             return None
@@ -348,6 +370,37 @@ def order_check(head, matchers, cfg):
             and rupee and amt >= oc.get("min_budget_crore", 1000) and not listed):
         return {"priority": "BUDGET", "company": None, "amount": amt, "stage": None, "symbol": None}
     return None
+
+
+def verify_order(a, reports, cfg):
+    """Step 2 of the double check, no API key needed. Returns (ok, reason).
+    (1) First report? If Google News shows the same order reported clearly EARLIER than this article, skip it.
+    (2) Does the article text itself announce the order? Every sentence that carries the headline's money figure is
+        read: at least one must contain an action (bags/wins/L1/LoA/signs...) and none may be an order-book/backlog
+        sentence. If the page can't be read (paywall/blocked), the headline rules alone decide."""
+    oc = cfg.get("orders", {})
+    grace_h = oc.get("first_report_grace_minutes", 30) / 60.0
+    mine = a.get("age_h", 0)
+    for h, t in reports:  # oldest first
+        if h - mine > grace_h:
+            return False, "same order already reported %d min earlier: %s" % (round((h - mine) * 60), t[:70])
+    try:
+        r = requests.get(a["link"], headers=UA, timeout=15)
+        r.raise_for_status()
+        tree = HTMLParser(r.text)
+        for bad in tree.css("script, style, nav, footer, header, aside"):
+            bad.decompose()
+        text = tree.body.text(separator=" ") if tree.body else ""
+        figs = [m.group(1) for rx in (_RS, _CR) for m in rx.finditer(a["headline"])]
+        if text and figs:
+            sents = [x for x in re.split(r"(?<=[.!?])\s+|\n+", re.sub(r"[ \t]+", " ", text)) if any(f in x for f in figs)]
+            if sents:
+                good = [x for x in sents if ORDER_ACTION.search(x) and not re.search(r"order[- ]?book|backlog", x, re.I)]
+                if not good:
+                    return False, "article only mentions the amount as order book / analysis, not a new order"
+    except Exception as e:
+        print("  [info] article text check skipped (%s)" % e)
+    return True, ""
 
 
 _REV_CACHE = {}
@@ -649,7 +702,7 @@ def main():
         if a.get("order"):
             o = a["order"]
             extra = []
-            fs = first_seen_age_hours(o["company"], a["headline"], o["amount"], cfg)
+            fs, reports = first_seen_info(o["company"], a["headline"], o["amount"], cfg)
             if fs is not None and fs > order_max_h:
                 print("  [SKIP old order story, first reported %.0f h ago] %s" % (fs, a["headline"][:80]))
                 if not dry:
@@ -684,6 +737,16 @@ def main():
                                 state[a["fkey"]] = int(time.time())
                         continue
                     extra.append("Order size: Rs %s crore (revenue not checked)" % format(int(o["amount"]), ","))
+            if cfg.get("orders", {}).get("verify_check", True):
+                ok, why = verify_order(a, reports, cfg)
+                if not ok:
+                    print("  [SKIP verify check - %s] %s" % (why, a["headline"][:80]))
+                    if not dry:
+                        state[a["key"]] = state[a["lkey"]] = int(time.time())
+                        if a.get("fkey"):
+                            state[a["fkey"]] = int(time.time())
+                    continue
+                extra.append("Check: announcement + first report \u2705")
             a["extra"] = extra
         if dry:
             print("\n[%s] %s\n   %s\n   broker=%s company=%s source=%s\n   %s" % (

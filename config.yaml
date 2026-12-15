@@ -308,6 +308,8 @@ indian_stock_aliases:
 orders:
   max_age_minutes: 60        # orders must be under this many real minutes old (original publish date; refreshed pages don't count)
   search_window: 3h          # how far back the order searches look (Google News; exact age is then checked per article)
+  verify_check: true          # 2nd check (no API key needed): article text must announce the order + it must be the first report
+  first_report_grace_minutes: 30   # skip if the same order was reported more than this many minutes earlier
   min_candidate_crore: 20     # ignore anything smaller before even checking revenue
   fallback_min_crore: 500     # minimum order size when revenue is unknown
   min_budget_crore: 1000      # government budgets / schemes smaller than this are ignored
