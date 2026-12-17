@@ -330,3 +330,23 @@ orders:
     - Union Budget allocation crore sector
     - Indian Railways order crore tender
     - defence ministry contract crore order
+
+# ---- Daily 9 pm messages. Both go to the DAILY group (secret TELEGRAM_CHAT_ID_DAILY). ----
+# 1) Broker consensus:
+# Lists stocks where 2+ brokerages gave the same verdict (Buy / Sell / Hold) in the last 10 days, most brokers first.
+digest:
+  enabled: true
+  time_ist: "21:00"          # sent by the first bot run at/after this time (IST). Runs every 5 min, so it arrives within a few minutes.
+  window_minutes: 30         # if the bot is delayed, still send it up to this long after time_ist
+  lookback_days: 10
+  min_brokers: 2             # a stock needs at least this many brokers with the same verdict
+  max_stocks: 25             # rows in the message
+
+# 2) Big orders: orders reported in the last 5 days that are above 50% of the company's last financial-year revenue.
+orders_digest:
+  enabled: true
+  time_ist: "21:00"
+  window_minutes: 30
+  lookback_days: 5
+  min_pct_of_revenue: 50
+  max_rows: 25

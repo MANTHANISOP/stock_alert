@@ -703,6 +703,278 @@ def send_telegram(token, chat_id, text):
         return
 
 
+# ---------- daily broker-consensus digest (9 pm IST) ----------
+
+_SELL_RX = re.compile(r"\b(sell(?!-?off)|reduce|underperform|underweight)\b", re.I)
+_HOLD_RX = re.compile(r"\b(hold|neutral|equal[- ]?weight|market[- ]?perform|in-?line)\b", re.I)
+_BUY_RX = re.compile(r"\b(buy(?!-?(?:back|out))|accumulate|outperform|overweight|top pick)\b", re.I)
+_UP_RX = re.compile(r"\bupgrade[sd]?\b", re.I)
+_DOWN_RX = re.compile(r"\bdowngrade[sd]?\b", re.I)
+_SUFFIX_RX = re.compile(r"\b(limited|ltd\.?|india)\b\.?\s*$", re.I)
+
+
+def rating_of(text):
+    """(class, label) for a headline: class is BUY / SELL / HOLD (the verdict), label is the wording used.
+    Returns None when there is no rating or the headline mixes verdicts (e.g. a Buy and a Sell in one line)."""
+    found = {}
+    for cls, rx in (("SELL", _SELL_RX), ("HOLD", _HOLD_RX), ("BUY", _BUY_RX)):
+        m = rx.search(text)
+        if m:
+            found[cls] = m.group(1).capitalize()
+    up, down = _UP_RX.search(text), _DOWN_RX.search(text)
+    if not found:
+        if up and not down:
+            return "BUY", "Upgrade"
+        if down and not up:
+            return "SELL", "Downgrade"
+        return None
+    if len(found) > 1:
+        return None
+    cls, label = next(iter(found.items()))
+    if up and cls == "BUY":
+        label += " (upgrade)"
+    if down and cls != "BUY":
+        label += " (downgrade)"
+    return cls, label
+
+
+def extract_broker_calls(title, matchers):
+    """Broker calls inside one headline: list of (broker, stock_key, stock_display, class, label). Only NSE/BSE-listed stocks."""
+    stocks, brokers, in_names, in_syms, broker_names = matchers[0], matchers[2], matchers[9], matchers[10], matchers[11]
+    body = split_source(title)[0]
+    found_brokers = [b for b, p in brokers if p.search(body)]
+    if not found_brokers or HARD_FOREIGN.search(body):
+        return []
+    rt = rating_of(broker_names.sub(" ", body))
+    if not rt:
+        return []
+    text = broker_names.sub(" ", body)
+    name = next((n for n, pats, ex in stocks if any(p.search(body) for p in pats) and not any(x.search(body) for x in ex)), None)
+    if not name and in_names:
+        m = in_names.search(text)
+        name = m.group(0) if m else None
+    if not name and in_syms:
+        m = in_syms.search(text)
+        name = m.group(0) if m else None
+    if not name:
+        return []
+    key = (SYMBOL_MAP.get(name.lower()) or _SUFFIX_RX.sub("", name.strip().lower())).lower()
+    display = _SUFFIX_RX.sub("", name.strip()).upper()
+    return [(b, key, display, rt[0], rt[1]) for b in found_brokers]
+
+
+def aggregate_calls(items, min_brokers=2):
+    """items: [(title, epoch, matchers)]. Each broker counts once per stock (its latest call). Returns ranked list of
+    dicts {stock, cls, brokers:[(broker,label)], latest}. Only stocks where >= min_brokers share the same verdict."""
+    latest = {}  # (stock_key, broker) -> (epoch, cls, label, display)
+    for title, ts, matchers in items:
+        for broker, key, display, cls, label in extract_broker_calls(title, matchers):
+            if (key, broker) not in latest or ts > latest[(key, broker)][0]:
+                latest[(key, broker)] = (ts, cls, label, display)
+    groups = {}
+    for (key, broker), (ts, cls, label, display) in latest.items():
+        g = groups.setdefault((key, cls), {"stock": display, "cls": cls, "brokers": [], "latest": 0})
+        g["brokers"].append((broker, label, ts))
+        g["latest"] = max(g["latest"], ts)
+    ranked = [g for g in groups.values() if len(g["brokers"]) >= min_brokers]
+    ranked.sort(key=lambda g: (-len(g["brokers"]), -g["latest"], g["stock"]))
+    return ranked
+
+
+def format_digest(ranked, cfg):
+    dc = cfg.get("digest", {})
+    days = dc.get("lookback_days", 10)
+    stars = "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f"
+    tag = {"BUY": "\U0001f7e2", "SELL": "\U0001f534", "HOLD": "\U0001f7e1"}
+    lines = [stars + " <b>BROKER CONSENSUS - LAST %d DAYS</b> " % days + stars, ""]
+    if not ranked:
+        lines.append("No stock got the same rating from 2 or more brokerages in the last %d days." % days)
+    for i, g in enumerate(ranked[:dc.get("max_stocks", 25)], 1):
+        brokers = ", ".join("%s (%s)" % (html.escape(b), html.escape(l)) for b, l, _ in sorted(g["brokers"], key=lambda x: -x[2]))
+        lines.append("%d) %s <b>%s</b> - %s <i>[%d brokers]</i>" % (i, tag[g["cls"]], html.escape(g["stock"]), brokers, len(g["brokers"])))
+    lines += ["", stars]
+    text = "\n".join(lines)
+    while len(text) > 4000 and len(lines) > 4:  # Telegram limit is 4096 characters
+        lines.pop(-3)
+        text = "\n".join(lines)
+    return text
+
+
+def build_digest(cfg, matchers):
+    """Searches Google News for each brokerage over the last N days (no stored history needed) and builds the message."""
+    from concurrent.futures import ThreadPoolExecutor
+    dc = cfg.get("digest", {})
+    days = dc.get("lookback_days", 10)
+    window = "%dd" % days
+    groups = ['(Buy OR Overweight OR Outperform OR Accumulate)', '(Sell OR Underweight OR Underperform OR Reduce)',
+              '(Hold OR Neutral)', '(Upgrade OR Downgrade)']
+    jobs = [(b, '"%s" %s' % (b, g)) for b in cfg["brokerages"] for g in groups]
+
+    def run(job):
+        b, q = job
+        return fetch("Digest: " + b, google_news_url(q, cfg, window), None, cfg)
+
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        results = list(ex.map(run, jobs))
+    cutoff = time.time() - days * 86400
+    items, seen = [], set()
+    for entries in results:
+        for e in entries:
+            t = e.get("published_parsed")
+            title = html.unescape(e.get("title", "")).strip()
+            if not t or not title or title in seen:
+                continue
+            ts = calendar.timegm(t)
+            if ts < cutoff:
+                continue
+            seen.add(title)
+            items.append((title, ts, matchers))
+    if not items:  # every search failed (e.g. Google blocked us): don't send a misleading "nothing found"; retry next run
+        raise RuntimeError("no headlines could be fetched")
+    ranked = aggregate_calls(items, dc.get("min_brokers", 2))
+    print("Digest: %d headlines scanned, %d stocks ranked" % (len(items), len(ranked)))
+    return format_digest(ranked, cfg)
+
+
+def digest_flag(cfg, state, section="digest", prefix="digest"):
+    """Flag key if the digest is due now (IST) and not yet sent today, else None."""
+    dc = cfg.get(section, {})
+    if not dc.get("enabled", True):
+        return None
+    at = dc.get("time_ist", "21:00")
+    hh, mm = (int(x) for x in at.split(":"))
+    ist = time.gmtime(time.time() + 19800)  # IST = UTC + 5:30
+    now_min, start = ist.tm_hour * 60 + ist.tm_min, hh * 60 + mm
+    if start <= now_min < start + dc.get("window_minutes", 30):
+        flag = "%s|%s|%s" % (prefix, time.strftime("%Y%m%d", ist), at)
+        if flag not in state:
+            return flag
+    return None
+
+
+def format_orders_digest(rows, cfg):
+    dc = cfg.get("orders_digest", {})
+    days, pct = dc.get("lookback_days", 5), dc.get("min_pct_of_revenue", 50)
+    stars = "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f"
+    lines = [stars + " <b>ORDERS</b> " + stars,
+             "<i>Orders from the last %d days above %d%% of last financial-year revenue. "
+             "Ranks: newest news first / biggest %% of revenue first.</i>" % (days, pct), ""]
+    if not rows:
+        lines.append("No order above %d%% of last-year revenue in the last %d days." % (pct, days))
+    by_age = sorted(rows, key=lambda r: -r["ts"])  # rank 1 = newest news
+    by_pct = sorted(rows, key=lambda r: -r["pct"])  # rank 1 = biggest % of revenue
+    for r in by_age[:dc.get("max_rows", 25)]:
+        hrs = (time.time() - r["ts"]) / 3600
+        n = max(1, round(hrs)) if hrs < 24 else round(hrs / 24)
+        old = "%d %s ago" % (n, ("hour" if hrs < 24 else "day") + ("" if n == 1 else "s"))
+        lines.append("%d) %d) <b>%s</b> - Rs %s crore (%.0f%% of %s revenue) <i>%s</i>" % (
+            by_age.index(r) + 1, by_pct.index(r) + 1, html.escape(_SUFFIX_RX.sub("", r["company"].strip()).upper()),
+            format(int(r["amount"]), ","), r["pct"], html.escape(r["fy"]), old))
+    lines += ["", stars]
+    text = "\n".join(lines)
+    while len(text) > 4000 and len(lines) > 5:
+        lines.pop(-3)
+        text = "\n".join(lines)
+    return text
+
+
+def build_orders_digest(cfg, matchers):
+    """Orders reported in the last N days that are above X% of the company's last financial-year revenue."""
+    from concurrent.futures import ThreadPoolExecutor
+    dc = cfg.get("orders_digest", {})
+    days, min_pct = dc.get("lookback_days", 5), dc.get("min_pct_of_revenue", 50)
+    window = "%dd" % days
+    queries = cfg.get("orders", {}).get("searches", [])
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        results = list(ex.map(lambda q: fetch("Orders digest: " + q, google_news_url(q, cfg, window), None, cfg), queries))
+    cutoff = time.time() - days * 86400
+    stories, scanned = {}, 0
+    for entries in results:
+        for e in entries:
+            t = e.get("published_parsed")
+            title = html.unescape(e.get("title", "")).strip()
+            link = e.get("link", "")
+            if not t or not title or not link:
+                continue
+            ts = calendar.timegm(t)
+            if ts < cutoff:
+                continue
+            scanned += 1
+            head, src = split_source(title)
+            if is_blocked(src, link, cfg):
+                continue
+            oc = order_check(head, matchers, cfg)
+            if not oc or oc["priority"] != "ORDER" or not oc.get("symbol") or not oc.get("company"):
+                continue  # revenue can only be checked for recognised listed companies
+            key = order_story_keys(oc["company"], head, oc["amount"])[1]
+            cur = stories.get(key)
+            if cur is None or ts < cur["ts"]:  # the EARLIEST report is the news date
+                stories[key] = {"company": oc["company"], "symbol": oc["symbol"], "amount": oc["amount"], "ts": ts,
+                                "headline": head, "link": link, "source": src or ""}
+    if not scanned:
+        raise RuntimeError("no order headlines could be fetched")
+    syms = sorted({v["symbol"] for v in stories.values()})[:80]
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        list(ex.map(last_fy_revenue, syms))
+    cands = []
+    for v in stories.values():
+        rev, fy = _REV_CACHE.get(v["symbol"], (None, None))
+        if rev and v["amount"] / rev * 100 >= min_pct:
+            v.update(pct=v["amount"] / rev * 100, fy=fy or "last FY")
+            cands.append(v)
+    cfg2 = {**cfg, "orders": {**cfg.get("orders", {}), "stale_date_days": days}}
+
+    def check(v):  # drop old filings that sites re-published with a new date
+        try:
+            fs, _ = first_seen_info(v["company"], v["headline"], v["amount"], cfg)
+            if fs is not None and fs > (days + 0.5) * 24:
+                print("  [orders digest skip: first reported %.0f days ago] %s" % (fs / 24, v["headline"][:70]))
+                return None
+            url, pts = real_article_info(v["link"], published_only=True)
+            if url:
+                v["link"] = url
+            if pts:
+                if pts < cutoff - 43200:
+                    print("  [orders digest skip: article published %.0f days ago] %s" % ((time.time() - pts) / 86400, v["headline"][:70]))
+                    return None
+                v["ts"] = min(v["ts"], pts)
+            ok, why = verify_order({"headline": v["headline"], "link": v["link"], "age_h": 0}, [], cfg2)
+            if not ok:
+                print("  [orders digest skip: %s] %s" % (why, v["headline"][:70]))
+                return None
+        except Exception:
+            pass
+        return v
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        rows = [r for r in ex.map(check, cands) if r]
+    print("Orders digest: %d order stories, %d above %d%% of revenue, %d after checks" % (len(stories), len(cands), min_pct, len(rows)))
+    return format_orders_digest(rows, cfg)
+
+
+def run_daily_digests(cfg, state, state_path, matchers, chats, token, dry):
+    """Both 9 pm messages (broker consensus + big orders) go to the DAILY group (TELEGRAM_CHAT_ID_DAILY)."""
+    daily = os.environ.get("TELEGRAM_CHAT_ID_DAILY")
+    manual = "--digest" in sys.argv
+    jobs = [("digest", "digest", build_digest, daily or os.environ.get("TELEGRAM_CHAT_ID_BROKER") or chats["URGENT"]),
+            ("orders_digest", "odigest", build_orders_digest, daily or chats["ORDER"])]
+    for section, prefix, builder, chat in jobs:
+        flag = digest_flag(cfg, state, section, prefix) or ("%s|manual" % prefix if manual else None)
+        if not flag:
+            continue
+        try:
+            text = builder(cfg, matchers)
+            if dry:
+                print("\n" + text + "\n")
+            elif token and chat:
+                send_telegram(token, chat, text)
+                if not flag.endswith("|manual"):
+                    state[flag] = int(time.time())
+                    save_state(state_path, state)  # saved now so a crash later cannot cause a second message
+        except Exception as e:
+            print("  [WARN] %s failed: %s" % (section, e))
+
+
 # ---------- main ----------
 
 def merge_state_file(other_path):
@@ -737,6 +1009,11 @@ def main():
              "LOW": os.environ.get("TELEGRAM_CHAT_ID_OTHER")}
     if not dry and not (token and all(chats[k] for k in ("URGENT", "HIGH", "MEDIUM"))):
         sys.exit("Missing TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID_URGENT / TELEGRAM_CHAT_ID_OTHER")
+
+    # Daily 9 pm IST messages (broker consensus + big orders): run first so they arrive right after the hour.
+    run_daily_digests(cfg, state, state_path, matchers, chats, token, dry)
+    if "--digest" in sys.argv:
+        return
 
     found, seen_now = [], set()
     sources = build_sources(cfg)

@@ -1,0 +1,56 @@
+name: Stock Alerts
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # every 5 minutes (GitHub may delay runs a few minutes)
+  workflow_dispatch:         # manual "Run workflow" button
+
+permissions:
+  contents: write            # needed to save sent_headlines.json back to the repo
+
+concurrency:
+  group: stock-alerts        # never run two at once (would corrupt the state file)
+  cancel-in-progress: false
+
+jobs:
+  alerts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Run bot
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID_URGENT: ${{ secrets.TELEGRAM_CHAT_ID_URGENT }}
+          TELEGRAM_CHAT_ID_OTHER: ${{ secrets.TELEGRAM_CHAT_ID_OTHER }}
+          TELEGRAM_CHAT_ID_HIGH: ${{ secrets.TELEGRAM_CHAT_ID_HIGH }}
+          TELEGRAM_CHAT_ID_ORDERS: ${{ secrets.TELEGRAM_CHAT_ID_ORDERS }}
+          TELEGRAM_CHAT_ID_DAILY: ${{ secrets.TELEGRAM_CHAT_ID_DAILY }}
+        run: python main.py
+
+      - name: Save sent-headlines memory
+        if: always()
+        run: |
+          git config user.name "stock-alert-bot"
+          git config user.email "stock-alert-bot@users.noreply.github.com"
+          [ -f sent_headlines.json ] || exit 0
+          cp sent_headlines.json "$RUNNER_TEMP/mine.json"
+          for i in 1 2 3 4; do
+            git fetch origin main
+            git reset --hard origin/main
+            python main.py --merge "$RUNNER_TEMP/mine.json"
+            git add sent_headlines.json
+            git diff --cached --quiet && exit 0
+            git commit -m "Update sent headlines [skip ci]"
+            git push origin HEAD:main && exit 0
+            sleep $((i * 3))
+          done
+          exit 1
