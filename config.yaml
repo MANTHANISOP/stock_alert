@@ -310,6 +310,10 @@ orders:
   search_window: 3h          # how far back the order searches look (Google News; exact age is then checked per article)
   verify_check: true          # 2nd check (no API key needed): article text must announce the order + it must be the first report
   first_report_grace_minutes: 30   # skip if the same order was reported more than this many minutes earlier
+  blocked_sources: [scanx]    # never send orders from these sites (matched in source name or link). They re-publish old filings as new.
+  stale_date_days: 3          # skip if the dates written inside the article are all older than this many days
+  unidentified_needs_trusted: true   # company not recognised -> only send if a trusted outlet (ET, Moneycontrol...) reports it
+  follow_up_note: true        # government/budget alerts: add a "Follow-up news" line when a similar story ran 3+ days ago
   min_candidate_crore: 20     # ignore anything smaller before even checking revenue
   fallback_min_crore: 500     # minimum order size when revenue is unknown
   min_budget_crore: 1000      # government budgets / schemes smaller than this are ignored

@@ -163,7 +163,7 @@ def classify(title, matchers, trusted=False, source=None):
 # ---------- fetching ----------
 
 def google_news_url(query, cfg, window="1d"):
-    q = quote_plus(query + " when:" + window)
+    q = quote_plus(query + (" when:" + window if window else ""))
     return "https://news.google.com/rss/search?q=" + q + cfg["settings"]["google_news_suffix"]
 
 
@@ -230,21 +230,34 @@ def first_seen_age_hours(company, headline, amount, cfg):
 
 def first_seen_info(company, headline, amount, cfg):
     """(hours since the EARLIEST report of this order that Google News knows about or None, list of those reports).
-    Catches old stories that sites re-publish with a fresh date."""
+    Searches ALL time (not just recent days) so old orders that sites re-publish with a fresh date are recognised.
+    Reports within 30 days must match the amount within 20%; older ones must match within 5% (a similar-sized order
+    a year later is a different order)."""
     try:
         pre = re.split(r"\b(?:bags?|wins?|secures?|receives?|emerges?|declared|lands?|gets?|awarded|in talks|likely|set to|L1)\b|[₹$]|\bRs\b|\bINR\b", headline, 1, flags=re.I)[0]
         subject = company or " ".join(re.findall(r"[A-Za-z&]+", pre)[:4]) or " ".join(re.findall(r"[A-Za-z&]+", headline)[:3])
-        q = '"%s" (order OR bidder OR L1 OR contract OR awarded OR tender)' % subject
-        entries = feedparser.parse(requests.get(google_news_url(q, cfg, "10d"), headers=UA, timeout=20).content).entries
-        ages, reports = [], []
-        for e in entries:
-            t = e.get("published_parsed")
-            title = html.unescape(e.get("title", ""))
-            amt = amount_crore(title)
-            if t and amt and abs(amt - amount) / amount < 0.2:
+        queries = ['"%s" (order OR bidder OR L1 OR contract OR awarded OR tender)' % subject,
+                   '"%s" %d crore' % (subject, int(amount))]
+        ages, reports, seen_titles = [], [], set()
+        for q in queries:
+            try:
+                entries = feedparser.parse(requests.get(google_news_url(q, cfg, None), headers=UA, timeout=20).content).entries
+            except Exception:
+                continue
+            for e in entries:
+                t = e.get("published_parsed")
+                title = html.unescape(e.get("title", ""))
+                if title in seen_titles:
+                    continue
+                seen_titles.add(title)
+                amt = amount_crore(title)
+                if not (t and amt):
+                    continue
                 h = (time.time() - calendar.timegm(t)) / 3600
-                ages.append(h)
-                reports.append((h, title))
+                tol = 0.2 if h < 24 * 30 else 0.05
+                if abs(amt - amount) / amount < tol:
+                    ages.append(h)
+                    reports.append((h, title))
         reports.sort(reverse=True)  # oldest first
         return (max(ages) if ages else None), reports
     except Exception:
@@ -372,6 +385,100 @@ def order_check(head, matchers, cfg):
     return None
 
 
+def is_blocked(src, link, cfg):
+    """True if the source name or link belongs to a site listed in orders.blocked_sources (e.g. re-publishers)."""
+    hay = ((src or "") + " " + (link or "")).lower()
+    return any(b.lower() in hay for b in cfg.get("orders", {}).get("blocked_sources", []))
+
+
+def is_trusted_source(src, matchers):
+    return bool(src) and any(t in src.lower() for t in matchers[8])
+
+
+_MONTHS = {"jan": 1, "feb": 2, "mar": 3, "apr": 4, "may": 5, "jun": 6, "jul": 7, "aug": 8, "sep": 9, "oct": 10,
+           "nov": 11, "dec": 12}
+_MONTH_WORDS = {"january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+                "november", "december", "jan", "feb", "mar", "apr", "jun", "jul", "aug", "sep", "sept", "oct", "nov", "dec"}
+
+
+def dates_in(text):
+    """All calendar dates written in the text (4 August 2025, Aug 4 2025, 04.08.2025, 2025-08-04) as epoch seconds."""
+    import datetime
+    out = []
+
+    def add(y, mo, d):
+        try:
+            y, mo, d = int(y), int(mo), int(d)
+            if 2000 <= y <= 2100:
+                out.append(datetime.datetime(y, mo, d, tzinfo=datetime.timezone.utc).timestamp())
+        except ValueError:
+            pass
+
+    for m in re.finditer(r"\b(\d{1,2})(?:st|nd|rd|th)?[\s\-]+([A-Za-z]{3,9})\.?,?[\s\-]+(\d{4})\b", text):
+        if m.group(2).lower() in _MONTH_WORDS:
+            add(m.group(3), _MONTHS[m.group(2)[:3].lower()], m.group(1))
+    for m in re.finditer(r"\b([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(\d{4})\b", text):
+        if m.group(1).lower() in _MONTH_WORDS:
+            add(m.group(3), _MONTHS[m.group(1)[:3].lower()], m.group(2))
+    for m in re.finditer(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b", text):  # Indian style dd.mm.yyyy
+        add(m.group(3), m.group(2), m.group(1))
+    for m in re.finditer(r"\b(\d{4})-(\d{2})-(\d{2})\b", text):
+        add(m.group(1), m.group(2), m.group(3))
+    return [t for t in out if t < time.time() + 86400]
+
+
+def stale_date_reason(headline, text, sents, cfg):
+    """If the dates written in the headline / top of the article / sentences carrying the amount are ALL older than
+    orders.stale_date_days, the story is an old filing re-published today. Returns a reason string or None."""
+    days = cfg.get("orders", {}).get("stale_date_days", 3)
+    scope = " ".join([headline, text[:2500]] + sents)
+    ds = dates_in(scope)
+    if ds and max(ds) < time.time() - days * 86400:
+        return "article itself dates this to %s" % time.strftime("%d %b %Y", time.gmtime(max(ds)))
+    return None
+
+
+_FU_STOP = {"the", "and", "for", "from", "with", "its", "has", "have", "that", "this", "crore", "worth", "rs", "inr",
+            "news", "india", "indian", "limited", "ltd", "says", "said", "will", "new", "raised", "limits"}
+
+
+def _tokens(t):
+    return {w for w in re.findall(r"[a-z]{3,}", t.lower()) if w not in _FU_STOP}
+
+
+def follow_up_note(head, cfg):
+    """For government/budget alerts: if a similar story was reported 3+ days earlier, say this is follow-up news."""
+    try:
+        toks = _tokens(head)
+        if len(toks) < 3:
+            return None
+        q = " ".join(w for w in re.findall(r"[A-Za-z]{3,}", head) if w.lower() not in _FU_STOP)[:120]
+        entries = feedparser.parse(requests.get(google_news_url(q, cfg, None), headers=UA, timeout=20).content).entries
+        best = None
+        for e in entries:
+            t = e.get("published_parsed")
+            if not t:
+                continue
+            days = (time.time() - calendar.timegm(t)) / 86400
+            if days < 3:
+                continue
+            ot = _tokens(split_source(html.unescape(e.get("title", "")))[0])
+            common = toks & ot
+            if len(common) >= 3 and len(common) / len(toks | ot) >= 0.4 and (best is None or days < best):
+                best = days
+        if best is not None:
+            return "Follow-up news: a similar story was reported about %d days ago" % round(best)
+    except Exception:
+        pass
+    return None
+
+
+def mark_skipped(state, a):
+    state[a["key"]] = state[a["lkey"]] = int(time.time())
+    if a.get("fkey"):
+        state[a["fkey"]] = int(time.time())
+
+
 def verify_order(a, reports, cfg):
     """Step 2 of the double check, no API key needed. Returns (ok, reason).
     (1) First report? If Google News shows the same order reported clearly EARLIER than this article, skip it.
@@ -392,8 +499,17 @@ def verify_order(a, reports, cfg):
             bad.decompose()
         text = tree.body.text(separator=" ") if tree.body else ""
         figs = [m.group(1) for rx in (_RS, _CR) for m in rx.finditer(a["headline"])]
+        allsents = re.split(r"(?<=[.!?])\s+|\n+", re.sub(r"[ \t]+", " ", text)) if text else []
+        sents, near = [], []
+        for i, x in enumerate(allsents):
+            if figs and any(f in x for f in figs):
+                sents.append(x)
+                near += allsents[max(0, i - 1):i + 2]
+        if text:
+            why = stale_date_reason(a["headline"], text, near, cfg)
+            if why:
+                return False, why
         if text and figs:
-            sents = [x for x in re.split(r"(?<=[.!?])\s+|\n+", re.sub(r"[ \t]+", " ", text)) if any(f in x for f in figs)]
             if sents:
                 good = [x for x in sents if ORDER_ACTION.search(x) and not re.search(r"order[- ]?book|backlog", x, re.I)]
                 if not good:
@@ -642,6 +758,11 @@ def main():
                 continue
             head, src = split_source(title)
             oc = order_check(head, matchers, cfg)
+            if oc and is_blocked(src or name, link, cfg):
+                continue  # re-publisher of old filings (orders.blocked_sources)
+            if (oc and oc["priority"] == "ORDER" and not oc["company"] and cfg.get("orders", {}).get("unidentified_needs_trusted", True)
+                    and not (trusted or is_trusted_source(src, matchers))):
+                continue  # company not recognised: only believe it if a trusted outlet reports it
             if oc and age_h > order_max_h:
                 continue  # orders must be brand new (default: under 60 minutes old)
             if oc:
@@ -699,6 +820,11 @@ def main():
                     if a.get("fkey"):
                         state[a["fkey"]] = int(time.time())
                 continue
+        if a.get("order") and is_blocked(a["source"], a["link"], cfg):
+            print("  [SKIP blocked source] %s" % a["headline"][:80])
+            if not dry:
+                mark_skipped(state, a)
+            continue
         if a.get("order"):
             o = a["order"]
             extra = []
@@ -747,6 +873,10 @@ def main():
                             state[a["fkey"]] = int(time.time())
                     continue
                 extra.append("Check: announcement + first report \u2705")
+            if a["priority"] == "BUDGET" and cfg.get("orders", {}).get("follow_up_note", True):
+                fu = follow_up_note(a["headline"], cfg)
+                if fu:
+                    extra.append(fu)
             a["extra"] = extra
         if dry:
             print("\n[%s] %s\n   %s\n   broker=%s company=%s source=%s\n   %s" % (
