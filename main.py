@@ -952,15 +952,42 @@ def build_orders_digest(cfg, matchers):
     return format_orders_digest(rows, cfg)
 
 
+def find_daily_chat(token, state, cfg):
+    """Finds the DAILY group by its NAME, so no chat-ID secret is needed: the bot just has to be in the group and have
+    seen one message there (send /start in it). The ID is then remembered in the state file."""
+    title = str(cfg.get("daily_group_title", "DAILY")).strip().lower()
+    pre = "chat|daily|"
+    for k in list(state):
+        if k.startswith(pre):
+            if time.time() - state[k] > 86400:
+                state[k] = int(time.time())  # keep this entry from being pruned as "old"
+            return k[len(pre):]
+    try:
+        res = requests.get("https://api.telegram.org/bot%s/getUpdates" % token, params={"limit": 100}, timeout=20).json()
+        for u in reversed(res.get("result", [])):
+            for kind in ("message", "edited_message", "my_chat_member", "channel_post"):
+                chat = (u.get(kind) or {}).get("chat") or {}
+                if chat.get("type") in ("group", "supergroup") and (chat.get("title") or "").strip().lower() == title:
+                    state[pre + str(chat["id"])] = int(time.time())
+                    return str(chat["id"])
+    except Exception as e:
+        print("  [WARN] could not look up the DAILY group: %s" % e)
+    return None
+
+
 def run_daily_digests(cfg, state, state_path, matchers, chats, token, dry):
-    """Both 9 pm messages (broker consensus + big orders) go to the DAILY group (TELEGRAM_CHAT_ID_DAILY)."""
-    daily = os.environ.get("TELEGRAM_CHAT_ID_DAILY")
+    """Both 9 pm messages (broker consensus + big orders) go ONLY to the DAILY group. The group is taken from the
+    TELEGRAM_CHAT_ID_DAILY secret if set, otherwise found by its name. Returns True if a digest was due this run."""
     manual = "--digest" in sys.argv
-    jobs = [("digest", "digest", build_digest, daily or os.environ.get("TELEGRAM_CHAT_ID_BROKER") or chats["URGENT"]),
-            ("orders_digest", "odigest", build_orders_digest, daily or chats["ORDER"])]
-    for section, prefix, builder, chat in jobs:
-        flag = digest_flag(cfg, state, section, prefix) or ("%s|manual" % prefix if manual else None)
-        if not flag:
+    jobs = [("digest", "digest", build_digest), ("orders_digest", "odigest", build_orders_digest)]
+    due = [(sec, pre, bld, digest_flag(cfg, state, sec, pre) or ("%s|manual" % pre if manual else None)) for sec, pre, bld in jobs]
+    due = [d for d in due if d[3]]
+    if not due:
+        return False
+    chat = os.environ.get("TELEGRAM_CHAT_ID_DAILY") or (find_daily_chat(token, state, cfg) if token and not dry else None)
+    for section, prefix, builder, flag in due:
+        if not dry and not chat:  # never fall back to another group
+            print("  [WARN] %s not sent: DAILY group not found. Add the bot to it and send /start there." % section)
             continue
         try:
             text = builder(cfg, matchers)
@@ -973,6 +1000,7 @@ def run_daily_digests(cfg, state, state_path, matchers, chats, token, dry):
                     save_state(state_path, state)  # saved now so a crash later cannot cause a second message
         except Exception as e:
             print("  [WARN] %s failed: %s" % (section, e))
+    return True
 
 
 # ---------- main ----------
@@ -1011,9 +1039,8 @@ def main():
         sys.exit("Missing TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID_URGENT / TELEGRAM_CHAT_ID_OTHER")
 
     # Daily 9 pm IST messages (broker consensus + big orders): run first so they arrive right after the hour.
-    run_daily_digests(cfg, state, state_path, matchers, chats, token, dry)
-    if "--digest" in sys.argv:
-        return
+    if run_daily_digests(cfg, state, state_path, matchers, chats, token, dry):
+        return  # the 9 pm run only sends the two daily messages; the normal scan resumes on the next 5-minute run
 
     found, seen_now = [], set()
     sources = build_sources(cfg)

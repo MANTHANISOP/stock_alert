@@ -331,7 +331,10 @@ orders:
     - Indian Railways order crore tender
     - defence ministry contract crore order
 
-# ---- Daily 9 pm messages. Both go to the DAILY group (secret TELEGRAM_CHAT_ID_DAILY). ----
+# Name of the Telegram group that gets the two daily messages (the bot must be a member; send /start in it once).
+daily_group_title: "DAILY"
+
+# ---- Daily 9 pm messages. Both go ONLY to the DAILY group (found by name, or via the optional secret TELEGRAM_CHAT_ID_DAILY; if neither works nothing is sent). ----
 # 1) Broker consensus:
 # Lists stocks where 2+ brokerages gave the same verdict (Buy / Sell / Hold) in the last 10 days, most brokers first.
 digest:
