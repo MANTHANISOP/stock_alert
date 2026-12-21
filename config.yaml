@@ -331,6 +331,61 @@ orders:
     - Indian Railways order crore tender
     - defence ministry contract crore order
 
+# ---- Telegram groups found by NAME (bot must be a member; send /start in each group once) ----
+tender_group_title: "TENDER PIPELINE"
+acquisition_group_title: "ACQUISITION"
+policy_group_title: "POLICY"
+
+# ---- TENDER PIPELINE group: tenders floated, bids invited, L1 / lowest bidder, "in talks" / "likely to win" (award NOT yet decided).
+# Once an order is awarded it appears in the ORDERS group instead. ----
+tender:
+  max_age_minutes: 180             # tender news must be under this old
+  first_report_grace_minutes: 180  # skip if the same tender was reported more than this long before
+  min_tender_crore: 500            # tenders with no listed company must be at least this big
+
+# ---- ACQUISITION group: acquisition / merger / amalgamation / takeover / open-offer news AND rumours about listed companies ----
+acquisition:
+  max_age_hours: 4
+  min_crore: 1000                  # deals below this are ignored unless it is a merger, takeover, open offer or 20%+ stake
+  search_window: 6h
+  searches:
+    - India company acquisition talks stake crore
+    - merger amalgamation India company board approves
+    - open offer SEBI acquisition India
+    - takeover bid India company
+    - in talks to acquire India company
+    - India company eyes acquisition sources said
+  digest_searches:                 # used for the 9 pm "last 30 days of rumours" message
+    - in talks to acquire India company
+    - merger talks India company
+    - acquisition rumour India stock
+    - takeover bid India company
+    - stake sale talks India company
+    - eyes acquisition India company sources
+    - amalgamation scheme India company
+    - open offer India company
+
+# ---- POLICY group: MAJOR government / regulator / macro news (RBI, GST, duties, export bans, crude, gold, sanctions...) ----
+# Only sent when 2+ different outlets carry it. Each message lists the sectors that could be affected.
+policy:
+  max_age_hours: 4
+  min_sources: 2
+  min_move_pct: 3                  # crude / gold moves smaller than this are ignored unless "record", "plunge", "surge"...
+  search_window: 6h
+  searches:
+    - RBI monetary policy repo rate decision
+    - Cabinet approves policy India sector
+    - government bans export India
+    - import duty hike cut India government
+    - GST Council rate change
+    - crude oil prices surge OPEC
+    - gold price record high India
+    - SEBI new rules markets
+    - US tariffs India exports
+    - sanctions oil supply Hormuz Red Sea
+    - PLI scheme approved India
+    - monsoon drought crop India
+
 # Name of the Telegram group that gets the two daily messages (the bot must be a member; send /start in it once).
 daily_group_title: "DAILY"
 
@@ -353,3 +408,30 @@ orders_digest:
   lookback_days: 5
   min_pct_of_revenue: 50
   max_rows: 25
+
+# 3) Tenders and bids still open (sent to DAILY): big tenders / pending awards with bid end dates where available.
+tender_digest:
+  enabled: true
+  time_ist: "21:00"
+  window_minutes: 30
+  lookback_days: 30
+  min_crore: 500
+  max_rows: 25
+  max_age_no_end_days: 21          # no closing date found and older than this: treated as settled
+  searches:
+    - India tender bids invited worth crore
+    - tender floated crore bids last date
+    - NHAI invites bids crore
+    - Indian Railways tender crore bid due
+    - government invites bids crore project India
+    - defence ministry tender crore
+    - request for proposal crore India
+    - L1 lowest bidder crore India
+
+# 4) Acquisition rumours of the last 30 days (sent to DAILY).
+acq_digest:
+  enabled: true
+  time_ist: "21:00"
+  window_minutes: 30
+  lookback_days: 30
+  max_rows: 30

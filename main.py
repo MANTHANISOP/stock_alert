@@ -29,7 +29,8 @@ UA = {
                   "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
     "Accept": "application/rss+xml,application/xml,text/xml,*/*",
 }
-EMOJI = {"URGENT": "🚨", "HIGH": "⭐", "MEDIUM": "🛡️", "LOW": "📌", "ORDER": "📦", "BUDGET": "🏛️"}
+EMOJI = {"URGENT": "🚨", "HIGH": "⭐", "MEDIUM": "🛡️", "LOW": "📌", "ORDER": "📦", "BUDGET": "🏛️", "TENDER": "📝", "ACQ": "🤝", "POLICY": "🧭"}
+LABEL = {"TENDER": "TENDER PIPELINE"}
 
 
 def load_config():
@@ -180,6 +181,10 @@ def build_sources(cfg):
     sources.append(("Google News: Defence", google_news_url("India defence stocks", cfg), None, False))
     for q in cfg.get("orders", {}).get("searches", []):
         sources.append(("Google News: " + q, google_news_url(q, cfg, cfg["orders"].get("search_window", "4d")), None, False))
+    for q in cfg.get("acquisition", {}).get("searches", []):
+        sources.append(("Google News: " + q, google_news_url(q, cfg, cfg["acquisition"].get("search_window", "6h")), None, False))
+    for q in cfg.get("policy", {}).get("searches", []):
+        sources.append(("Google News: " + q, google_news_url(q, cfg, cfg["policy"].get("search_window", "6h")), None, False))
     for q in cfg.get("extra_google_searches", []):
         sources.append(("Google News: " + q, google_news_url(q, cfg), None, False))
     return sources
@@ -277,13 +282,13 @@ def order_subject(company, head):
     return " ".join(w.lower() for w in caps[:2])
 
 
-def order_story_keys(company, head, amount):
+def order_story_keys(company, head, amount, kind="order"):
     """Keys that identify 'this company + roughly this order size'. Returns (keys_to_check, key_to_store).
     Neighbouring size buckets (about +/-30%) are checked too, so 'Rs 2,000-2,500 crore' and 'Rs 2,500 crore'
     or a rounded USD figure count as the same order. No date in the key: the same order never repeats."""
     subj = order_subject(company, head) or "unknown"
     b = int(round(math.log(max(amount, 1.0)) / math.log(1.3)))
-    mk = lambda i: "o" + hashlib.sha1(("order|%s|%d" % (subj, i)).encode()).hexdigest()[:16]
+    mk = lambda i: "o" + hashlib.sha1(("%s|%s|%d" % (kind, subj, i)).encode()).hexdigest()[:16]
     return [mk(b - 1), mk(b), mk(b + 1)], mk(b)
 
 
@@ -340,14 +345,22 @@ def amount_crore(text):
     return max(vals) if vals else None
 
 
+_IN_TALKS = re.compile(r"in talks|likely to|set to (?:win|bag|get|receive|secure)|expected to (?:win|bag|get|receive|secure)|"
+                       r"front-?runner|may bag|\beyes\b|poised to", re.I)
+_AWARDED = re.compile(r"\b(bags?|bagged|wins?|won|secures?|secured|awarded|receives?|received|lands?|landed|clinch\w*|signs?|"
+                      r"signed|inks?|inked|letters? of (?:award|acceptance|intent)|LoA|LoI|work order)\b", re.I)
+PIPELINE_STAGES = {"In talks / likely", "Lowest bidder (L1) - award pending", "Tender / bidding open"}
+
+
 def order_stage(head):
-    h = head.lower()
-    if re.search(r"in talks|likely to|set to|expected to|front-?runner|may bag|eyes|poised", h):
+    if _IN_TALKS.search(head):
         return "In talks / likely"
-    if re.search(r"\bl1\b|lowest bidder|preferred bidder|shortlisted|letter of intent|\bloi\b", h):
-        return "Lowest bidder / selected"
-    if re.search(r"tender|invites? bids|\bbids?\b|rfp|auction", h):
-        return "Tender / bidding"
+    if _AWARDED.search(head):
+        return "Order won / received"
+    if re.search(r"\bl1\b|lowest[- ]bidder|preferred bidder|shortlisted", head, re.I):
+        return "Lowest bidder (L1) - award pending"
+    if re.search(r"tender|invites? bids?|bids? invited|\brfp\b|auction|\bbids?\b", head, re.I):
+        return "Tender / bidding open"
     return "Order won / received"
 
 
@@ -358,6 +371,8 @@ def order_check(head, matchers, cfg):
     amt = amount_crore(head)
     if amt is None or ORDER_EXCL.search(head) or NOT_NEWS.search(head):
         return None
+    if ACQ_CORE.search(head) and not re.search(r"\b(orders?|contracts?|tenders?|LoA|LoI|L1|lowest[- ]bidders?|work order)\b", head, re.I):
+        return None  # a company takeover / merger story, not an order: handled by the ACQUISITION group
     text = broker_names.sub(" ", head)
     name = None
     if in_names:
@@ -377,7 +392,8 @@ def order_check(head, matchers, cfg):
             HARD_FOREIGN.search(head) and not rupee):
         if not listed and not rupee:
             return None
-        return {"priority": "ORDER", "company": name, "amount": amt, "stage": order_stage(head),
+        stage = order_stage(head)
+        return {"priority": "TENDER" if stage in PIPELINE_STAGES else "ORDER", "company": name, "amount": amt, "stage": stage,
                 "symbol": SYMBOL_MAP.get(name.lower(), name if name == sym else None) if name else None}
     if (GOV_WORDS.search(head) and GOV_BODY.search(head) and not BUDGET_EXCL.search(head)
             and rupee and amt >= oc.get("min_budget_crore", 1000) and not listed):
@@ -479,25 +495,20 @@ def mark_skipped(state, a):
         state[a["fkey"]] = int(time.time())
 
 
-def verify_order(a, reports, cfg):
+def verify_order(a, reports, cfg, grace_min=None):
     """Step 2 of the double check, no API key needed. Returns (ok, reason).
     (1) First report? If Google News shows the same order reported clearly EARLIER than this article, skip it.
     (2) Does the article text itself announce the order? Every sentence that carries the headline's money figure is
         read: at least one must contain an action (bags/wins/L1/LoA/signs...) and none may be an order-book/backlog
         sentence. If the page can't be read (paywall/blocked), the headline rules alone decide."""
     oc = cfg.get("orders", {})
-    grace_h = oc.get("first_report_grace_minutes", 30) / 60.0
+    grace_h = (grace_min if grace_min is not None else oc.get("first_report_grace_minutes", 30)) / 60.0
     mine = a.get("age_h", 0)
     for h, t in reports:  # oldest first
         if h - mine > grace_h:
             return False, "same order already reported %d min earlier: %s" % (round((h - mine) * 60), t[:70])
     try:
-        r = requests.get(a["link"], headers=UA, timeout=15)
-        r.raise_for_status()
-        tree = HTMLParser(r.text)
-        for bad in tree.css("script, style, nav, footer, header, aside"):
-            bad.decompose()
-        text = tree.body.text(separator=" ") if tree.body else ""
+        text = get_article_text(a["link"])
         figs = [m.group(1) for rx in (_RS, _CR) for m in rx.finditer(a["headline"])]
         allsents = re.split(r"(?<=[.!?])\s+|\n+", re.sub(r"[ \t]+", " ", text)) if text else []
         sents, near = [], []
@@ -669,8 +680,15 @@ def save_state(path, state, keep=10000):
 # ---------- telegram ----------
 
 def format_message(a):
+    if a["priority"] in ("ACQ", "POLICY"):
+        return "\n".join([
+            "%s <b>%s</b>" % (EMOJI[a["priority"]], html.escape(a["label"])),
+            "<b>%s</b>" % html.escape(a["headline"]),
+            *[html.escape(x) for x in a.get("extra", [])],
+            "Source: %s" % html.escape(a["source"]),
+            '<a href="%s">Read article</a>' % html.escape(a["link"], quote=True)])
     lines = [
-        "%s <b>%s</b>" % (EMOJI[a["priority"]], a["priority"]),
+        "%s <b>%s</b>" % (EMOJI[a["priority"]], LABEL.get(a["priority"], a["priority"])),
         "<b>%s</b>" % html.escape(a["headline"]),
         *([] if a.get("order") else ["Brokerage: %s" % html.escape(a["brokerage"] or "n/a")]),
         "Company: %s" % html.escape(a["company"] or "not identified"),
@@ -773,7 +791,7 @@ def aggregate_calls(items, min_brokers=2):
                 latest[(key, broker)] = (ts, cls, label, display)
     groups = {}
     for (key, broker), (ts, cls, label, display) in latest.items():
-        g = groups.setdefault((key, cls), {"stock": display, "cls": cls, "brokers": [], "latest": 0})
+        g = groups.setdefault((key, cls), {"stock": display, "cls": cls, "key": key, "brokers": [], "latest": 0})
         g["brokers"].append((broker, label, ts))
         g["latest"] = max(g["latest"], ts)
     ranked = [g for g in groups.values() if len(g["brokers"]) >= min_brokers]
@@ -781,7 +799,7 @@ def aggregate_calls(items, min_brokers=2):
     return ranked
 
 
-def format_digest(ranked, cfg):
+def format_digest(ranked, cfg, prev=None):
     dc = cfg.get("digest", {})
     days = dc.get("lookback_days", 10)
     stars = "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f"
@@ -791,7 +809,10 @@ def format_digest(ranked, cfg):
         lines.append("No stock got the same rating from 2 or more brokerages in the last %d days." % days)
     for i, g in enumerate(ranked[:dc.get("max_stocks", 25)], 1):
         brokers = ", ".join("%s (%s)" % (html.escape(b), html.escape(l)) for b, l, _ in sorted(g["brokers"], key=lambda x: -x[2]))
-        lines.append("%d) %s <b>%s</b> - %s <i>[%d brokers]</i>" % (i, tag[g["cls"]], html.escape(g["stock"]), brokers, len(g["brokers"])))
+        lines.append("%d) %s%s <b>%s</b> - %s <i>[%d brokers]</i>" % (
+            i, rank_marker(prev, g["key"], g["cls"], i), tag[g["cls"]], html.escape(g["stock"]), brokers, len(g["brokers"])))
+    if prev and ranked:
+        lines += ["", "\U0001f4c8 moved up   \U0001f4c9 moved down   \U0001f195 new   (vs last digest)"]
     lines += ["", stars]
     text = "\n".join(lines)
     while len(text) > 4000 and len(lines) > 4:  # Telegram limit is 4096 characters
@@ -800,7 +821,7 @@ def format_digest(ranked, cfg):
     return text
 
 
-def build_digest(cfg, matchers):
+def build_digest(cfg, matchers, state=None):
     """Searches Google News for each brokerage over the last N days (no stored history needed) and builds the message."""
     from concurrent.futures import ThreadPoolExecutor
     dc = cfg.get("digest", {})
@@ -833,7 +854,9 @@ def build_digest(cfg, matchers):
         raise RuntimeError("no headlines could be fetched")
     ranked = aggregate_calls(items, dc.get("min_brokers", 2))
     print("Digest: %d headlines scanned, %d stocks ranked" % (len(items), len(ranked)))
-    return format_digest(ranked, cfg)
+    prev = previous_ranks(state) if state is not None else {}
+    _PENDING_RANKS["ranks"] = [(i, g["key"], g["cls"]) for i, g in enumerate(ranked, 1)]
+    return format_digest(ranked, cfg, prev)
 
 
 def digest_flag(cfg, state, section="digest", prefix="digest"):
@@ -878,7 +901,7 @@ def format_orders_digest(rows, cfg):
     return text
 
 
-def build_orders_digest(cfg, matchers):
+def build_orders_digest(cfg, matchers, state=None):
     """Orders reported in the last N days that are above X% of the company's last financial-year revenue."""
     from concurrent.futures import ThreadPoolExecutor
     dc = cfg.get("orders_digest", {})
@@ -952,58 +975,498 @@ def build_orders_digest(cfg, matchers):
     return format_orders_digest(rows, cfg)
 
 
-def find_daily_chat(token, state, cfg):
-    """Finds the DAILY group by its NAME, so no chat-ID secret is needed: the bot just has to be in the group and have
-    seen one message there (send /start in it). The ID is then remembered in the state file."""
-    title = str(cfg.get("daily_group_title", "DAILY")).strip().lower()
-    pre = "chat|daily|"
-    for k in list(state):
-        if k.startswith(pre):
-            if time.time() - state[k] > 86400:
-                state[k] = int(time.time())  # keep this entry from being pruned as "old"
-            return k[len(pre):]
-    try:
-        res = requests.get("https://api.telegram.org/bot%s/getUpdates" % token, params={"limit": 100}, timeout=20).json()
-        for u in reversed(res.get("result", [])):
-            for kind in ("message", "edited_message", "my_chat_member", "channel_post"):
-                chat = (u.get(kind) or {}).get("chat") or {}
-                if chat.get("type") in ("group", "supergroup") and (chat.get("title") or "").strip().lower() == title:
-                    state[pre + str(chat["id"])] = int(time.time())
-                    return str(chat["id"])
-    except Exception as e:
-        print("  [WARN] could not look up the DAILY group: %s" % e)
+# ---------- article text, end dates ----------
+
+_ART_CACHE = {}
+
+
+def get_article_text(url):
+    """Visible text of an article page (cached for this run). Raises if the page can't be fetched."""
+    if url in _ART_CACHE:
+        return _ART_CACHE[url]
+    r = requests.get(url, headers=UA, timeout=15)
+    r.raise_for_status()
+    tree = HTMLParser(r.text)
+    for bad in tree.css("script, style, nav, footer, header, aside"):
+        bad.decompose()
+    text = tree.body.text(separator=" ") if tree.body else ""
+    _ART_CACHE[url] = text
+    return text
+
+
+_MON = r"(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)"
+_LD1 = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?[\s\-/]+" + _MON + r"\b\.?(?:,?[\s\-/]+(\d{4}))?", re.I)
+_LD2 = re.compile(r"\b" + _MON + r"\b\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(\d{4}))?", re.I)
+_LD3 = re.compile(r"\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b")
+_END_KW = re.compile(r"\b(last date|due date|bid (?:due|submission|closing|deadline)\w*|bids? (?:are )?(?:due|invited till|open till)|"
+                     r"submission deadline|closing date|deadline|submit\w* (?:by|before|till)|on or before|till|until|closes?|ends?)\b", re.I)
+
+
+def loose_dates(s):
+    """Dates written in free text, past or future. A missing year means the next time that date comes round."""
+    import datetime
+    now = time.time()
+    out = []
+
+    def add(d, mo, y):
+        try:
+            d, mo = int(d), int(mo)
+            yy = int(y) if y else time.gmtime(now).tm_year
+            t = datetime.datetime(yy, mo, d, tzinfo=datetime.timezone.utc).timestamp()
+            if not y and t < now - 2 * 86400:
+                t = datetime.datetime(yy + 1, mo, d, tzinfo=datetime.timezone.utc).timestamp()
+            out.append(t)
+        except ValueError:
+            pass
+
+    for m in _LD1.finditer(s):
+        add(m.group(1), _MONTHS[m.group(2)[:3].lower()], m.group(3))
+    for m in _LD2.finditer(s):
+        add(m.group(2), _MONTHS[m.group(1)[:3].lower()], m.group(3))
+    for m in _LD3.finditer(s):
+        add(m.group(1), m.group(2), m.group(3))
+    return out
+
+
+def bid_end_date(text):
+    """Bid / tender closing date mentioned in the text (epoch seconds) or None."""
+    for m in _END_KW.finditer(text or ""):
+        ds = loose_dates(text[m.end(): m.end() + 80])
+        if ds:
+            return ds[0]
     return None
 
 
+def tender_end_date(headline, link):
+    end = bid_end_date(headline)
+    if end is None and link:
+        try:
+            end = bid_end_date(get_article_text(link))
+        except Exception:
+            end = None
+    return end
+
+
+def end_date_line(end):
+    if end is None:
+        return "Bid end date: not stated"
+    days = math.ceil((end - time.time()) / 86400)
+    when = "today" if days == 0 else ("%d days left" % days if days > 0 else "closed")
+    return "Bid end date: %s (%s)" % (time.strftime("%d %b %Y", time.gmtime(end)), when)
+
+
+# ---------- Telegram groups found by name ----------
+
+GROUP_SLUGS = {"DAILY": "daily", "TENDER": "tender", "ACQ": "acquisition", "POLICY": "policy"}
+GROUP_ENV = {"DAILY": "TELEGRAM_CHAT_ID_DAILY", "TENDER": "TELEGRAM_CHAT_ID_TENDER",
+             "ACQ": "TELEGRAM_CHAT_ID_ACQUISITION", "POLICY": "TELEGRAM_CHAT_ID_POLICY"}
+
+
+def resolve_groups(token, state, cfg, dry=False):
+    """Chat IDs of the DAILY, TENDER PIPELINE, ACQUISITION and POLICY groups. Taken from an optional secret, else
+    remembered in the state file, else found by group NAME (the bot must be a member and have seen one message,
+    e.g. /start, in the last 24 hours). Groups that can't be found are simply left out."""
+    titles = {"DAILY": cfg.get("daily_group_title", "DAILY"), "TENDER": cfg.get("tender_group_title", "TENDER PIPELINE"),
+              "ACQ": cfg.get("acquisition_group_title", "ACQUISITION"), "POLICY": cfg.get("policy_group_title", "POLICY")}
+    out, missing = {}, []
+    for k, slug in GROUP_SLUGS.items():
+        cid = os.environ.get(GROUP_ENV[k])
+        if not cid:
+            pre = "chat|%s|" % slug
+            for sk in list(state):
+                if sk.startswith(pre):
+                    cid = sk[len(pre):]
+                    if time.time() - state[sk] > 86400:
+                        state[sk] = int(time.time())  # keep it from being pruned as old
+                    break
+        if cid:
+            out[k] = cid
+        else:
+            missing.append(k)
+    if missing and token and not dry:
+        want = {str(titles[k]).strip().lower(): k for k in missing}
+        try:
+            res = requests.get("https://api.telegram.org/bot%s/getUpdates" % token, params={"limit": 100}, timeout=20).json()
+            for u in reversed(res.get("result", [])):
+                for kind in ("message", "edited_message", "my_chat_member", "channel_post"):
+                    chat = (u.get(kind) or {}).get("chat") or {}
+                    t = (chat.get("title") or "").strip().lower()
+                    if chat.get("type") in ("group", "supergroup") and t in want:
+                        k = want.pop(t)
+                        state["chat|%s|%s" % (GROUP_SLUGS[k], chat["id"])] = int(time.time())
+                        out[k] = str(chat["id"])
+        except Exception as e:
+            print("  [WARN] could not look up Telegram groups: %s" % e)
+    return out
+
+
+def send_long(token, chat, text, limit=3900):
+    """Send a long message as several, splitting only between lines."""
+    if len(text) <= limit:
+        send_telegram(token, chat, text)
+        return
+    parts, cur = [], ""
+    for line in text.split("\n"):
+        if cur and len(cur) + len(line) + 1 > limit:
+            parts.append(cur)
+            cur = ""
+        cur += line + "\n"
+    parts.append(cur)
+    for p in parts:
+        send_telegram(token, chat, p.rstrip())
+        time.sleep(1)
+
+
+# ---------- ACQUISITION / MERGER news and rumours ----------
+
+ACQ_CORE = re.compile(
+    r"\b(acqui(?:re|res|red|ring|sition|sitions)|take[- ]?overs?|mergers?|merg(?:e|es|ed|ing)|amalgamat\w+|buy-?outs?|"
+    r"open offers?|scheme of arrangement|(?:majority|controlling) stake|stake (?:buy|sale)|"
+    r"(?:buys?|sells?|picks? up|offloads?) (?:a )?(?:up to |about |around )?\d+(?:\.\d+)?\s?%)", re.I)
+ACQ_STRONG = re.compile(r"open offer|(?:majority|controlling) stake|take[- ]?over|amalgamat|merger|merges|buy-?out|scheme of arrangement", re.I)
+OPINION_EXCL = re.compile(r"\b(urges|seeks|wishlist|wish list|expects?|pitch(?:es)? for|IPL|market cap|mcap|wealth|Sensex|Nifty)\b", re.I)
+ACQ_EXCL = re.compile(r"\bNCDs?\b|\bIPO\b|\bQIP\b|stocks? to (?:watch|buy)|target price|buy or sell|should you|"
+                      r"\bQ[1-4]\b|quarterly results|dividend|\bwebinar\b|\bweekly recap", re.I)
+ACQ_RUMOUR = re.compile(r"\b(in talks|talks (?:to|with|for)|likely to|may|mulls?|mulling|considering|exploring|explores|eyes|eyeing|"
+                        r"set to (?:acquire|buy|merge)|sources?|reportedly|rumou?rs?|speculat\w+|plans? to|weigh\w*|in (?:the )?race|"
+                        r"approach\w*|bid for|could|looking to|keen)\b", re.I)
+ACQ_CONFIRM = re.compile(r"\b(board (?:approves?|approved|clears?|cleared|nod)|approves?|approved|signs?|signed|inks?|inked|completes?|"
+                         r"completed|definitive agreement|informs? exchanges?|CCI (?:nod|approval|approves)|NCLT|announces?|announced)\b", re.I)
+
+
+def acq_check(head, matchers, cfg):
+    """Significant acquisition / amalgamation / merger / takeover news or rumour about NSE-listed companies, else None."""
+    ac = cfg.get("acquisition", {})
+    if not ACQ_CORE.search(head) or NOT_NEWS.search(head) or ACQ_EXCL.search(head) or OPINION_EXCL.search(head):
+        return None
+    in_names, in_syms, broker_names = matchers[9], matchers[10], matchers[11]
+    text = broker_names.sub(" ", head)
+    comps = []
+    for rx in (in_names, in_syms):
+        if rx:
+            for m in rx.finditer(text):
+                n = m.group(0)
+                if n.lower() not in [c.lower() for c in comps]:
+                    comps.append(n)
+    if not comps:
+        return None
+    amt = amount_crore(head)
+    pcts = [float(x) for x in re.findall(r"(\d{2,3}(?:\.\d+)?)\s?%\s*(?:stake|shares?)", head)]
+    big = (amt is not None and amt >= ac.get("min_crore", 1000)) or (pcts and max(pcts) >= 20)
+    if not (big or ACQ_STRONG.search(head)):
+        return None
+    if re.search(r"definitive agreement|board (?:approves?|approved|clears?|nod)|signs?|signed|inks?|inked|completes?|completed|"
+                 r"open offer|informs? exchanges?", head, re.I) and not re.search(r"in talks|likely to|sources?|reportedly", head, re.I):
+        status = "CONFIRMED"
+    elif ACQ_RUMOUR.search(head):
+        status = "RUMOUR"
+    elif ACQ_CONFIRM.search(head):
+        status = "CONFIRMED"
+    else:
+        status = "NEWS"
+    return {"companies": comps[:3], "amount": amt, "status": status}
+
+
+# ---------- POLICY / macro news ----------
+
+_SECTOR_KW = [
+    ("Banks", r"\bbanks?\b|lender|repo|\bNPA"), ("NBFCs / Housing finance", r"NBFC|housing finance|microfinance"),
+    ("Real estate", r"real estate|housing|stamp duty|realty"), ("Auto", r"\bauto\b|vehicle|\bEVs?\b|two-wheeler|FAME"),
+    ("Steel & metals", r"steel|alumin|copper|zinc|\bmetals?\b|iron ore"), ("Cement", r"cement"),
+    ("Power & renewables", r"\bpower\b|solar|renewable|coal|discom|electricity"),
+    ("Oil & gas / OMCs", r"\boil\b|\bgas\b|crude|refin|petrol|diesel|\bOMCs?\b|\bLPG\b"),
+    ("Aviation", r"airline|aviation|\bATF\b"), ("Pharma", r"pharma|\bdrugs?\b|USFDA|NLEM|medicine"),
+    ("IT services", r"\bIT (?:services|sector|stocks)|software|H-1B|outsourc"),
+    ("FMCG", r"FMCG|edible oil|consumer goods"), ("Agri & fertilisers", r"\bagri|\brice\b|wheat|sugar|onions?|pulses|edible oil|fertili[sz]er|\bMSP\b|monsoon|ethanol"),
+    ("Telecom", r"telecom|spectrum|\bAGR\b|\bJio\b|Airtel"), ("Defence", r"defen[cs]e|DRDO"),
+    ("Jewellery", r"\bgold\b|jewel"), ("Capital markets / Brokers", r"SEBI|brokers?|stock exchange|F&O|mutual fund"),
+    ("Insurance", r"insurance|IRDAI"), ("Shipping & logistics", r"shipping|\bports?\b|freight|logistics"),
+    ("Textiles", r"textile|apparel|cotton"), ("Chemicals", r"chemical"),
+    ("Electronics & semiconductors", r"semiconductor|electronics|\bPLI\b"),
+    ("Infra & construction", r"infrastructure|highway|railway|construction"), ("Hotels & tourism", r"hotel|tourism"),
+]
+_SECTOR_KW = [(n, re.compile(p, re.I)) for n, p in _SECTOR_KW]
+POLICY_TOPICS = [
+    ("RBI / interest rates", re.compile(r"\b(RBI|Reserve Bank|repo rate|MPC|CRR|SLR)\b|rate (?:cut|hike)", re.I),
+     ["Banks", "NBFCs / Housing finance", "Real estate", "Auto"]),
+    ("Crude oil", re.compile(r"\b(crude|brent|WTI|OPEC\+?|oil prices?)\b", re.I),
+     ["Oil & gas / OMCs", "Aviation", "Paints & chemicals", "Tyres", "Upstream oil (ONGC, Oil India)"]),
+    ("Gold", re.compile(r"\bgold\b", re.I), ["Jewellery", "Gold-loan NBFCs"]),
+    ("Taxes / duties / GST", re.compile(r"\b(GST|customs duty|import duty|export duty|excise|anti-dumping|safeguard duty|windfall tax|tariffs?)\b", re.I), []),
+    ("Export bans / curbs", re.compile(r"\b(export curbs?|export ban|bans? (?:the )?export|export of (?:onion|rice|sugar|wheat)|export duty)\b", re.I), []),
+    ("Trade / sanctions / geopolitics", re.compile(r"\b(US tariffs?|trade deal|trade war|sanctions?|embargo|Strait of Hormuz|Red Sea|Houthi)\b", re.I),
+     ["Oil & gas / OMCs", "IT services", "Pharma", "Shipping & logistics", "Defence"]),
+    ("Sector policy / subsidy", re.compile(r"\b(PLI|production[- ]linked|subsidy|FAME|EV policy|semiconductor mission|ethanol blending|MSP|fertili[sz]er|spectrum|AGR|NLEM|price control|FDI|disinvestment|privati[sz]ation|draft policy|new policy)\b", re.I), []),
+    ("SEBI / market rules", re.compile(r"\b(SEBI|F&O|margin rules?|T\+0|short selling)\b", re.I), ["Capital markets / Brokers"]),
+    ("Banking & insurance regulation", re.compile(r"\b(NPA norms|risk weights?|NBFC (?:norms|rules)|IRDAI)\b", re.I), ["Banks", "NBFCs / Housing finance", "Insurance"]),
+    ("Monsoon / food supply", re.compile(r"\b(monsoon|drought|El Nino|rice export|sugar export|wheat export|onion export)\b", re.I),
+     ["Agri & fertilisers", "FMCG"]),
+]
+POLICY_ACTION = re.compile(r"\b(hikes?|hiked|cuts?|slash\w*|raise[sd]?|impos\w+|bans?|banned|scraps?|scrapped|lifts?|lifted|approv\w+|"
+                           r"announces?|announced|notif\w+|reduce[sd]?|revise[sd]?|extends?|withdraw\w*|suspend\w*|launch\w*|mandat\w*|"
+                           r"restrict\w*|curbs?|sanctions?|tariffs?|clears?|keeps?|holds?)\b", re.I)
+POLICY_OFFICIAL = re.compile(r"\b(Cabinet|RBI|Reserve Bank|SEBI|Finance Ministry|Ministry of|CBIC|CBDT|GST Council|DGFT|Centre|government|govt|"
+                             r"PMO|Parliament|IRDAI|TRAI|OPEC\+?|White House|Treasury|Fed)\b", re.I)
+POLICY_MOVE = re.compile(r"\b(record|all-time|plunge\w*|crash\w*|surge\w*|soar\w*|spik\w*|skyrocket\w*|tumbl\w*|slump\w*)\b", re.I)
+POLICY_EXCL = re.compile(r"stocks? to (?:watch|buy)|target price|market wrap|opening bell|closing bell|\bQ[1-4]\b|\bIPL\b|"
+                         r"economists? (?:expect|see)|\bpoll\b|\bmay\b|\blikely\b|\bcould\b|\bhopes?\b|\bwhat to expect", re.I)
+
+
+def policy_check(head, cfg):
+    """A MAJOR policy / macro headline (govt or regulator action, big crude/gold move, sanctions...) or None.
+    Returns {"topic", "sectors"}. Whether several outlets carry it is checked later (cluster_policy)."""
+    pc = cfg.get("policy", {})
+    if NOT_NEWS.search(head) or OPINION_EXCL.search(head) or POLICY_EXCL.search(head):
+        return None
+    hits = [(n, sec) for n, rx, sec in POLICY_TOPICS if rx.search(head)]
+    if not hits:
+        return None
+    action, official = POLICY_ACTION.search(head), POLICY_OFFICIAL.search(head)
+    pcts = [float(x) for x in re.findall(r"(\d+(?:\.\d+)?)\s?%", head)]
+    move = bool(POLICY_MOVE.search(head)) or bool(pcts and max(pcts) >= pc.get("min_move_pct", 3))
+    price_topic = hits[0][0] in ("Crude oil", "Gold")
+    if price_topic:
+        if not (move or (official and action)):
+            return None
+    elif not (action and (official or move)):
+        return None
+    sectors = list(hits[0][1]) + [n for n, rx in _SECTOR_KW if rx.search(head)]
+    sectors = list(dict.fromkeys(sectors))[:8] or ["Broad market"]
+    return {"topic": hits[0][0], "sectors": sectors}
+
+
+def cluster_policy(cands, cfg):
+    """Group policy headlines about the same event. Only events carried by at least policy.min_sources different
+    outlets are 'major' enough to alert."""
+    need = cfg.get("policy", {}).get("min_sources", 2)
+    clusters = []
+    for c in cands:
+        t = _tokens(c["head"])
+        for cl in clusters:
+            common = t & cl["tokens"]
+            if cl["topic"] == c["topic"] and len(common) >= 2 and len(common) / len(t | cl["tokens"]) >= 0.25:
+                cl["items"].append(c)
+                break
+        else:
+            clusters.append({"topic": c["topic"], "tokens": t, "items": [c]})
+    return [cl for cl in clusters if len({(i["src"] or "").lower() for i in cl["items"]}) >= need]
+
+
+# ---------- digests: tenders outstanding, acquisition rumours ----------
+
+def _gather(cfg, queries, window, fetch_tag):
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        results = list(ex.map(lambda q: fetch(fetch_tag + q, google_news_url(q, cfg, window), None, cfg), queries))
+    return results
+
+
+def build_tender_digest(cfg, matchers, state=None):
+    """Big tenders / pending awards still open in the market, with bid end dates where they can be found."""
+    from concurrent.futures import ThreadPoolExecutor
+    dc = cfg.get("tender_digest", {})
+    days = dc.get("lookback_days", 30)
+    min_cr = dc.get("min_crore", 500)
+    results = _gather(cfg, dc.get("searches", []), "%dd" % days, "Tender digest: ")
+    cutoff = time.time() - days * 86400
+    stories, scanned = {}, 0
+    for entries in results:
+        for e in entries:
+            t = e.get("published_parsed")
+            title = html.unescape(e.get("title", "")).strip()
+            link = e.get("link", "")
+            if not t or not title or not link:
+                continue
+            ts = calendar.timegm(t)
+            if ts < cutoff:
+                continue
+            scanned += 1
+            head, src = split_source(title)
+            if is_blocked(src, link, cfg):
+                continue
+            oc = order_check(head, matchers, cfg)
+            if not oc or oc["priority"] != "TENDER" or oc["amount"] < min_cr:
+                continue
+            if not oc["company"] and not is_trusted_source(src, matchers):
+                continue
+            key = order_story_keys(oc["company"], head, oc["amount"], "tender")[1]
+            if key not in stories or ts > stories[key]["ts"]:
+                stories[key] = {"head": head, "src": src or "", "link": link, "ts": ts, "amount": oc["amount"], "stage": oc["stage"]}
+    if not scanned:
+        raise RuntimeError("no tender headlines could be fetched")
+    rows = sorted(stories.values(), key=lambda v: -v["ts"])[:40]
+
+    def find_end(v):
+        end = bid_end_date(v["head"])
+        if end is None:
+            try:
+                url, _ = real_article_info(v["link"], published_only=True)
+                end = bid_end_date(get_article_text(url or v["link"]))
+            except Exception:
+                end = None
+        v["end"] = end
+        return v
+
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        rows = list(ex.map(find_end, rows))
+    keep = []
+    for v in rows:
+        if v["end"] is not None and v["end"] < time.time() - 86400:
+            continue  # bid already closed
+        if v["end"] is None and v["ts"] < time.time() - dc.get("max_age_no_end_days", 21) * 86400:
+            continue  # old and no closing date: probably settled
+        keep.append(v)
+    known = sorted([v for v in keep if v["end"] is not None], key=lambda v: v["end"])
+    unknown = sorted([v for v in keep if v["end"] is None], key=lambda v: -v["ts"])
+    keep = (known + unknown)[:dc.get("max_rows", 25)]
+    stars = "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f"
+    lines = [stars + " <b>TENDERS &amp; BIDS STILL OPEN</b> " + stars,
+             "<i>Big tenders / pending awards from the last %d days. Closing soonest first.</i>" % days, ""]
+    if not keep:
+        lines.append("No big open tender found in the last %d days." % days)
+    for i, v in enumerate(keep, 1):
+        lines.append("%d) <b>%s</b> - Rs %s crore\n    %s | %s | <a href=\"%s\">%s</a>" % (
+            i, html.escape(v["head"][:110]), format(int(v["amount"]), ","), html.escape(end_date_line(v["end"])),
+            html.escape(v["stage"]), html.escape(v["link"], quote=True), html.escape(v["src"] or "source")))
+    lines += ["", stars]
+    print("Tender digest: %d stories, %d open" % (len(stories), len(keep)))
+    return "\n".join(lines)
+
+
+def build_acq_digest(cfg, matchers, state=None):
+    """Acquisition / merger rumours of the last month, one row per company."""
+    dc = cfg.get("acq_digest", {})
+    days = dc.get("lookback_days", 30)
+    results = _gather(cfg, cfg.get("acquisition", {}).get("digest_searches", []), "%dd" % days, "Acquisition digest: ")
+    cutoff = time.time() - days * 86400
+    by_co, scanned = {}, 0
+    for entries in results:
+        for e in entries:
+            t = e.get("published_parsed")
+            title = html.unescape(e.get("title", "")).strip()
+            if not t or not title:
+                continue
+            ts = calendar.timegm(t)
+            if ts < cutoff:
+                continue
+            scanned += 1
+            head, src = split_source(title)
+            if is_blocked(src, e.get("link", ""), cfg) or not is_trusted_source(src, matchers):
+                continue
+            ac = acq_check(head, matchers, cfg)
+            if not ac:
+                continue
+            g = by_co.setdefault(ac["companies"][0].lower(), {"name": ac["companies"][0], "rumours": [], "confirmed": []})
+            (g["confirmed"] if ac["status"] == "CONFIRMED" else g["rumours"]).append((ts, head, src))
+    if not scanned:
+        raise RuntimeError("no acquisition headlines could be fetched")
+    rows = []
+    for g in by_co.values():
+        if not g["rumours"]:
+            continue
+        latest = max(g["rumours"])
+        done = any(c[0] >= latest[0] for c in g["confirmed"])
+        rows.append((latest[0], g["name"], latest[1], latest[2], len(g["rumours"]), done))
+    rows.sort(reverse=True)
+    stars = "\u2b50\ufe0f\u2b50\ufe0f\u2b50\ufe0f"
+    lines = [stars + " <b>ACQUISITION / MERGER RUMOURS - LAST %d DAYS</b> " % days + stars, ""]
+    if not rows:
+        lines.append("No acquisition or merger rumour about a listed company found in the last %d days." % days)
+    for i, (ts, name, head, src, n, done) in enumerate(rows[:dc.get("max_rows", 30)], 1):
+        ago = max(0, round((time.time() - ts) / 86400))
+        lines.append("%d) <b>%s</b> - %s <i>(%s, %s%s)</i>%s%s" % (
+            i, html.escape(_SUFFIX_RX.sub("", name.strip()).upper()), html.escape(head[:120]), html.escape(src or "source"),
+            "today" if ago == 0 else "%d days ago" % ago, "", " [%d reports]" % n if n > 1 else "",
+            " \u2705 later confirmed" if done else ""))
+    lines += ["", stars]
+    print("Acquisition digest: %d companies with rumours" % len(rows))
+    return "\n".join(lines)
+
+
+# ---------- broker digest: rank changes since the last digest ----------
+
+_PENDING_RANKS = {}
+
+
+def _ist_day():
+    return time.strftime("%Y%m%d", time.gmtime(time.time() + 19800))
+
+
+def previous_ranks(state):
+    """{(stock_key, class): rank} from the most recent EARLIER day's digest, or {}."""
+    today, days = _ist_day(), {}
+    for k in state:
+        if k.startswith("rk|"):
+            try:
+                _, d, rank, key, cls = k.split("|", 4)
+                days.setdefault(d, {})[(key, cls)] = int(rank)
+            except ValueError:
+                continue
+    prev = [d for d in days if d != today]
+    return days[max(prev)] if prev else {}
+
+
+def commit_ranks(state):
+    """Remember today's ranks (called only after the digest was really sent). Keeps today + the previous day."""
+    ranks = _PENDING_RANKS.get("ranks")
+    if not ranks:
+        return
+    today = _ist_day()
+    for k in [k for k in state if k.startswith("rk|")]:
+        if k.split("|", 2)[1] == today:
+            del state[k]
+    days = sorted({k.split("|", 2)[1] for k in state if k.startswith("rk|")})
+    for d in days[:-1]:  # keep only the latest earlier day
+        for k in [k for k in state if k.startswith("rk|%s|" % d)]:
+            del state[k]
+    for rank, key, cls in ranks:
+        state["rk|%s|%d|%s|%s" % (today, rank, key.replace("|", " "), cls)] = int(time.time())
+
+
+def rank_marker(prev, key, cls, rank):
+    if not prev:
+        return ""
+    old = prev.get((key.replace("|", " "), cls))
+    if old is None:
+        return "\U0001f195 "  # NEW
+    if rank < old:
+        return "\U0001f4c8<b>+%d</b> " % (old - rank)
+    if rank > old:
+        return "\U0001f4c9<b>-%d</b> " % (rank - old)
+    return ""
+
+
+
 def run_daily_digests(cfg, state, state_path, matchers, chats, token, dry):
-    """Both 9 pm messages (broker consensus + big orders) go ONLY to the DAILY group. The group is taken from the
-    TELEGRAM_CHAT_ID_DAILY secret if set, otherwise found by its name. Returns True if a digest was due this run."""
+    """The 9 pm IST messages, sent ONLY to the DAILY group: broker consensus, big orders, open tenders, acquisition
+    rumours. Returns True if any was due this run."""
     manual = "--digest" in sys.argv
-    jobs = [("digest", "digest", build_digest), ("orders_digest", "odigest", build_orders_digest)]
+    jobs = [("digest", "digest", build_digest), ("orders_digest", "odigest", build_orders_digest),
+            ("tender_digest", "tdigest", build_tender_digest), ("acq_digest", "adigest", build_acq_digest)]
     due = [(sec, pre, bld, digest_flag(cfg, state, sec, pre) or ("%s|manual" % pre if manual else None)) for sec, pre, bld in jobs]
     due = [d for d in due if d[3]]
     if not due:
         return False
-    chat = os.environ.get("TELEGRAM_CHAT_ID_DAILY") or (find_daily_chat(token, state, cfg) if token and not dry else None)
+    chat = chats.get("DAILY")
     for section, prefix, builder, flag in due:
         if not dry and not chat:  # never fall back to another group
             print("  [WARN] %s not sent: DAILY group not found. Add the bot to it and send /start there." % section)
             continue
         try:
-            text = builder(cfg, matchers)
+            text = builder(cfg, matchers, state)
             if dry:
                 print("\n" + text + "\n")
             elif token and chat:
-                send_telegram(token, chat, text)
+                send_long(token, chat, text)
                 if not flag.endswith("|manual"):
+                    if section == "digest":
+                        commit_ranks(state)
                     state[flag] = int(time.time())
                     save_state(state_path, state)  # saved now so a crash later cannot cause a second message
         except Exception as e:
             print("  [WARN] %s failed: %s" % (section, e))
     return True
 
-
-# ---------- main ----------
 
 def merge_state_file(other_path):
     """Merge another sent-headlines file into ours (union). Used by the workflow to avoid git conflicts."""
@@ -1038,7 +1501,14 @@ def main():
     if not dry and not (token and all(chats[k] for k in ("URGENT", "HIGH", "MEDIUM"))):
         sys.exit("Missing TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID_URGENT / TELEGRAM_CHAT_ID_OTHER")
 
-    # Daily 9 pm IST messages (broker consensus + big orders): run first so they arrive right after the hour.
+    groups = resolve_groups(token, state, cfg, dry)
+    chats.update({k: groups.get(k) for k in ("TENDER", "ACQ", "POLICY", "DAILY")})
+    tender_h = cfg.get("tender", {}).get("max_age_minutes", 180) / 60.0
+    acq_max_h = cfg.get("acquisition", {}).get("max_age_hours", 4)
+    pol_max_h = cfg.get("policy", {}).get("max_age_hours", 4)
+    pol_cands = []
+
+    # Daily 9 pm IST messages: run first so they arrive right after the hour.
     if run_daily_digests(cfg, state, state_path, matchers, chats, token, dry):
         return  # the 9 pm run only sends the two daily messages; the normal scan resumes on the next 5-minute run
 
@@ -1062,25 +1532,41 @@ def main():
                 continue
             head, src = split_source(title)
             oc = order_check(head, matchers, cfg)
+            trusted_src = bool(trusted or is_trusted_source(src, matchers))
             if oc and is_blocked(src or name, link, cfg):
                 continue  # re-publisher of old filings (orders.blocked_sources)
-            if (oc and oc["priority"] == "ORDER" and not oc["company"] and cfg.get("orders", {}).get("unidentified_needs_trusted", True)
-                    and not (trusted or is_trusted_source(src, matchers))):
+            if (oc and oc["priority"] in ("ORDER", "TENDER") and not oc["company"]
+                    and cfg.get("orders", {}).get("unidentified_needs_trusted", True) and not trusted_src):
                 continue  # company not recognised: only believe it if a trusted outlet reports it
-            if oc and age_h > order_max_h:
-                continue  # orders must be brand new (default: under 60 minutes old)
+            lim = tender_h if (oc and oc["priority"] == "TENDER") else order_max_h
+            if oc and age_h > lim:
+                continue  # orders / tenders must be brand new
+            acq = None
             if oc:
                 res = (oc["priority"], None, oc["company"])
             else:
                 res = classify(title, matchers, trusted, src)
-                if not res or res[0] not in st.get("send_priorities", ["URGENT", "HIGH", "MEDIUM", "LOW"]):
+                if not (res and res[0] in ("URGENT", "HIGH")):  # your priority stocks keep their own groups
+                    acq = acq_check(head, matchers, cfg)
+                    if acq and (not trusted_src or age_h > acq_max_h or is_blocked(src or name, link, cfg)):
+                        acq = None
+                if acq:
+                    res = ("ACQ", None, acq["companies"][0])
+                elif not res or res[0] not in st.get("send_priorities", ["URGENT", "HIGH", "MEDIUM", "LOW"]):
+                    pc = policy_check(head, cfg)
+                    if pc and trusted_src and age_h <= pol_max_h and not is_blocked(src or name, link, cfg):
+                        pol_cands.append({"head": head, "src": src or name, "link": link, "age_h": age_h, "topic": pc["topic"],
+                                          "sectors": pc["sectors"], "key": key, "lkey": lkey, "google": not trusted})
                     continue
             priority, broker, company = res
             fchecks = []
-            if oc and oc["priority"] == "ORDER":  # same company + similar size = same order story, whoever words it
-                fchecks, fkey = order_story_keys(company, head, oc["amount"])
+            if oc and oc["priority"] in ("ORDER", "TENDER"):  # same company + similar size = same story, whoever words it
+                fchecks, fkey = order_story_keys(company, head, oc["amount"], oc["priority"].lower())
             elif oc:  # budget: same rupee figure = same story
                 fkey = "f" + hashlib.sha1(("budget|%d" % int(oc["amount"])).encode()).hexdigest()[:16]
+            elif acq:  # same company + same status (rumour / confirmed) = same story
+                fkey = "f" + hashlib.sha1(("acq|%s|%s" % (acq["companies"][0].lower(), acq["status"])).encode()).hexdigest()[:16]
+                fchecks = [fkey]
             else:
                 fkey = story_key(head, company, broker)
             if fchecks:
@@ -1092,11 +1578,33 @@ def main():
             seen_now.add(lkey)
             if fkey:
                 seen_now.add(fkey)
-            found.append({"google": not trusted, "key": key, "lkey": lkey, "fkey": fkey, "priority": priority, "headline": head, "brokerage": broker,
-                          "company": company, "source": src or name.replace("Google News: ", "Google News ("),
-                          "link": link, "order": oc, "age_h": age_h})
+            alert = {"google": not trusted, "key": key, "lkey": lkey, "fkey": fkey, "priority": priority, "headline": head,
+                     "brokerage": broker, "company": company, "source": src or name.replace("Google News: ", "Google News ("),
+                     "link": link, "order": oc, "age_h": age_h, "max_h": lim if oc else (acq_max_h if acq else st["max_age_hours"])}
+            if acq:
+                extra = ["Status: " + {"RUMOUR": "Rumour / unconfirmed", "CONFIRMED": "Confirmed / announced", "NEWS": "Deal news"}[acq["status"]],
+                         "Companies: " + ", ".join(acq["companies"])]
+                if acq["amount"]:
+                    extra.append("Deal size: Rs %s crore" % format(int(acq["amount"]), ","))
+                alert.update(label="ACQUISITION - " + acq["status"], extra=extra)
+            found.append(alert)
 
-    order = {"URGENT": 0, "ORDER": 1, "BUDGET": 1, "HIGH": 2, "MEDIUM": 3, "LOW": 4}
+    for cl in cluster_policy(pol_cands, cfg):  # major policy / macro events carried by several outlets
+        rep = cl["items"][0]
+        fkey = "f" + hashlib.sha1(("policy|%s|%d" % (cl["topic"], int(time.time() // (12 * 3600)))).encode()).hexdigest()[:16]
+        if fkey in state or fkey in seen_now:
+            continue
+        seen_now.add(fkey)
+        outlets = sorted({i["src"] for i in cl["items"] if i["src"]})
+        sectors = list(dict.fromkeys(x for i in cl["items"] for x in i["sectors"]))[:8]
+        found.append({"google": rep["google"], "key": rep["key"], "lkey": rep["lkey"], "fkey": fkey, "priority": "POLICY",
+                      "label": "POLICY ALERT", "headline": rep["head"], "brokerage": None, "company": None, "source": rep["src"],
+                      "link": rep["link"], "order": None, "age_h": rep["age_h"], "max_h": pol_max_h,
+                      "also": [(i["key"], i["lkey"]) for i in cl["items"]],
+                      "extra": ["Topic: " + cl["topic"], "Sectors that could be affected: " + ", ".join(sectors),
+                                "Reported by %d outlets: %s" % (len(outlets), ", ".join(outlets[:4]))]})
+
+    order = {"URGENT": 0, "ORDER": 1, "BUDGET": 1, "TENDER": 1, "ACQ": 2, "POLICY": 2, "HIGH": 2, "MEDIUM": 3, "LOW": 4}
     found.sort(key=lambda a: order[a["priority"]])
     print("New relevant headlines: %d" % len(found))
 
@@ -1111,13 +1619,12 @@ def main():
             break
         if a.get("google") and lookups < 40:
             lookups += 1
-            url, ts = real_article_info(a["link"], published_only=bool(a.get("order")))
+            url, ts = real_article_info(a["link"], published_only=bool(a.get("order") or a.get("label")))
             if url:
                 a["link"] = url  # send the direct article link instead of the Google redirect
             if ts:
                 a["age_h"] = (time.time() - ts) / 3600
-            if ts and ((time.time() - ts) / 3600 > order_max_h
-                       if a.get("order") else (time.time() - ts) / 3600 > st["max_age_hours"]):
+            if ts and (time.time() - ts) / 3600 > a["max_h"]:
                 print("  [SKIP old article, %.1f h] %s" % ((time.time() - ts) / 3600, a["headline"][:80]))
                 if not dry:
                     state[a["key"]] = state[a["lkey"]] = int(time.time())
@@ -1133,7 +1640,7 @@ def main():
             o = a["order"]
             extra = []
             fs, reports = first_seen_info(o["company"], a["headline"], o["amount"], cfg)
-            if fs is not None and fs > order_max_h:
+            if fs is not None and fs > a["max_h"]:
                 print("  [SKIP old order story, first reported %.0f h ago] %s" % (fs, a["headline"][:80]))
                 if not dry:
                     state[a["key"]] = state[a["lkey"]] = int(time.time())
@@ -1144,6 +1651,7 @@ def main():
                 extra.append("Budget size: Rs %s crore" % format(int(o["amount"]), ","))
             else:
                 extra.append("Type: %s" % o["stage"])
+                lab = "Tender size" if a["priority"] == "TENDER" else "Order size"
                 rev, fy = (last_fy_revenue(o["symbol"]) if rev_lookups < 25 else (None, None))
                 rev_lookups += 1
                 fb = cfg.get("orders", {}).get("fallback_min_crore", 500)
@@ -1156,8 +1664,8 @@ def main():
                             if a.get("fkey"):
                                 state[a["fkey"]] = int(time.time())
                         continue
-                    extra.append("Order size: Rs %s crore (about %.1f%% of %s revenue, Rs %s crore)" % (
-                        format(int(o["amount"]), ","), pct, fy, format(int(rev), ",")))
+                    extra.append("%s: Rs %s crore (about %.1f%% of %s revenue, Rs %s crore)" % (
+                        lab, format(int(o["amount"]), ","), pct, fy, format(int(rev), ",")))
                 else:
                     if o["amount"] < fb:
                         print("  [SKIP order below Rs %d crore, revenue unknown] %s" % (fb, a["headline"][:80]))
@@ -1166,9 +1674,10 @@ def main():
                             if a.get("fkey"):
                                 state[a["fkey"]] = int(time.time())
                         continue
-                    extra.append("Order size: Rs %s crore (revenue not checked)" % format(int(o["amount"]), ","))
+                    extra.append("%s: Rs %s crore (revenue not checked)" % (lab, format(int(o["amount"]), ",")))
             if cfg.get("orders", {}).get("verify_check", True):
-                ok, why = verify_order(a, reports, cfg)
+                ok, why = verify_order(a, reports, cfg, cfg.get("tender", {}).get("first_report_grace_minutes", 180)
+                                       if a["priority"] == "TENDER" else None)
                 if not ok:
                     print("  [SKIP verify check - %s] %s" % (why, a["headline"][:80]))
                     if not dry:
@@ -1177,6 +1686,14 @@ def main():
                             state[a["fkey"]] = int(time.time())
                     continue
                 extra.append("Check: announcement + first report \u2705")
+            if a["priority"] == "TENDER":
+                end = tender_end_date(a["headline"], a["link"])
+                if end is not None and end < time.time() - 86400:
+                    print("  [SKIP tender already closed] %s" % a["headline"][:80])
+                    if not dry:
+                        mark_skipped(state, a)
+                    continue
+                extra.append(end_date_line(end))
             if a["priority"] == "BUDGET" and cfg.get("orders", {}).get("follow_up_note", True):
                 fu = follow_up_note(a["headline"], cfg)
                 if fu:
@@ -1194,6 +1711,8 @@ def main():
             state[a["key"]] = state[a["lkey"]] = int(time.time())
             if a.get("fkey"):
                 state[a["fkey"]] = int(time.time())
+            for k2, l2 in a.get("also", []):
+                state[k2] = state[l2] = int(time.time())
             time.sleep(3.5)  # groups allow ~20 messages/minute
         sent += 1
 
