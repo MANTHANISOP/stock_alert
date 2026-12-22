@@ -337,7 +337,7 @@ acquisition_group_title: "ACQUISITION"
 policy_group_title: "POLICY"
 
 # ---- TENDER PIPELINE group: tenders floated, bids invited, L1 / lowest bidder, "in talks" / "likely to win" (award NOT yet decided).
-# Once an order is awarded it appears in the ORDERS group instead. ----
+# Once an order is awarded it appears in the ORDERS group instead. Government budgets / cabinet scheme approvals ("BUDGET" alerts) also go here. ----
 tender:
   max_age_minutes: 180             # tender news must be under this old
   first_report_grace_minutes: 180  # skip if the same tender was reported more than this long before
@@ -355,7 +355,7 @@ acquisition:
     - takeover bid India company
     - in talks to acquire India company
     - India company eyes acquisition sources said
-  digest_searches:                 # used for the 9 pm "last 30 days of rumours" message
+  digest_searches:                 # used for the 3:30 pm "last 30 days of rumours" message
     - in talks to acquire India company
     - merger talks India company
     - acquisition rumour India stock
@@ -389,12 +389,12 @@ policy:
 # Name of the Telegram group that gets the two daily messages (the bot must be a member; send /start in it once).
 daily_group_title: "DAILY"
 
-# ---- Daily 9 pm messages. Both go ONLY to the DAILY group (found by name, or via the optional secret TELEGRAM_CHAT_ID_DAILY; if neither works nothing is sent). ----
+# ---- Daily 3:30 pm messages. Both go ONLY to the DAILY group (found by name, or via the optional secret TELEGRAM_CHAT_ID_DAILY; if neither works nothing is sent). ----
 # 1) Broker consensus:
 # Lists stocks where 2+ brokerages gave the same verdict (Buy / Sell / Hold) in the last 10 days, most brokers first.
 digest:
   enabled: true
-  time_ist: "21:00"          # sent by the first bot run at/after this time (IST). Runs every 5 min, so it arrives within a few minutes.
+  time_ist: "15:30"          # sent by the first bot run at/after this time (IST). Runs every 5 min, so it arrives within a few minutes.
   window_minutes: 30         # if the bot is delayed, still send it up to this long after time_ist
   lookback_days: 10
   min_brokers: 2             # a stock needs at least this many brokers with the same verdict
@@ -403,7 +403,7 @@ digest:
 # 2) Big orders: orders reported in the last 5 days that are above 50% of the company's last financial-year revenue.
 orders_digest:
   enabled: true
-  time_ist: "21:00"
+  time_ist: "15:30"
   window_minutes: 30
   lookback_days: 5
   min_pct_of_revenue: 50
@@ -412,7 +412,7 @@ orders_digest:
 # 3) Tenders and bids still open (sent to DAILY): big tenders / pending awards with bid end dates where available.
 tender_digest:
   enabled: true
-  time_ist: "21:00"
+  time_ist: "15:30"
   window_minutes: 30
   lookback_days: 30
   min_crore: 500
@@ -431,7 +431,7 @@ tender_digest:
 # 4) Acquisition rumours of the last 30 days (sent to DAILY).
 acq_digest:
   enabled: true
-  time_ist: "21:00"
+  time_ist: "15:30"
   window_minutes: 30
   lookback_days: 30
   max_rows: 30

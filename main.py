@@ -522,7 +522,8 @@ def verify_order(a, reports, cfg, grace_min=None):
                 return False, why
         if text and figs:
             if sents:
-                good = [x for x in sents if ORDER_ACTION.search(x) and not re.search(r"order[- ]?book|backlog", x, re.I)]
+                good = [x for x in sents if (ORDER_ACTION.search(x) or (a.get("priority") == "BUDGET" and GOV_WORDS.search(x)))
+                        and not re.search(r"order[- ]?book|backlog", x, re.I)]
                 if not good:
                     return False, "article only mentions the amount as order book / analysis, not a new order"
     except Exception as e:
@@ -1501,8 +1502,22 @@ def main():
     if not dry and not (token and all(chats[k] for k in ("URGENT", "HIGH", "MEDIUM"))):
         sys.exit("Missing TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID_URGENT / TELEGRAM_CHAT_ID_OTHER")
 
+    known_before = {k for k in state if k.startswith("chat|")}
     groups = resolve_groups(token, state, cfg, dry)
     chats.update({k: groups.get(k) for k in ("TENDER", "ACQ", "POLICY", "DAILY")})
+    chats["BUDGET"] = chats.get("TENDER")  # government budgets / scheme approvals go to TENDER PIPELINE (not ORDERS)
+    names = {"TENDER": cfg.get("tender_group_title", "TENDER PIPELINE"), "ACQ": cfg.get("acquisition_group_title", "ACQUISITION"),
+             "POLICY": cfg.get("policy_group_title", "POLICY"), "DAILY": cfg.get("daily_group_title", "DAILY")}
+    print("Telegram groups found: %s | NOT found (add the bot, send /start): %s" % (
+        ", ".join(names[k] for k in groups) or "none", ", ".join(names[k] for k in names if k not in groups) or "none"))
+    if not dry and token:
+        slug_of = {v: k for k, v in GROUP_SLUGS.items()}
+        for sk in set(k for k in state if k.startswith("chat|")) - known_before:  # newly found group: say hello once
+            _, slug, cid = sk.split("|", 2)
+            try:
+                send_telegram(token, cid, "\u2705 <b>%s</b> group connected. Alerts will appear here." % html.escape(names[slug_of[slug]]))
+            except Exception as e:
+                print("  [WARN] could not greet group %s: %s" % (slug, e))
     tender_h = cfg.get("tender", {}).get("max_age_minutes", 180) / 60.0
     acq_max_h = cfg.get("acquisition", {}).get("max_age_hours", 4)
     pol_max_h = cfg.get("policy", {}).get("max_age_hours", 4)
