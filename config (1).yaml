@@ -1,0 +1,437 @@
+# ---- Edit this file to change what the bot watches. No code changes needed. ----
+
+settings:
+  max_age_hours: 12          # ignore headlines older than this
+  # Which priorities to send. Remove "LOW" to stop brokerage-call alerts; add it back to get them again.
+  send_priorities: [URGENT, HIGH, MEDIUM]   # URGENT chat gets only URGENT; the rest go to the OTHER chat
+  max_alerts_per_run: 25     # safety cap so a first run can't flood Telegram
+  state_file: sent_headlines.json
+  google_news_suffix: "&hl=en-IN&gl=IN&ceid=IN:en"
+
+# General market RSS feeds (scanned for priority stocks, defence news, brokerage calls)
+feeds:
+  - name: Economic Times Markets
+    url: https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms
+  - name: ET Stocks
+    url: https://economictimes.indiatimes.com/markets/stocks/rssfeeds/2146842.cms
+  - name: Moneycontrol Top News
+    url: https://www.moneycontrol.com/rss/MCtopnews.xml
+    fallback_search: "site:moneycontrol.com"
+  - name: Moneycontrol Markets
+    url: https://www.moneycontrol.com/rss/marketreports.xml
+    fallback_search: "site:moneycontrol.com stocks"
+  - name: Business Standard Markets
+    url: https://www.business-standard.com/rss/markets-106.rss
+    fallback_search: "site:business-standard.com markets"
+  - name: LiveMint Markets
+    url: https://www.livemint.com/rss/markets
+
+# Brokerages. Each one gets its own Google News search. Add a name to add a brokerage.
+brokerages:
+  - Motilal Oswal
+  - ICICI Securities
+  - Kotak Institutional Equities
+  - Nuvama
+  - Axis Securities
+  - HDFC Securities
+  - Goldman Sachs
+  - Morgan Stanley
+  - JPMorgan
+  - Jefferies
+  - UBS
+  - Nomura
+  - CLSA
+  - Macquarie
+  - HSBC
+  # More big, well-known brokerages. Every name in this list counts as "verified": a Buy/Sell/
+  # Target-style call from any of them goes to the URGENT chat.
+  - Citi
+  - BofA Securities
+  - Bernstein
+  - Barclays
+  - BNP Paribas
+  - Deutsche Bank
+  - Emkay
+  - Kotak Securities
+  - IIFL Securities
+  - Prabhudas Lilladher
+  - Sharekhan
+  - JM Financial
+  - Elara
+  - Ambit
+  - Antique Stock Broking
+  - Anand Rathi
+  - Nirmal Bang
+  - SBI Securities
+
+# Headline must contain one of these (plus a brokerage name) to count as a brokerage call
+recommendation_keywords:
+  - Buy
+  - Sell
+  - Hold
+  - Target Price
+  - Target
+  - Upgrade
+  - Downgrade
+  - Overweight
+  - Underweight
+  - Initiates Coverage
+  - Initiate Coverage
+
+# URGENT: any news mentioning these. "aliases" are other ways the name appears.
+# case_sensitive: true is for short names like HAL that would otherwise match normal words.
+# exclude: skip headlines containing these words (removes look-alikes like Halliburton).
+# search: optional custom Google News query for that stock.
+priority_stocks:
+  - name: APL Apollo
+    aliases: ["APL Apollo", "APL Apollo Tubes"]
+  - name: Moneyview
+    aliases: ["Moneyview", "Money View"]
+
+# MEDIUM: defence-sector news (any headline containing one of these)
+defence_keywords:
+  - defence
+  - defense
+  - Bharat Electronics
+  - BEL
+  - Mazagon Dock
+  - Cochin Shipyard
+  - BEML
+  - Bharat Dynamics
+  - Data Patterns
+  - Solar Industries
+  - Garden Reach
+  - Mishra Dhatu
+  - Astra Microwave
+  - Zen Technologies
+  - Paras Defence
+  - DRDO
+  - Ministry of Defence
+
+# Extra Google News searches (free text). Defence and priority stocks are searched automatically.
+extra_google_searches:
+  - Indian defence stocks order win
+
+# ---- India-only filter (applies to MEDIUM and LOW alerts) ----
+# Alerts from the Indian news feeds above always pass. Google News results pass only if the
+# brokerage is Indian, or the headline contains one of the india_keywords below.
+# Your priority stocks (URGENT) are never filtered.
+indian_brokerages:
+  - Motilal Oswal
+  - ICICI Securities
+  - Kotak Institutional Equities
+  - Nuvama
+  - Axis Securities
+  - HDFC Securities
+  - Emkay
+  - Kotak Securities
+  - IIFL Securities
+  - Prabhudas Lilladher
+  - Sharekhan
+  - JM Financial
+  - Elara
+  - Ambit
+  - Antique Stock Broking
+  - Anand Rathi
+  - Nirmal Bang
+  - SBI Securities
+
+india_keywords:
+  - India
+  - Indian
+  - NSE
+  - BSE
+  - Sensex
+  - Nifty
+  - SEBI
+  - RBI
+  - Rs
+  - ₹
+  - crore
+  - Dalal Street
+  - Mumbai
+  - Reliance
+  - TCS
+  - Infosys
+  - Wipro
+  - HCL Tech
+  - HDFC Bank
+  - ICICI Bank
+  - SBI
+  - Axis Bank
+  - Kotak Mahindra
+  - Bajaj
+  - Tata
+  - Adani
+  - Mahindra
+  - Maruti
+  - Bharti Airtel
+  - Larsen
+  - L&T
+  - ITC
+  - Zomato
+  - Paytm
+  - Hindustan
+  - Bharat
+  - Sun Pharma
+  - Titan
+  - Vedanta
+  - Hindalco
+  - Cipla
+
+# ---- HIGH priority: major news on these stocks, from trusted publishers only ----
+# Sent to the URGENT chat with a star. A headline must name the stock AND contain a
+# major_keyword AND come from an Indian news feed above or a trusted_source below.
+watch_stocks: []
+
+major_keywords:
+  - results
+  - profit
+  - loss
+  - revenue
+  - earnings
+  - order
+  - orders
+  - acquisition
+  - acquires
+  - acquire
+  - merger
+  - stake
+  - dividend
+  - buyback
+  - bonus
+  - split
+  - upgrade
+  - downgrade
+  - target
+  - rating
+  - guidance
+  - outlook
+  - capacity
+  - expansion
+  - plant
+  - capex
+  - fundraise
+  - QIP
+  - raid
+  - probe
+  - penalty
+  - SEBI
+  - CEO
+  - resigns
+  - appoints
+  - deal
+  - price hike
+  - production
+  - volume
+  - shutdown
+  - strike
+  - Q1
+  - Q2
+  - Q3
+  - Q4
+
+trusted_sources:
+  - Economic Times
+  - Moneycontrol
+  - Business Standard
+  - Mint
+  - Livemint
+  - Financial Express
+  - BusinessLine
+  - Business Today
+  - CNBC-TV18
+  - CNBC TV18
+  - NDTV Profit
+  - Reuters
+  - Bloomberg
+  - Press Trust of India
+  - PTI
+  - The Hindu
+  - Hindustan Times
+  - Times of India
+  - Zee Business
+  - India Today
+  - Outlook Business
+
+# ---- Indian-listed stocks only (URGENT broker calls) ----
+# A broker call counts only if the headline names a company from indian_stocks.txt (NSE list),
+# one of your stocks, a name below, or has clear India cues (₹, Rs 500, NSE, BSE, Nifty, Sensex, crore).
+# Add popular short names / new names here (e.g. Zomato, now listed as Eternal).
+indian_stock_aliases:
+  - Zomato
+  - Eternal
+  - Swiggy
+  - Paytm
+  - Nykaa
+  - Reliance
+  - Jio
+  - TCS
+  - Infosys
+  - Wipro
+  - HCL Tech
+  - HDFC Bank
+  - ICICI Bank
+  - Axis Bank
+  - Kotak Mahindra
+  - SBI
+  - State Bank of India
+  - Bajaj Finance
+  - Bajaj Auto
+  - Tata Motors
+  - Tata Steel
+  - Tata Power
+  - Adani
+  - Mahindra
+  - Maruti
+  - Bharti Airtel
+  - Airtel
+  - Larsen
+  - L&T
+  - ITC
+  - Hindustan Unilever
+  - HUL
+  - Titan
+  - Sun Pharma
+  - Vedanta
+  - Hindalco
+  - Cipla
+  - Ola Electric
+  - Hindustan Aeronautics
+  - PolicyBazaar
+  - Macrotech
+  - Lodha
+
+# ---- Orders group: big orders / tenders / government budgets (Indian companies only) ----
+# An order goes to the ORDERS group when it is under max_age_minutes old and above 5% of the company's last financial-year revenue
+# (revenue looked up from screener.in). If revenue can't be found, it needs to be at least fallback_min_crore.
+orders:
+  max_age_minutes: 60        # orders must be under this many real minutes old (original publish date; refreshed pages don't count)
+  search_window: 3h          # how far back the order searches look (Google News; exact age is then checked per article)
+  verify_check: true          # 2nd check (no API key needed): article text must announce the order + it must be the first report
+  first_report_grace_minutes: 30   # skip if the same order was reported more than this many minutes earlier
+  blocked_sources: [scanx]    # never send orders from these sites (matched in source name or link). They re-publish old filings as new.
+  stale_date_days: 3          # skip if the dates written inside the article are all older than this many days
+  unidentified_needs_trusted: true   # company not recognised -> only send if a trusted outlet (ET, Moneycontrol...) reports it
+  follow_up_note: true        # government/budget alerts: add a "Follow-up news" line when a similar story ran 3+ days ago
+  min_candidate_crore: 20     # ignore anything smaller before even checking revenue
+  fallback_min_crore: 500     # minimum order size when revenue is unknown
+  min_budget_crore: 1000      # government budgets / schemes smaller than this are ignored
+  searches:
+    - India company bags order worth crore
+    - India company wins contract worth crore
+    - India lowest bidder L1 order crore
+    - India letter of award order crore
+    - India company in talks for big order crore
+    - India likely to win order crore bidding
+    - India tender bids invited worth crore
+    - Cabinet approves crore outlay scheme
+    - government sanctions crore allocation project India
+    - Union Budget allocation crore sector
+    - Indian Railways order crore tender
+    - defence ministry contract crore order
+
+# ---- Telegram groups found by NAME (bot must be a member; send /start in each group once) ----
+tender_group_title: "TENDER PIPELINE"
+acquisition_group_title: "ACQUISITION"
+policy_group_title: "POLICY"
+
+# ---- TENDER PIPELINE group: tenders floated, bids invited, L1 / lowest bidder, "in talks" / "likely to win" (award NOT yet decided).
+# Once an order is awarded it appears in the ORDERS group instead. ----
+tender:
+  max_age_minutes: 180             # tender news must be under this old
+  first_report_grace_minutes: 180  # skip if the same tender was reported more than this long before
+  min_tender_crore: 500            # tenders with no listed company must be at least this big
+
+# ---- ACQUISITION group: acquisition / merger / amalgamation / takeover / open-offer news AND rumours about listed companies ----
+acquisition:
+  max_age_hours: 4
+  min_crore: 1000                  # deals below this are ignored unless it is a merger, takeover, open offer or 20%+ stake
+  search_window: 6h
+  searches:
+    - India company acquisition talks stake crore
+    - merger amalgamation India company board approves
+    - open offer SEBI acquisition India
+    - takeover bid India company
+    - in talks to acquire India company
+    - India company eyes acquisition sources said
+  digest_searches:                 # used for the 3:30 pm "last 30 days of rumours" message
+    - in talks to acquire India company
+    - merger talks India company
+    - acquisition rumour India stock
+    - takeover bid India company
+    - stake sale talks India company
+    - eyes acquisition India company sources
+    - amalgamation scheme India company
+    - open offer India company
+
+# ---- POLICY group: MAJOR government / regulator / macro news (RBI, GST, duties, export bans, crude, gold, sanctions...) ----
+# Only sent when 2+ different outlets carry it. Each message lists the sectors that could be affected.
+policy:
+  max_age_hours: 4
+  min_sources: 2
+  min_move_pct: 3                  # crude / gold moves smaller than this are ignored unless "record", "plunge", "surge"...
+  search_window: 6h
+  searches:
+    - RBI monetary policy repo rate decision
+    - Cabinet approves policy India sector
+    - government bans export India
+    - import duty hike cut India government
+    - GST Council rate change
+    - crude oil prices surge OPEC
+    - gold price record high India
+    - SEBI new rules markets
+    - US tariffs India exports
+    - sanctions oil supply Hormuz Red Sea
+    - PLI scheme approved India
+    - monsoon drought crop India
+
+# Name of the Telegram group that gets the two daily messages (the bot must be a member; send /start in it once).
+daily_group_title: "DAILY"
+
+# ---- Daily 3:30 pm messages. Both go ONLY to the DAILY group (found by name, or via the optional secret TELEGRAM_CHAT_ID_DAILY; if neither works nothing is sent). ----
+# 1) Broker consensus:
+# Lists stocks where 2+ brokerages gave the same verdict (Buy / Sell / Hold) in the last 10 days, most brokers first.
+digest:
+  enabled: true
+  time_ist: "15:30"          # sent by the first bot run at/after this time (IST). Runs every 5 min, so it arrives within a few minutes.
+  window_minutes: 30         # if the bot is delayed, still send it up to this long after time_ist
+  lookback_days: 10
+  min_brokers: 2             # a stock needs at least this many brokers with the same verdict
+  max_stocks: 25             # rows in the message
+
+# 2) Big orders: orders reported in the last 5 days that are above 50% of the company's last financial-year revenue.
+orders_digest:
+  enabled: true
+  time_ist: "15:30"
+  window_minutes: 30
+  lookback_days: 5
+  min_pct_of_revenue: 50
+  max_rows: 25
+
+# 3) Tenders and bids still open (sent to DAILY): big tenders / pending awards with bid end dates where available.
+tender_digest:
+  enabled: true
+  time_ist: "15:30"
+  window_minutes: 30
+  lookback_days: 30
+  min_crore: 500
+  max_rows: 25
+  max_age_no_end_days: 21          # no closing date found and older than this: treated as settled
+  searches:
+    - India tender bids invited worth crore
+    - tender floated crore bids last date
+    - NHAI invites bids crore
+    - Indian Railways tender crore bid due
+    - government invites bids crore project India
+    - defence ministry tender crore
+    - request for proposal crore India
+    - L1 lowest bidder crore India
+
+# 4) Acquisition rumours of the last 30 days (sent to DAILY).
+acq_digest:
+  enabled: true
+  time_ist: "15:30"
+  window_minutes: 30
+  lookback_days: 30
+  max_rows: 30
